@@ -1,0 +1,77 @@
+\begin{tikzpicture}
+    \begin{semilogyaxis}[
+        width=\textwidth,
+        height=0.6\textwidth,
+        xlabel={SNR (dB)},
+        ylabel={BER},
+        grid=both,
+        minor grid style={dotted},
+        major grid style={solid, gray!50},
+        legend style={at={(0.5,-0.25)}, anchor=north, legend columns=2},  
+        legend cell align={left},
+        title={Performance of LRA-MMSE with 1-bit quantization and comparator network $Nr=10$},
+        title style={font=\bfseries},
+        ticklabel style={font=\small},
+        label style={font=\small},
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    ]
+\addplot[violet, thick, mark=*] table{
+
+-10	0.179250500000000
+-8	0.127527500000000
+-6	0.0796385000000000
+-4	0.0421200000000000
+-2	0.0179695000000000
+0	0.00596100000000000
+2	0.00151150000000000
+4	0.000290500000000000
+6	4.45000000000000e-05
+8	4.50000000000000e-06
+10	5.00000000000000e-07
+12	0
+14	0
+16	0
+18	0
+20	0
+};
+\addlegendentry{Full  ($\alpha_\textsubscript{full}=190$) \eqref{largefull1}}
+\addplot[blue, thick, mark=triangle] table{
+-10	0.219192500000000
+-8	0.170181500000000
+-6	0.122222500000000
+-4	0.0803525000000000
+-2	0.0483745000000000
+0	0.0264625000000000
+2	0.0137295000000000
+4	0.00692950000000000
+6	0.00363200000000000
+8	0.00198150000000000
+10	0.00124000000000000
+12	0.000864000000000000
+14	0.000729500000000000
+16	0.000663000000000000
+18	0.000624000000000000
+20	0.000597500000000000
+};
+\addlegendentry{Random ($\alpha_\textsubscript{random}=4$)  \eqref{largerand1} }
+\addplot[cyan, thick] table{
+-10	0.222746500000000
+-8	0.174497500000000
+-6	0.126826500000000
+-4	0.0849325000000000
+-2	0.0524545000000000
+0	0.0298745000000000
+2	0.0163430000000000
+4	0.00887850000000000
+6	0.00499000000000000
+8	0.00301700000000000
+10	0.00200900000000000
+12	0.00143300000000000
+14	0.00116800000000000
+16	0.00105200000000000
+18	0.000975500000000000
+20	0.000936000000000000
+};
+\addlegendentry{Without comparator network \eqref{largerand1}}
+\end{semilogyaxis}
+\end{tikzpicture}

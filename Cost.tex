@@ -1,0 +1,164 @@
+% \chapter{Computational Order and Cost}
+% \label{sec:computational}
+% In the MIMO system, the computational complexity increases proportionally with the number of transmit antennas, and receive antennas and is also proportional to the multiplication of both. When the Rayleigh distribution channel is used, it is expensive to measure the computational complexity. In \cite{5700422} computes the computational complexity for Zero Forcing, Matched Filter, and MMSE but includes coefficients as a bug fix step, adding additional complexity.\\
+% First, for computing the Zero Forcing (ZF) computational complex content the channel inversion matrix. It has the computational complexity of the third-order
+% $\mathcal{O}(N_t^3)$.
+% After inverting the matrix requires an additional multiplication with complexity $\mathcal{O}(N_t^3+N_t^2\cdot N_r)$. The complexity for Zero Forcing with 1-bit quantization is the same but includes a comparison with a threshold normally equal to zero. For this reason, the computational complexity for Zero forcing with 1-bit quantization is equivalent to $\mathcal{O}(N_t^3+N_t^2\cdot N_r)$.
+% Computing the computational cost for the Matched Filter implies a product of the order $\mathcal{O}(N_t\cdot N_r)$.
+% For computing the MMSE computational complexity also has an inversion of the matrix implying the predominant term of $\mathcal{O}(N_t^3)$. In addition exist a one multiplication $\mathcal{O}(N_t^2\cdot N_r)$ and, one addition $\mathcal{O}(N_t^2\cdot N_r)$. 
+% Finally, the computational complexity of MMSE detector is \(\mathcal{O}(N_t^3)+\mathcal{O}(N_t^2\cdot N_r)+\mathcal{O}(N_t^2\cdot N_r)\). In the Zero Forcing and MMSE detectors, the predominant order is \(\mathcal{O}(N_t^3)\). A summary is presented in the following Table \ref{tab:computational_cost}.
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%
+% \begin{table}[h!]
+% \centering
+% \caption{Computational complexity for typical linear detector}
+% \begin{tabular}{c|c}
+% \textbf{Linear Detector} & \textbf{Computational Complexity} \\ \hline
+% Zero Forcing             & \(\mathcal{O}(N_t^3 + N_t^2 \cdot N_r)\) \\ \hline
+% Matched Filter           & \(\mathcal{O}(N_t \cdot N_r)\) \\ \hline
+% MMSE                     & \(\mathcal{O}(N_t^3 + N_t^2 \cdot N_r)\) \\ 
+% \end{tabular}
+% \label{tab:computational_cost}
+% \end{table}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% The Matched Filter has less computational cost. The MF detector is the most computationally efficient but has poor interference handling.
+% \begin{table}[h!]
+% \begin{center}
+% \caption{Computational complexity for \(N_t=2 , N_r=2\)}
+% \begin{tabular}{c|c}
+%  \textbf{Linear Detector} & \textbf{Computational Complexity}\\
+% \hline
+% Zero Forcing  & $\mathcal{O}(16)$   \\ 
+% \hline
+% Matched Filter & $\mathcal{O}(4)$ \\ 
+% \hline
+% MMSE  & $\mathcal{O}(24)$ \\ 
+% \end{tabular}
+% \label{tab: Computational Cost}
+% \end{center}
+% \end{table}
+
+%  The ZF detector is computationally expensive but cancels interference effectively, while the MMSE detector provides the best trade-off between complexity and performance.
+% %%
+% Computing the computational complexity order of detectors with 1-bit quantization as shown in Table \ref{tab: c1bit}.
+
+% \begin{table}[h!]
+% \begin{center}
+% \caption{Computational complexity for \(N_t=2 , N_r=2\)}
+% \begin{tabular}{c|c}
+%  \textbf{Linear Detector with 1-bit quantization} & \textbf{Computational Complexity}\\
+% \hline
+% Zero Forcing  & $\mathcal{O}(16)$   \\ 
+% \hline
+% Matched Filter & $\mathcal{O}(4)$ \\ 
+% \hline
+% MMSE  & $\mathcal{O}(24)$ \\ 
+% \end{tabular}
+% \label{tab: c1bit}
+% \end{center}
+% \end{table}
+% %%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% When using stacked real values, representation, including comparator networks is represented in Table \ref{tab: Computational Cost}. Table \ref{tab:Computational3} shows the numerical values for computational cost and hardware cost considering LRA-MMSE Detection.
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{table}[h!]
+% \begin{center}
+% \caption{Computational complexity with LRA-MMSE}
+% \begin{tabular}{c|c}
+%  \textbf{Linear Detector} & \textbf{Computational Cost LRA MMSE detector}   \\
+% \hline
+% Without network  & $\mathcal{O}((2\cdot N_r)^3+2\cdot N_t\cdot(2\cdot N_r)^2+4\cdot N_r\cdot N_t)$  \\ 
+% \hline
+% Random selection &  $\mathcal{O}((2\cdot N_r +\alpha_p)^3+2 \cdot N_t\cdot(2\cdot N_r+\alpha_p)^2+2N_t\cdot(2N_r+\alpha_p))$\\ 
+% \hline
+% Fully Selection  & $\mathcal{O}((2N_r +\alpha_f)^3+2\cdot N_t\cdot(2 \cdot N_r+\alpha_f)^2+2N_t\cdot(2N_r+\alpha_f))$ \\
+% \hline
+% SINR  & $\mathcal{O}((2N_r +\alpha_p)^3+2\cdot N_t\cdot(2 \cdot N_r+\alpha_p)^2+2N_t\cdot(2N_r+\alpha_p))$ \\
+% \hline
+% Greedy search  & $\mathcal{O}((2N_r +\alpha_p)^3+2\cdot N_t\cdot(2 \cdot N_r+\alpha_p)^2+2N_t\cdot(2N_r+\alpha_p))$ \\
+% \hline
+% \end{tabular}
+% \label{tab: Computational Cost}
+% \end{center}
+% \end{table}
+% %%%%%%%%%%%%%%%%%
+% The next Table \ref{tab:Computational3} shows the compromise between computational cost and hardware cost when selecting an optimization strategy in the context of MIMO with LRA-MMSE detection with a comparator network.
+ 
+% \begin{table}[h!]
+% \begin{center}
+% \caption{Computational cost with LRA-MMSE hardware cost     Nt=2 Nr=10}
+% \begin{tabular}{c|c|c}
+%  \textbf{Linear Detector} & \textbf{Computational Cost} & \textbf{Hardware Cost} \\
+% \hline
+% Without network  & $\mathcal{O}(9,68 \cdot 10^{3})$  & $-$   \\ 
+% \hline
+% Random selection & $\mathcal{O}(7,05\cdot10^4)$ & 20\\ 
+% \hline
+% Fully Selection & $\mathcal{O}(9,44 \cdot 10^6)$  &  190\\
+% \hline
+% Greedy Search & $\mathcal{O}(2,18 \cdot 10^8 )$  &  20\\
+% \hline
+%  SINR & $\mathcal{O}(7,06 \cdot 10^5)$  &  20\\
+% \hline
+% \end{tabular}
+% \label{tab:Computational3}
+% \end{center}
+% \end{table}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % \begin{table}[h!]
+% % \begin{center}
+% % \caption{Computational cost with LRA-MMSE hardware cost}
+% % \begin{tabular}{c|c|c}
+% % \textbf{Linear Detector} & \textbf{Computational Cost} & \textbf{Hardware Cost} \\
+
+% % \hline
+% % \textbf{Method}                & \textbf{Computational Cost}                              & \textbf{Description}                                                                                          \\ \hline
+% % \textbf{Greedy Search & \( O(\alpha_p N_r^2) \)                                           \\ \hline
+% % \textbf{Sequential SINR-Based Search}  \( O\left(\alpha_p N_r \sum_{j=1}^{N_t} M_j\right) \)  \\ \hline
+% % \end{tabular}
+% % \caption{Computational Cost of Network Design for Greedy Search and SINR-Based Search}
+% % \label{table:network_design_cost}
+
+
+% % \label{tab:Computational }
+% % \end{tabular}
+% % \end{center}
+% % \end{table}
+
+% % \begin{table}[h!]
+% % \begin{center}
+% % \caption{Computational cost with LRA-MMSE hardware cost}
+% % \begin{tabular}{c|c|c}
+% %  \textbf{Linear Detector} & \textbf{Computational Cost} & \textbf{Hardware Cost} \\
+% % \hline
+% % Without network  & $\mathcal{O}(9,68 \cdot 10^{3})$  & $-$   \\ 
+% % \hline
+% % Random selection & $\mathcal{O}(7,05\cdot10^4)$ & 20\\ 
+% % \hline
+% % Fully Selection & $\mathcal{O}(9,44 \cdot 10^6)$  &  190\\
+% % \hline
+% % Greedy Search & $\mathcal{O}(2,18 \cdot 10^8 )$  &  20\\
+% % \hline
+% %  SINR & $\mathcal{O}(7,06 \cdot 10^5)$  &  20\\
+% % \hline
+% % \end{tabular}
+% % \label{tab:Computational }
+% % \end{center}
+% % \end{table}
+
+
+
+
+
+
+
+
+
+

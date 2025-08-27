@@ -1,0 +1,103 @@
+\begin{tikzpicture}
+    \begin{semilogyaxis}[
+        width=\textwidth,
+        height=0.6\textwidth,
+        xlabel={SNR (dB)},
+        ylabel={BER},
+        grid=both,
+        minor grid style={dotted},
+        major grid style={solid, gray!50},
+        legend style={at={(0.5,-0.25)}, anchor=north, legend columns=2},  
+        legend cell align={left},
+        title={Performance of LRA-MMSE with 1-bit quantization and comparator network Nr=2},
+        title style={font=\bfseries},
+        ticklabel style={font=\small},
+        label style={font=\small},
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    ]
+    % % MMSE Detector
+    % \addplot[blue, thick, mark=*] coordinates {
+    %  (-10, 0.3476085)
+    %  (-8, 0.3146685)
+    %  (-6, 0.2789765)
+    %  (-4, 0.240661)
+    %  (-2, 0.2008255)
+    %  (0, 0.161333)
+    %  (2, 0.12529)
+    %  (4, 0.0933905)
+    %  (6, 0.0672575)
+    %  (8, 0.0464875)
+    %  (10, 0.0310145)
+    %  (12, 0.0197345)
+    %  (14, 0.011974)
+    %  (16, 0.006751)
+    %  (18, 0.0036085)
+    %  (20, 0.00166)
+    % };
+    % \addlegendentry{LMMSE Detector}
+
+    % Full Detector
+    \addplot[violet, thick, mark=*] coordinates {
+     (-10, 0.3590275)
+     (-8, 0.3282435)
+     (-6, 0.2961075)
+     (-4, 0.26169)
+     (-2, 0.2275315)
+     (0, 0.1943645)
+     (2, 0.1650415)
+     (4, 0.1392245)
+     (6, 0.1179055)
+     (8, 0.1008665)
+     (10, 0.089436)
+     (12, 0.080915)
+     (14, 0.074291)
+     (16, 0.0716955)
+     (18, 0.0693945)
+     (20, 0.067613)
+    };
+    \addlegendentry{Full  ($\alpha_\textsubscript{full} =6$) \eqref{largefull1}}
+
+    % Random Detector
+    \addplot[blue, thick, mark=triangle*] coordinates {
+     (-10, 0.371375)
+     (-8, 0.3435405)
+     (-6, 0.3141965)
+     (-4, 0.28378)
+     (-2, 0.2537895)
+     (0, 0.226266)
+     (2, 0.20222)
+     (4, 0.1822255)
+     (6, 0.1662505)
+     (8, 0.1541655)
+     (10, 0.1457685)
+     (12, 0.138222)
+     (14, 0.1334255)
+     (16, 0.130894)
+     (18, 0.128958)
+     (20, 0.1279045)
+    };
+    \addlegendentry{Random  ($\alpha_\textsubscript{random}=0$) \eqref{largerand1}}
+
+    % Without Comparator Network
+    \addplot[cyan, thick, mark=square] coordinates {
+     (-10, 0.371375)
+     (-8, 0.3435405)
+     (-6, 0.3141965)
+     (-4, 0.28378)
+     (-2, 0.2537895)
+     (0, 0.226266)
+     (2, 0.20222)
+     (4, 0.1822255)
+     (6, 0.1662505)
+     (8, 0.1541655)
+     (10, 0.1457685)
+     (12, 0.138222)
+     (14, 0.1334255)
+     (16, 0.130894)
+     (18, 0.128958)
+     (20, 0.1279045)
+    };
+    \addlegendentry{Without comparator network \eqref{without}};
+    
+    \end{semilogyaxis}
+\end{tikzpicture}

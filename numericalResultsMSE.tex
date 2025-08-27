@@ -1,0 +1,28 @@
+\subsection{Numerical Results}
+This section presents the numerical evaluation of the  proposed MMSE  TI ZX precoding techniques, in terms of the MSE. The simulations were carried out for different sets of signaling rate (${M_{\text{Tx}}}/T$)  and sampling rate (${M_{\text{Rx}}}/T$). For all the evaluated configurations, $g_{\text{Tx}}(t)$ is an RC filter and the receive  filter $g_{\text{Rx}}(t)$  is an RRC filter, where the roll-off factors are $\epsilon_{\text{Tx}} = \epsilon_{\text{Rx}} = 0.22$, as in \cite{LarsonB_2017}. The bandwidth is defined with $W_{\text{Rx}}=W_{\text{Tx}} =\left ( 1 + \epsilon_{\text{Tx}} \right )/T_{\text{s}}$, wherein the simulations it is considered $T = T_{\text{s}}$. A Rayleigh fading model is considered for the channel matrix ${\boldsymbol{H}}$, whose entries are i.i.d. zero-mean complex Gaussian distributed with unit variance. Moreover, in all the evaluated scenarios, the BS is equipped with $N_{\text{t}} = 8$ antennas, $N_{\text{u}} = 2$ users, $N = 30$ Nyquist intervals, and maximum energy constraint $E_{\text{0}}$. The SNR is defined by the ratio between the transmit power and the  noise power in the occupied bandwidth. With noise spectral density $N_0$, the SNR can be defined as
+\begin{equation}
+\label{SNR}
+    \mathrm{SNR} = \frac{ E_0/(NT) }{N_0 (1+\epsilon_\mathrm{Tx})/T} = \frac{E_0}{N N_0 (1+\epsilon_\mathrm{Tx})}.
+\end{equation}
+Note that \eqref{SNR} can also be interpreted as the common receive SNR (in the occupied frequency band) for the case of uncorrelated  signals at the transmit antennas.
+
+ Fig.~\ref{fig:itercomparison} shows a performance  comparison among the conventional MMSE precoding \eqref{eq:MMSE_SPT1}, the optimal MMSE ACE \eqref{eq:MMSE_AC} and the iterative MMSE ACE considering different numbers of maximum iterations $i_{\text{max}}$ (Algorithm~\ref{alg:PGD}). In Fig.~\ref{fig:itercomparison},   the configuration ${M_{\text{Rx}}} = {M_{\text{Tx}}} =2$ is considered. It is observed that when increasing the number of iterations, the iterative MMSE ACE precoding approaches the MMSE ACE performance. 
+The proposed MMSE precoding techniques are compared for different sets in Fig.~\ref{fig:MSE},  with   $i_{\text{max}} =30$ for the iterative MMSE ACE. As expected, a substantial improvement can be achieved with ACE compared to the MMSE precoder, especially at high SNR. Based on  Fig.~\ref{fig:itercomparison} and  Fig.~\ref{fig:MSE}, one can conclude that the iterative MMSE ACE  in general, yields a performance close to the optimal MMSE ACE at low and medium SNR.
+\begin{figure}[H]
+\begin{center}
+%\sidecaption[t]
+\input{figures/MSE_Iter_comparison2}
+\captionsetup{justification=centering,font=scriptsize}
+\caption{Comparison between the optimal MMSE ACE and the iterative MMSE ACE for different number of iterations for   $M_{\text{Rx}}= M_{\text{Tx}}=2$.} 
+\label{fig:itercomparison}       % Give a unique label
+\end{center}
+\end{figure}
+\begin{figure}[H]
+\begin{center}
+%\sidecaption[t]
+\input{figures/MSE_sets}
+\captionsetup{justification=centering,font=scriptsize}
+\caption{MSE comparison for different configurations. In (a) $M_{\text{Rx}}= 2$,  $M_{\text{Tx}}=1$. In (b) $M_{\text{Rx}}= M_{\text{Tx}}=3$. In (c) $M_{\text{Rx}}= 3$,  $M_{\text{Tx}}=1$.} 
+\label{fig:MSE}       % Give a unique label
+\end{center}
+\end{figure}

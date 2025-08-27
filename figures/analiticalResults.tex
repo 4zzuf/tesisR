@@ -1,0 +1,221 @@
+% This file was created by matlab2tikz v0.4.7 running on MATLAB 8.3.
+% Copyright (c) 2008--2014, Nico Schlömer <nico.schloemer@gmail.com>
+% All rights reserved.
+% Minimal pgfplots version: 1.3
+% 
+% The latest updates can be retrieved from
+%   http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz
+% where you can also make suggestions and rate matlab2tikz.
+% 
+%
+% defining custom colors
+\definecolor{mycolor1}{rgb}{0.00000,1.00000,1.00000}%
+\definecolor{mycolor2}{rgb}{1.00000,0.00000,1.00000}%
+\definecolor{mycolor3}{rgb}{0.83,0.69,0.22}%
+%
+
+\pgfplotsset{every axis label/.append style={font=\scriptsize
+},
+every tick label/.append style={font=\scriptsize
+}
+}
+
+
+
+
+\begin{tikzpicture}[font=\scriptsize
+] 
+\begin{axis}[%
+name=IF1,
+%width=0.85\columnwidth,%5.63489583333333in,
+width=0.6\columnwidth,
+height=0.4\columnwidth,%4.16838541666667in,
+scale only axis,
+ymode=log,
+xmin=-10,
+xmax=30,
+xlabel={SNR  [dB]},
+xmajorgrids,
+ymin=0.1,
+ymax=2,
+ylabel={MSE},
+ymajorgrids,
+legend entries={Analytical MSE,  Numerical MSE},
+legend style={at={(1,1)},anchor=north east,draw=black,fill=white,legend cell align=left,font=\tiny}
+]
+
+%% Add a (b) below x-axis
+%\pgfplotsset{
+%    every axis/.append style={
+%        extra description/.code={
+%            \node at (0.5,-0.25) {(a)};
+%        },
+%    },
+%}
+
+%thick
+\addlegendimage{smooth,color=black,solid line width=1.1pt, mark=none,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}}
+\addlegendimage{smooth,color=black, solid, line width=1.1pt, every mark/.append style={solid, fill=gray!50}, mark=square*,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}}
+
+
+%\addlegendimage{no markers}
+%\addlegendimage{no markers,color=blue}
+%\addlegendimage{no markers,color=red}
+%\addlegendimage{no markers,color=black}
+
+
+
+
+%\node [draw,fill=white,font=\tiny,anchor= %north east] at (axis cs: 20, 0.5 ) { %$M_{\text{Tx}} = M_{\text{Rx}}= 2$ };
+%
+%analytical MRX =2
+\addplot+[smooth,color=green,solid, thick, every mark/.append style={solid, fill=gray!20} ,mark=none,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}]
+  table[row sep=crcr]{%
+-10	1.30654725464857\\
+-8	1.10594428157951\\
+-6	0.914396133286757\\
+-4	0.74643614920628\\
+-2	0.609025026675579\\
+0	0.502133450037746\\
+2	0.421587974525179\\
+4	0.361824270947698\\
+6	0.317568409257111\\
+8	0.284531164759468\\
+10	0.259485864081064\\
+12	0.240077108983716\\
+14	0.224621571081142\\
+16	0.211976720025033\\
+18	0.201401289289699\\
+20	0.192375495974288\\
+22	0.184469812653918\\
+24	0.177335202011092\\
+26	0.170758202320624\\
+28	0.164661527153574\\
+30	0.159010036624871\\
+};
+
+
+
+%numerical MRx =2
+\addplot+[only marks, color=green,  every mark/.append style={solid, fill=green!50} ,mark=square*,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}]
+  table[row sep=crcr]{%
+-10	1.30753887054814\\
+-8	1.10704542769836\\
+-6	0.915555877193476\\
+-4	0.747620478892971\\
+-2	0.610223418566237\\
+0	0.503350466493897\\
+2	0.422831021640063\\
+4	0.363097208942248\\
+6	0.318873034188576\\
+8	0.285872427783623\\
+10	0.260875104529179\\
+12	0.241529860442406\\
+14	0.226150212164862\\
+16	0.213581414629326\\
+18	0.203064149142716\\
+20	0.194061547340457\\
+22	0.186134843402375\\
+24	0.178937686472733\\
+26	0.172271483244288\\
+28	0.16608205814927\\
+30	0.160358324203904\\
+};
+
+%analytical MRX =3
+\addplot+[smooth,color=red,solid, thick, every mark/.append style={solid, fill=gray!20} ,mark=none,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}]
+  table[row sep=crcr]{%
+-10	1.38243786813532\\
+-8	1.20682888534432\\
+-6	1.03746722652625\\
+-4	0.887220552830741\\
+-2	0.762797261637945\\
+0	0.664901876703716\\
+2	0.590417590561449\\
+4	0.534722294442659\\
+6	0.493218480011058\\
+8	0.462043413294765\\
+10	0.438230079024909\\
+12	0.419595743754036\\
+14	0.404579319858073\\
+16	0.392113658115245\\
+18	0.381491803419213\\
+20	0.372215077256522\\
+22	0.36389896817248\\
+24	0.356274185554736\\
+26	0.349204347659044\\
+28	0.342632626090341\\
+30	0.336486090277948\\
+};
+
+
+
+%numerical MRx =3
+\addplot+[only marks, color=red,  every mark/.append style={solid, fill=red!50} ,mark=square*,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}]
+  table[row sep=crcr]{%
+-10	1.37859767717381\\
+-8	1.20258296504173\\
+-6	1.03313035079152\\
+-4	0.883089956358526\\
+-2	0.759071994373157\\
+0	0.661665556993409\\
+2	0.58766985120708\\
+4	0.532421493950824\\
+6	0.491310947614817\\
+8	0.46047524359615\\
+10	0.436949009853322\\
+12	0.418550917749464\\
+14	0.403721489015278\\
+16	0.391395041260319\\
+18	0.380865588952885\\
+20	0.371635964531921\\
+22	0.363325569898717\\
+24	0.355672499384962\\
+26	0.348550452246238\\
+28	0.341912777416089\\
+30	0.335693937455773\\
+};
+
+
+
+
+
+
+\addplot[smooth,color=green,solid line width=1.1pt, mark=none]
+  table[row sep=crcr]{%
+	50 2\\
+};\label{MC_MTX1}
+
+
+\addplot[smooth,color=red,solid line width=1.1pt, mark=none]
+  table[row sep=crcr]{%
+	50 2\\
+};\label{MC_MTX2}
+
+
+
+\node [draw,fill=white,font=\tiny,anchor= south west] at (axis cs: -10, 0.1 ) {
+\setlength{\tabcolsep}{0.5mm}
+\renewcommand{\arraystretch}{.8}
+\begin{tabular}{l l}
+\ref{MC_MTX1}{$\; M_{\text{Rx}} =2$} \\
+\ref{MC_MTX2}{$\; M_{\text{Rx}} =3$} \\
+%\ref{P5_Zz}{ MMSE ACE iter $i_{\text{max}}=20$} \\
+%\ref{P0_Zz}{ Optimal MMSE ACE QP \cite{LarsonB_2017} } \\
+%\ref{P1_Zz}{ joint MMDDT } \\
+%\ref{P4_Zz}{ MMSE} \\
+\end{tabular}
+};
+
+
+\end{axis}
+
+
+
+\end{tikzpicture}%

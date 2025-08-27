@@ -1,0 +1,153 @@
+% This file was created by matlab2tikz.
+%
+%The latest updates can be retrieved from
+%  http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz-matlab2tikz
+%where you can also make suggestions and rate matlab2tikz.
+%
+\definecolor{mycolor1}{rgb}{1.00000,0.00000,1.00000}%
+\definecolor{mycolor2}{rgb}{0.00000,1.00000,1.00000}%
+%
+\begin{tikzpicture}
+
+\begin{axis}[%
+width=4.521in,
+height=3.566in,
+at={(0.758in,0.481in)},
+scale only axis,
+xmin=-30,
+xmax=40,
+xlabel style={font=\color{white!15!black}},
+xlabel={SNR (dB)},
+ymin=0,
+ymax=15,
+ylabel style={font=\color{white!15!black}},
+ylabel={Capacidad (bits/s/Hz)},
+axis background/.style={fill=white},
+title style={font=\bfseries},
+%title={Capacidad vs. SNR para diferentes topologías de comparadores},
+xmajorgrids,
+ymajorgrids,
+legend style={at={(0.97,0.03)}, anchor=south east, legend cell align=left, align=left, draw=white!15!black}
+]
+\addplot [color=green, line width=2.0pt, mark=square, mark options={solid, green}]
+  table[row sep=crcr]{%
+-30	0.0355010862473758\\
+-25	0.111049339972103\\
+-20	0.339738568688113\\
+-15	0.978079913979174\\
+-10	2.45678991927034\\
+-5	4.92202215750768\\
+0	7.56172240726499\\
+5	9.36893192899013\\
+10	10.2626943120136\\
+15	10.6246887200075\\
+20	10.75375818648\\
+25	10.7966032227756\\
+30	10.8103864022784\\
+35	10.8147697525519\\
+40	10.8161584070008\\
+};
+\addlegendentry{Random}
+
+\addplot [color=blue, line width=2.0pt, mark=o, mark options={solid, blue}]
+  table[row sep=crcr]{%
+-30	0.0367549970205206\\
+-25	0.115034109927518\\
+-20	0.352206997588549\\
+-15	1.01274574491872\\
+-10	2.52622155473067\\
+-5	5.02437482913799\\
+0	7.80753908885573\\
+5	9.89581806648377\\
+10	11.024882287595\\
+15	11.5201743983807\\
+20	11.7092859406246\\
+25	11.7725334659029\\
+30	11.7948264153684\\
+35	11.8018283981062\\
+40	11.8041823537878\\
+};
+\addlegendentry{Optimized}
+
+\addplot [color=red, line width=2.0pt, mark=x, mark options={solid, red}]
+  table[row sep=crcr]{%
+-30	0.0413955755327091\\
+-25	0.129466570652294\\
+-20	0.395950902984412\\
+-15	1.14013332436809\\
+-10	2.88040073017717\\
+-5	5.90773006019922\\
+0	9.46588505131828\\
+5	12.1577143900402\\
+10	13.5702565293986\\
+15	14.1684792693708\\
+20	14.3934475168383\\
+25	14.4714691283809\\
+30	14.4971443170101\\
+35	14.505381906737\\
+40	14.5079994449267\\
+};
+\addlegendentry{Full}
+
+\addplot [color=black, dashdotted, line width=2.0pt]
+  table[row sep=crcr]{%
+-30	0.0324006323008277\\
+-25	0.101357917794552\\
+-20	0.31012999600217\\
+-15	0.892680130710706\\
+-10	2.23570708037236\\
+-5	4.42960358945161\\
+0	6.67067493153649\\
+5	8.10022653521928\\
+10	8.75244297678051\\
+15	8.99861258026013\\
+20	9.08262099656631\\
+25	9.10995618969265\\
+30	9.11868461681106\\
+35	9.12145349307184\\
+40	9.12232996787503\\
+};
+\addlegendentry{No Comparators}
+
+\addplot [color=mycolor1, line width=2.0pt, mark=diamond, mark options={solid, mycolor1}]
+  table[row sep=crcr]{%
+-30	0.0336320957260315\\
+-25	0.10523277010733\\
+-20	0.32220784093651\\
+-15	0.929542390577026\\
+-10	2.34518829700033\\
+-5	4.7436985034354\\
+0	7.43426190945574\\
+5	9.44589640096675\\
+10	10.5615746296172\\
+15	11.0759497057668\\
+20	11.2802165683921\\
+25	11.3522192430329\\
+30	11.3759418405321\\
+35	11.3835564309093\\
+40	11.3859756158842\\
+};
+\addlegendentry{Greedy}
+
+\addplot [color=mycolor2, line width=2.0pt, mark=triangle, mark options={solid, mycolor2}]
+  table[row sep=crcr]{%
+-30	0.0357809644711956\\
+-25	0.111896005299835\\
+-20	0.342078790428383\\
+-15	0.982970925218721\\
+-10	2.45973619328759\\
+-5	4.9074197624606\\
+0	7.55494848179423\\
+5	9.45018639401491\\
+10	10.4403279636801\\
+15	10.8572465767733\\
+20	11.0097787188154\\
+25	11.060683745233\\
+30	11.076320356811\\
+35	11.0812786168577\\
+40	11.0830373089033\\
+};
+\addlegendentry{SINR Search}
+
+\end{axis}
+\end{tikzpicture}%

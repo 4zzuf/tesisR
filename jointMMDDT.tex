@@ -1,0 +1,59 @@
+\subsubsection{Joint MMDDT}
+\label{sec:joint_MMDDT}
+ For the joint MMDDT precoding process, each sequence  ${\boldsymbol{x}}_{k}$ is forwarded to the TI ZX modulator for mapping  to the desired output pattern ${\boldsymbol{c}}_{\text{out}_{k}}$. In the ${\boldsymbol{c}}_{\text{out}}$ stacking block, all the ${\boldsymbol{c}}_{\text{out}_{k}}$ patterns are stacked  for further processing. The corresponding real-valued representation of the stacked vector ${\boldsymbol{c}}_{\text{out}}$ is a column vector of length $2N_{\text{u}}N_{\text{tot}}$, which reads as 
+%\begin{equation}
+%\begin{split}
+%{\boldsymbol{c}}_{\text{out}}^{R} =   \left [ \mathcal{R} \left \{ \tilde{\boldsymbol{c}}_{\text{out}_{1,1}} \right  \}  ; \mathcal{R} \left \{ \tilde{\boldsymbol{c}}_{\text{out}_{1,2}} \right  \};\cdots ;  \mathcal{R} \left \{ \tilde{\boldsymbol{c}}_{\text{out}_{k,l}} \right  \} ; \cdots; \mathcal{R} \left \{ \tilde{\boldsymbol{c}}_{\text{out}_{N_{\text{u}},N_{\text{r}}}} \right  \} \rigth.;\\
+%\left.  \mathcal{J} \left \{ \tilde{\boldsymbol{c}}_{\text{out}_{1,1}} \right  \}  ;\mathcal{J} \left \{ \tilde{\boldsymbol{c}}_{\text{out}_{1,2}} \right  \};\cdots;\mathcal{J} \left \{ \tilde{\boldsymbol{c}}_{\text{out}_{l,k}} \right  \};\cdots;\mathcal{J} \left \{ \tilde{\boldsymbol{c}}_{\text{out}_{N_{\text{u}},N_{\text{r}}}}\right \} \right ]
+ %\text{,}  
+%\end{split}
+%\end{equation} 
+\begin{equation}
+    \begin{split}
+   {\boldsymbol{c}}_{\text{out}_{R}} = \left[ \mathcal{R} \left \{ {\boldsymbol{c}}_{\text{out}_{1}} \right  \}^{T}, \cdots,  \mathcal{R} \left \{ {\boldsymbol{c}}_{\text{out}_{N_{\text{u}}}} \right  \}^{T}, % \right.,  \\  \left. 
+   \mathcal{J} \left \{ {\boldsymbol{c}}_{\text{out}_{1}} \right  \}^{T}  ,\cdots,\mathcal{J} \left \{ {\boldsymbol{c}}_{\text{out}_{N_{\text{u}}}}\right \}^{T}  \right]^{T} \text{.}% use height of \int
+    \end{split} 
+\end{equation}
+The ${\boldsymbol{c}}_{\text{out}_{R}} $ sequence serves as input to compute the space-time precoding vector ${\boldsymbol{p}}_{\text{x}_{R}}$, which is the solution of a  convex optimization problem. The waveform design optimization is addressed through the precoding optimization to maximize the minimum distance to the decision threshold of the received signal, termed $\gamma$. In the proposed maximization problem, all the users are addressed simultaneously, which is different from the approach used in \cite{LarsonB_2017,viveros2020_ICASSP}. Considering the maximum  total transmit energy per block ${E_{0}}$, 
+the corresponding equivalent optimization problem can be expressed in the epigraph form, cf.\cite[Sec.~4.1.3]{Boyd_2004},  with
+\begin{equation}
+\label{eq:convex2}
+\begin{aligned}
+& \mathrm{minimize}_{\boldsymbol{r}_{R}}
+& & \boldsymbol{a}^{{T}}\boldsymbol{r}_{R} \\
+& \text{subject to:}
+& &\boldsymbol{B}\boldsymbol{r}_{R}  \preceq  \boldsymbol{0} \\
+&&&\left ( \boldsymbol{W}\boldsymbol{r}_{R} \right )^{{T}}\left ( \boldsymbol{W}\boldsymbol{r}_{R} \right )  \leq  E_{0}\text{,}
+%&&& \left ( \boldsymbol{D}\boldsymbol{r}_{\text{k}} \right )^{\text{T}}\left ( \boldsymbol{D}\boldsymbol{r}_{\text{k}} \right ) \leq \delta {E_{0}}' 
+\end{aligned}
+\end{equation}
+where %${E_{0}}$ denotes the maximum transmit energy per block and
+\begin{equation*}
+\begin{aligned}
+& \boldsymbol{r}_{R}   & = & \left [  \boldsymbol{p}_{{x}_{{R}}}^T,\gamma \right ]^{{T}}\text{,}  &&\boldsymbol{a} = \left [ \boldsymbol{0}_{1\times 2N_{\text{t}}N_{\text{q}}},-1 \right]^{{T}} \\
+& \boldsymbol{B} &=& \left [-\boldsymbol{C}{\boldsymbol{H}}_{\text{eff}_{R}},\boldsymbol{1}_{2N_{\text{tot}}N_{\text{u}}\times 1 } \right]\text{,}  && \boldsymbol{C} = \textrm{diag}\left (  \boldsymbol{c}_{\text{out}_{R}}  \right )\\
+& \boldsymbol{W} &=&  \left [ \boldsymbol{A}, \boldsymbol{0}_{6N_{\text{tot}}N_{\text{t}}\times 1} \right] \text{,} && \boldsymbol{A} = \left ( \boldsymbol{I}_{2N_{\text{t}}} \otimes \boldsymbol{G}^T_{\textrm{Tx}}\boldsymbol{U} \right ) \text{.}\\
+%& \boldsymbol{V} &=& \textrm{diag} \left ( \boldsymbol{v} \right )\\
+%& \boldsymbol{v} &=& \left [\boldsymbol{0}_{1 \times p_{1}},\boldsymbol{1}_{1 \times N_{\text{q} - 2p_{1}}}, \boldsymbol{0}_{1 \times p_{1}} \right ] \\
+%& p_{1} &=& \left \lceil  p_{0} \right \rceil \\
+%& p_{0} &=& \frac{\left ( 1+\epsilon_{h} \right )N_{\text{q}}}{M\,M_{\text{Tx}}} \textrm{.}
+\end{aligned}
+\end{equation*}
+%in \eqref{eq:convex22}
+The optimization problem in \eqref{eq:convex2} has a linear objective, a quadratic, and a linear constraint, which is a particular case of the convex  quadratically constrained quadratic program (QCQP), cf.\cite[Sec.~4.4]{Boyd_2004}. In the formulation of the convex optimization problem in \eqref{eq:convex2}, the  objective function corresponds to the maximization  of the minimum distance to the decision threshold of the received signal in the noise free case, where the vector $\boldsymbol{r}_{R}$  contains the temporal precoding vector of all the users  and the distance to the decision threshold $\gamma$, which corresponds to its last entry. The first constraint addresses the optimization problem to maximize the minimum distance to the decision threshold in the desired direction induced by $\boldsymbol{c}_{\text{out}_{R}}$ considering the effective channel $\boldsymbol{H}_{\text{eff}_{R}}$. The second constraint with $\boldsymbol{W}$ accounts for the maximum transmit energy constraint. In the following, the precoding vector corresponding to the optimal solution in \eqref{eq:convex2} is denoted by $\boldsymbol{p}_{\textrm{x}_{R_\text{joint}}}$. Note that for a given problem, the optimal precoding vector $\boldsymbol{p}_{\textrm{x}_{R_\text{joint}}}$ scales proportionally with $\sqrt{E_{0}}$ and $\gamma$ in terms of $\boldsymbol{p}_{\textrm{x}_{R_\text{joint}}} \propto \sqrt{E_{0}} \propto \gamma$. In other words, optimal precoding vectors with different power constraints can be readily extracted from the solution in \eqref{eq:convex2}. Therefore, an equivalent problem formulation to \eqref{eq:convex2} is given by a reverse problem formulation in terms of a  power minimization problem for a given positive scalar value for $\gamma$. The corresponding  problem formulation is described as follows
+\begin{equation}
+\label{eq:convex22}
+\begin{aligned}
+& \mathrm{minimize}_{\boldsymbol{r}_{\text{p}_{R}}}
+& &  \left ( \boldsymbol{A}\boldsymbol{r}_{\text{p}_{R}} \right )^{{T}}\left ( \boldsymbol{A}\boldsymbol{r}_{\text{p}_{R}} \right )  \\
+& \text{subject to:}
+& & \boldsymbol{B}_{\text{opt}}\boldsymbol{r}_{\text{p}_{R}} \preceq   -\gamma\boldsymbol{1} \text{,} \\
+%&&& \left ( \boldsymbol{W}\boldsymbol{r} \right )^{\text{T}}\left ( \boldsymbol{W}\boldsymbol{r} \right ) \leq E_{0}\text{,}
+%&&& \left ( \boldsymbol{D}\boldsymbol{r}_{\text{k}} \right )^{\text{T}}\left ( \boldsymbol{D}\boldsymbol{r}_{\text{k}} \right ) \leq \delta {E_{0}}' 
+\end{aligned}
+\end{equation} 
+where  $\boldsymbol{B}_{\text{opt}} = -\boldsymbol{C}{\boldsymbol{H}}_{\text{eff}_{R}}$.  The problem formulation in \eqref{eq:convex22} corresponds to a convex quadratic program given that $\boldsymbol{A}^{T}\boldsymbol{A}$ is positive semi-definite. In this case, the precoding vector   $\boldsymbol{p}_{\text{x}_{R}}$  is a scaled  version of the optimization variable in terms of $\boldsymbol{r}_{\text{p}_{R}} = \alpha \boldsymbol{p}_{\text{x}_{R}} $.
+%\begin{align}
+%\boldsymbol{r}_{\text{p}_{R}} = %\alpha \boldsymbol{p}_{\text{x}_{R}} %= \alpha \left [ \mathcal{R}\left \{ %\boldsymbol{p}_{\text{x}_{\text{1}}}\%right \}^{T},\mathcal{R}\left \{ %\boldsymbol{p}_{\text{x}_{\text{2}}}\%right \}^{T}, \cdots, %\mathcal{R}\left \{ %\boldsymbol{p}_{\text{x}_{N_{\text{u}%}}}\right \}^{T},\mathcal{J}\left \{ %\boldsymbol{p}_{\text{x}_{\text{1}}}\%right \}^{T},\mathcal{J}\left \{ %\boldsymbol{p}_{\text{x}_{\text{2}}}\%right \}^{T},\cdots,\mathcal{J}\left %\{ \boldsymbol{p}_{\text{x}_{N_{\text%{u}}}}\right \}^{T} \right %]^{{T}}\text{.}
+%\end{align}
+The solution to the problem in \eqref{eq:convex2} can be obtained by scaling the solution of \eqref{eq:convex22}  such that the total power constraint holds with equality. Taking into account the power constraint $\left ( \boldsymbol{W}\boldsymbol{r}_{R} \right )^{\text{T}}\left ( \boldsymbol{W}\boldsymbol{r}_{R} \right ) = E_{0}$ and the power of the scaled version $\left ( \boldsymbol{A}\boldsymbol{r}_{\text{p}_{R}} \right )^{\text{T}}\left ( \boldsymbol{A}\boldsymbol{r}_{\text{p}_{R}} \right ) = E$, it is possible to extract $\boldsymbol{p}_{\textrm{x}_{R_\text{joint}}}$ from $\boldsymbol{r}_{\text{p}_{R}}$ with the scaling factor given by $\alpha  =\sqrt{E/E_{0}}$. With this, the  precoding vector reads as $\boldsymbol{p}_{\textrm{x}_{R_\text{joint}}} = \boldsymbol{r}_{\text{p}_{R}}/{\alpha}$.

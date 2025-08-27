@@ -1,0 +1,113 @@
+\begin{tikzpicture}
+    \begin{semilogyaxis}[
+        width=\textwidth,
+        height=0.6\textwidth,
+        xlabel={SNR (dB)},
+        ylabel={BER},
+        grid=both,
+        minor grid style={dotted},
+        major grid style={solid, gray!50},
+        legend style={at={(0.5,-0.25)}, anchor=north, legend columns=2},  
+        legend cell align={left},
+        title={Performance LRA-MMSE detector and comparator network Nr = 2},
+        title style={font=\bfseries},
+        ticklabel style={font=\small},
+        label style={font=\small},
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    ]
+%%%%%%%%%%%%%% Full
+\addplot[blue, thick, mark=*] table{
+-10	0.357313000000000
+-8	0.328056000000000
+-6	0.295475000000000
+-4	0.261269000000000
+-2	0.226468000000000
+0	0.192648500000000
+2	0.161770500000000
+4	0.135399500000000
+6	0.113313500000000
+8	0.0958075000000000
+10	0.0831990000000000
+12	0.0740825000000000
+14	0.0679660000000000
+16	0.0635610000000000
+18	0.0599395000000000
+20	0.0578570000000000
+};
+\addlegendentry{Full ($\alpha_\textsubscript{full}=6$) \eqref{short_full}};
+%%%%%%%%%%%%%%%Random
+\addplot[violet, thick, mark=*] table{
+-10	0.360049000000000
+-8	0.331220500000000
+-6	0.299190500000000
+-4	0.266115500000000
+-2	0.232780000000000
+0	0.201171500000000
+2	0.171651500000000
+4	0.145412000000000
+6	0.124884000000000
+8	0.108941500000000
+10	0.0977630000000000
+12	0.0889185000000000
+14	0.0835740000000000
+16	0.0789340000000000
+18	0.0757000000000000
+20	0.0742575000000000
+};
+\addlegendentry{Random ($\alpha_\textsubscript{partial}=4$) \eqref{short_random}};
+%%%%%%%%%%%%%%%%%%%%%Without comparator network%%%%%%%%%%%%%%%%%%%%%
+\addplot[cyan, thick, mark=*] table{
+-10	0.370750500000000
+-8	0.343947500000000
+-6	0.314637500000000
+-4	0.283868000000000
+-2	0.253872000000000
+0	0.225023000000000
+2	0.199587500000000
+4	0.178762000000000
+6	0.161751000000000
+8	0.149890500000000
+10	0.139852500000000
+12	0.132558500000000
+14	0.128399500000000
+16	0.126153500000000
+18	0.123552000000000
+20	0.123195000000000
+};
+\addlegendentry{Without comparator network \eqref{without}};
+
+%%%%%SINR
+\addplot[black, thick] table{
+-10	0.360080500000000
+-8	0.330936000000000
+-6	0.299036500000000
+-4	0.265699500000000
+-2	0.232067500000000
+0	0.199216000000000
+2	0.169820500000000
+4	0.143261000000000
+6	0.122501000000000
+8	0.106281000000000
+10	0.0931090000000000
+12	0.0843990000000000
+14	0.0793765000000000
+16	0.0741020000000000
+18	0.0711855000000000
+20	0.0702745000000000
+
+};
+\addlegendentry{SINR Algorithm \ref{alg:SINR} 
+($\alpha_\textsubscript{partial}=4$)};
+    \end{semilogyaxis}
+    \end{tikzpicture}
+    
+
+
+
+
+
+
+
+
+
+

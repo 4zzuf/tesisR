@@ -1,0 +1,76 @@
+
+\usepackage{tikz}
+\usetikzlibrary{positioning, shapes.geometric}
+
+\def\antenna{
+    -- +(0mm,2.0mm) -- +(1.625mm,4.5mm) -- +(-1.625mm,4.5mm) -- +(0mm,2.0mm)
+}
+
+\tikzset{%
+    harddecision/.style={draw, 
+        path picture={
+            % Obtener el ancho y alto del nodo de imagen de ruta
+            \pgfpointdiff{\pgfpointanchor{path picture bounding box}{north east}}%
+            {\pgfpointanchor{path picture bounding box}{south west}}
+            \pgfgetlastxy\x\y
+            \tikzset{x=\x*.4, y=\y*.4}
+            %
+            % Dibujo de anotación
+            \draw (-0.5,-0.5)--(0,-0.5)--(0,0.5)--(0.5,0.5);  
+            \draw (-0.25,0)--(0.25,0);
+    }}
+}
+
+
+\begin{tikzpicture}
+    % Terminales
+    \node (c0) {\footnotesize Terminal 1};
+    \node[coordinate,right= 0.5cm of c0] (c2) {};
+    \node[below= 0.6cm of c0] (c222) {\tiny \textbullet};
+    \node[below= 0.04cm of c222] (c2222) {\tiny \textbullet};
+    \node[below= 0.04cm of c2222] (c22222) {\tiny \textbullet};
+    
+    \node[below= 2.4cm of c0] (c00) {\footnotesize Terminal $N_t$};
+    \node[coordinate,right= 0.4cm of c00] (c22) {};
+
+    %% Bloques Real e Imaginario
+    \node[coordinate,right= 0.5cm of c2] (c4) {};
+    \node[coordinate,below= 0.9cm of c4] (c42) {};
+    \node[dspsquare, right= 1cm of c2,minimum width=1.4cm] (c5) {\footnotesize $\mathfrak{R}\{\cdot\}$};
+    \node[dspsquare, below= 0.1cm of c5,minimum width=1.4cm] (c52) {\footnotesize $\mathfrak{I}\{\cdot\}$};
+    
+    \node[coordinate,right= 0.5cm of c22] (c43) {};
+    \node[coordinate,below= 0.9cm of c43] (c44) {};
+    \node[dspsquare, right= 1cm of c22,minimum width=1.4cm] (c53) {\footnotesize $\mathfrak{R}\{\cdot\}$};
+    \node[dspsquare, below= 0.1cm of c53,minimum width=1.4cm] (c54) {\footnotesize $\mathfrak{I}\{\cdot\}$};
+    
+    %% Comparadores
+    \node[coordinate,below= 1.6cm of c5] (comparadores1) {};
+    \node[coordinate,below= 0.9cm of c53] (comparadores2) {};
+
+    % Comparadores con red de cuantificación
+    \node[draw, below= 1cm of c5] (comp1) {\footnotesize Comparador};
+    \node[draw, below= 1cm of c53] (comp2) {\footnotesize Comparador};
+
+    % Enlaces hacia los comparadores
+    \draw[->] (c5) -- (comp1);
+    \draw[->] (c53) -- (comp2);
+
+    % Salidas de los comparadores a las siguientes etapas
+    \node[draw, right= 1cm of comp1] (out1) {};
+    \node[draw, right= 1cm of comp2] (out2) {};
+
+    \draw[->] (comp1) -- (out1);
+    \draw[->] (comp2) -- (out2);
+
+    %% Detector
+    \node[coordinate, below= 1.5cm of out1] (detector1) {};
+    \node[coordinate, below= 1.5cm of out2] (detector2) {};
+
+    % Detector LRA-MMSE
+    \node[dspsquare, right= 1cm of out1, minimum width=1.4cm] (det1) {\footnotesize Detector};
+    \node[dspsquare, right= 1cm of out2, minimum width=1.4cm] (det2) {\footnotesize Detector};
+
+    \draw[->] (out1) -- (det1);
+    \draw[->] (out2) -- (det2);
+\end{tikzpicture}

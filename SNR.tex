@@ -1,0 +1,132 @@
+%
+\definecolor{mycolor1}{rgb}{0.00000,1.00000,1.00000}%
+%
+\begin{tikzpicture}
+
+\begin{axis}[%
+width=4.521in,
+height=3.566in,
+at={(0.758in,0.481in)},
+scale only axis,
+xmin=4,
+xmax=16,
+xlabel style={font=\color{white!15!black}},
+xlabel={Number of Receiver Antennas ($N_r$)},
+ymin=4,
+ymax=16,
+%ylabel style={font=\color{white!15!black}},
+ylabel={Sum Rate (bits/s/Hz)},
+axis background/.style={fill=white},
+title style={font=\bfseries},
+%title={Capacity vs. Number of Receiver Antennas for Fixed SNR (15 dB)},
+xmajorgrids,
+ymajorgrids,
+legend style={
+    legend cell align=left,
+    align=left,
+    font=\normalsize, % Tamaño de la fuente reducido
+    draw=white!15!black,
+    at={(1,0)}, % Alineado con el borde inferior derecho
+    anchor=south east,
+    column sep=1ex,
+    legend columns=1
+}
+]
+\addplot [color=green, line width=2.0pt, mark=square, mark options={solid, green}]
+  table[row sep=crcr]{%
+4	6.94081022042611\\
+6	8.74240243071915\\
+8	10.0133335056731\\
+10	10.8924651143106\\
+12	11.5959796794072\\
+14	12.1308335043443\\
+16	12.5740836929236\\
+};
+\addlegendentry{Random C.N., $\alpha=4N_r$}
+
+\addplot [color=blue, line width=2.0pt, mark=o, mark options={solid, blue}]
+  table[row sep=crcr]{%
+4	7.41813364926265\\
+6	9.6189503229914\\
+8	10.9858064761149\\
+10	11.8795250369267\\
+12	12.4936031981216\\
+14	12.9223413492488\\
+16	13.2207818115134\\
+};
+\addlegendentry{Proposed Optimized C.N., $\alpha=4N_r$}
+
+% \addplot [color=red, line width=2.0pt, mark=triangle, mark options={solid, red}]
+%   table[row sep=crcr]{%
+% 4	7.86408703597958\\
+% 6	10.6669811902036\\
+% 8	12.3724426343079\\
+% 10	13.4422767254484\\
+% 12	14.1566527616464\\
+% 14	14.6455528286819\\
+% 16	14.9914402628777\\
+% };
+% %\addlegendentry{Fully connected C. N.}
+
+\addplot [color=black, line width=2.0pt, mark=x, mark options={solid, black}]
+  table[row sep=crcr]{%
+4	4.70363937573361\\
+6	6.20264239851409\\
+8	7.36467540825394\\
+10	8.26563774664611\\
+12	9.00160879725205\\
+14	9.60660039472701\\
+16	10.1092681098411\\
+};
+\addlegendentry{Without C.N.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \addplot [color=green, line width=2.0pt, mark=square, mark options={solid, green}]
+%   table[row sep=crcr]{%
+% 4	5.96572421079494\\
+% 6	7.70028838076364\\
+% 8	8.98400355551763\\
+% 10	9.91220274990309\\
+% 12	10.6082254973043\\
+% 14	11.1768888951387\\
+% 16	11.6712922810203\\
+% };
+% \addlegendentry{Random C. N.}
+
+% \addplot [color=blue, line width=2.0pt, mark=o, mark options={solid, blue}]
+%   table[row sep=crcr]{%
+% 4	6.57874074977998\\
+% 6	8.58457112231165\\
+% 8	9.91053256811072\\
+% 10	10.8345956099436\\
+% 12	11.512441045477\\
+% 14	12.0128998441398\\
+% 16	12.3959331752009\\
+% };
+% \addlegendentry{Proposed Optimized C. N.}
+
+\addplot [color=red, line width=2.0pt, mark=triangle, mark options={solid, red}]
+  table[row sep=crcr]{%
+4	7.86822826355708\\
+6	10.6923692785457\\
+8	12.3818138710212\\
+10	13.4416417994207\\
+12	14.1541578713604\\
+14	14.6379208348192\\
+16	14.9936320018789\\
+};
+\addlegendentry{Full C. N.}
+
+% \addplot [color=black, line width=2.0pt, mark=x, mark options={solid, black}]
+%   table[row sep=crcr]{%
+% 4	4.70201476014698\\
+% 6	6.2223732351945\\
+% 8	7.3665891499128\\
+% 10	8.26816139866956\\
+% 12	8.99826798558463\\
+% 14	9.59650394775559\\
+% 16	10.1124204006234\\
+% };
+% \addlegendentry{Without C. N.}
+
+\end{axis}
+\end{tikzpicture}%

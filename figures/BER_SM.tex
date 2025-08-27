@@ -1,0 +1,186 @@
+\usetikzlibrary{positioning,calc}
+
+% defining custom colors
+\definecolor{mycolor1}{rgb}{0.00000,1.00000,1.00000}%
+\definecolor{mycolor2}{rgb}{1.00000,0.00000,1.00000}%
+\definecolor{mycolor3}{rgb}{0.83,0.69,0.22}%
+
+\pgfplotsset{every axis label/.append style={font=\footnotesize},
+every tick label/.append style={font=\footnotesize}
+}
+
+% Add a (a) below x-axis
+%\pgfplotsset{
+    %every axis/.append style={
+        %extra description/.code={
+            %\node at (0.5,-0.3) {(a)};
+        %},
+    %},
+%}
+
+\begin{tikzpicture}[font=\footnotesize] 
+
+\begin{axis}[%
+%width=3.45in,
+%height=2.25in,
+%width=0.95\columnwidth,%5.63489583333333in,
+%height=0.8\columnwidth,%4.16838541666667in,
+width=0.6\columnwidth,
+height=0.4\columnwidth,%4.16838541666667in,
+ymode=log,
+scale only axis,
+xmin  = -10, 
+xmax  = 30,
+xlabel= {SNR [dB]},
+xmajorgrids,
+ymin=0,
+ymax=4,
+ylabel={BER},
+ymajorgrids,
+%legend entries={QPSK, $M_{\text{Rx}}=M_{\text{Tx}} = 3$,                $M_{\text{Rx}}=M_{\text{Tx}} = 2$},
+legend entries={TI ZX MMDDT, proposed waveform,  random ZX transceiver \cite{deng2019bandlimited}, Golay ZX transceiver \cite{deng2019bandlimited} },
+legend style={at={(0,0)},anchor=south  west,draw=black,fill=white,legend cell align=left,font=\tiny}
+]
+%thick
+\addlegendimage{smooth,color=black, only marks, line width=0.75pt, style={solid,fill=black!50}, mark=diamond*, 
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}}
+\addlegendimage{smooth,color=red, only marks, line width=0.75pt, style={solid,fill=red!50}, mark=*,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}}
+\addlegendimage{smooth,color=cyan, only marks, line width=0.75pt, style={solid,fill=cyan!50}, mark=square*,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}}
+\addlegendimage{smooth,color=green,only marks, line width=0.75pt, style={solid,fill=green!50}, mark=triangle*, 
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}}
+
+
+%% TI ZX MMDDT MRX= 3
+
+\addplot+[solid, color=black, every mark/.append style={solid, fill=black!50}, mark=diamond*, mark repeat=1, line width=1.0pt]
+  table[row sep=crcr]{%
+-10	0.459263888888889\\
+-8	0.440305555555556\\
+-6	0.411416666666667\\
+-4	0.381763888888889\\
+-2	0.341277777777778\\
+0	0.299152777777778\\
+2	0.246069444444444\\
+4	0.197222222222222\\
+6	0.146472222222222\\
+8	0.101680555555556\\
+10	0.0615555555555556\\
+12	0.0307916666666667\\
+14	0.01225\\
+16	0.00355555555555556\\
+18	0.000791666666666667\\
+20	8.33333333333333e-05\\
+22	1.38888888888889e-05\\
+24	0\\
+26	0\\
+28	0\\
+30	0\\
+  };
+
+%% waveform design MRX= 3
+\addplot+[solid, color=red, every mark/.append style={solid, fill=red!50}, mark=*, mark repeat=1, line width=1.0pt]
+  table[row sep=crcr]{%
+-10	0.463776666666667\\
+-8	0.444889166666667\\
+-6	0.419326666666667\\
+-4	0.384619166666667\\
+-2	0.342468333333333\\
+0	0.292285833333333\\
+2	0.23956\\
+4	0.189190833333333\\
+6	0.1420225\\
+8	0.0996891666666667\\
+10	0.0627008333333333\\
+12	0.0326841666666667\\
+14	0.0129175\\
+16	0.00342583333333333\\
+18	0.000538333333333333\\
+20	4.08333333333333e-05\\
+22	2.5e-06\\
+24	0\\
+26	0\\
+28	0\\
+30	0\\
+};
+%BER GRAY chinos
+\addplot+[solid, color=green, every mark/.append style={solid, fill=green!50}, mark=triangle*, mark repeat=1, line width=1.0pt]
+  table[row sep=crcr]{%
+-10	0.382305555555556\\
+-8	0.358513888888889\\
+-6	0.322865740740741\\
+-4	0.289509259259259\\
+-2	0.251296296296296\\
+0	0.21749537037037\\
+2	0.184787037037037\\
+4	0.154106481481481\\
+6	0.124703703703704\\
+8	0.0973148148148148\\
+10	0.072287037037037\\
+12	0.0524351851851852\\
+14	0.0365231481481481\\
+16	0.0237546296296296\\
+18	0.0160185185185185\\
+20	0.00923148148148148\\
+22	0.00489814814814815\\
+24	0.0024212962962963\\
+26	0.00106018518518519\\
+28	0.000412037037037037\\
+30	0.000152777777777778\\
+};
+%
+%BER Random chinos
+\addplot+[solid, color=cyan, every mark/.append style={solid, fill=cyan!50}, mark=square*, mark repeat=1, line width=1.0pt]
+  table[row sep=crcr]{%
+-10	0.455548611111111\\
+-8	0.445993055555556\\
+-6	0.433833333333333\\
+-4	0.415256944444444\\
+-2	0.398715277777778\\
+0	0.375854166666667\\
+2	0.350763888888889\\
+4	0.316743055555556\\
+6	0.279722222222222\\
+8	0.233576388888889\\
+10	0.189520833333333\\
+12	0.146125\\
+14	0.103972222222222\\
+16	0.0628194444444444\\
+18	0.0356944444444444\\
+20	0.0210208333333333\\
+22	0.0112986111111111\\
+24	0.00513888888888889\\
+26	0.00209722222222222\\
+28	0.000631944444444444\\
+30	0.000236111111111111\\
+};
+
+\addplot[color=black,dashed, mark=none, line width=0.75pt,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}]
+  table[row sep=crcr]{%
+	1 50\\
+};\label{iterC55}
+
+\addplot[color=black, solid, mark=none, line width=0.75pt,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}]
+  table[row sep=crcr]{%
+	1 50\\
+};\label{iterC66}
+
+%\node [draw,fill=white,font=\tin%y,anchor=north east] at (axis %cs: 30,4) {
+%\setlength{\tabcolsep}{0.4mm}
+%\renewcommand{\arraystretch}{.8}
+%\begin{tabular}{l l}
+%\ref{iterC55} & { %$M_{\text{Rx}}=2$}\\
+%\ref{iterC66} & { %$M_{\text{Rx}}=3$}\\
+%%\ref{iterC3} & { %$i_{\text{max}}=10$}\\
+%%\ref{iterC4} & { %$i_{\text{max}}=20$}\\
+%%\ref{iterC5} & { %$i_{\text{max}}=30$}\\
+%%\ref{iterC6} & { %$i_{\text{max}}=50$}\\
+%\end{tabular}
+%};
+
+\end{axis}
+
+\end{tikzpicture}%

@@ -1,0 +1,24 @@
+\subsubsection{Iterative MMSE ACE Algortihm}
+The iterative MMSE ACE algorithm is proposed as an alternative approach to finding an approximate solution for the problem in \eqref{eq:MMSE_AC} with an iterative strategy. The initial step to find $\boldsymbol{s} \in S({\boldsymbol{c}}_{\text{out}})$ is to solve the MMSE problem using \eqref{eq:px_opt} considering ${\boldsymbol{c}}_{\text{out}}$. With the corresponding  precoding vector ${\boldsymbol{p}}_{\text{x}}$, the auxiliary vector ${\boldsymbol{s}}_{\text{p}}$ is calculated by ${\boldsymbol{s}}_{\text{p}} = f{\boldsymbol{H}}_{\text{eff}} {\boldsymbol{p}}_{\text{x}}$.
+%\begin{equation}
+%{\boldsymbol{s}}_{\text{p}} = f{\boldsymbol{H}}_{\text{eff}} {\boldsymbol{p}}_{\text{x}}\text{.}
+%\end{equation}
+Note that the vector ${\boldsymbol{s}}_{\text{p}}$ can include samples  with small amplitudes, i.e.,   $-1<\boldsymbol{s}_{\text{p}_{i}}<1$. %i.e., $\left |{\boldsymbol{s}}_{\text{p}_{i}} \right | < 1 $. 
+ In this case, such samples are \textcolor{g2}{forced to the corresponding samples given in ${\boldsymbol{c}}_{\text{out}} \in \{1, -1\}$}. Accordingly, the vector ${\boldsymbol{s}}$ is determined by  ${\boldsymbol{s}}_{\text{p}}$ and ${\boldsymbol{c}}_{\text{out}}$  jointly. Subsequently,  the problem in \eqref{eq:MMSE_AC} is solved like in \eqref{eq:px_opt} with the fixed vector ${\boldsymbol{s}}$ instead of ${\boldsymbol{c}}_{\text{out}}$. The process is repeated until a convergence criterion is reached, e.g., a maximum number of iterations. The process is summarized in Algorithm~\ref{alg:PGD}. 
+ \begin{algorithm}[t]
+\footnotesize
+		\caption{\footnotesize{Proposed iterative MMSE ACE algorithm}}
+		\label{alg:PGD}
+				\begin{algorithmic}[1]
+			\STATE Calculate  ${\boldsymbol{p}}_{\text{x}} \text{and }\; f \to $   by \eqref{eq:px_opt} for a given ${\boldsymbol{c}}_{\text{out}}$ vector\\
+			\textbf{repeat}\\ 
+			\STATE Calculate ${\boldsymbol{s}}_{\text{p}}= f{\boldsymbol{H}}_{\text{eff}} {\boldsymbol{p}}_{\text{x}}$
+			\STATE Extract samples from $\boldsymbol{s}_{\text{p}}$ such that   $\to \boldsymbol{s}_{\text{aux}} = \left \{{\boldsymbol{s}}_{\text{p}_{i}} \mid  \left |{\boldsymbol{s}}_{\text{p}_{i}} \right | <  1 \right \}$
+			\STATE Bring $\boldsymbol{s}_{\text{aux}}$  to -1 or 1 according to ${\boldsymbol{c}}_{\text{out}}$ 
+			\STATE Generate $ \boldsymbol{s}\text{,}\to \boldsymbol{s} = \left \{{\boldsymbol{s}}_{\text{p}} \mid  \left |{\boldsymbol{s}}_{\text{p}_{i}} \right | <  1  = \boldsymbol{s}_{\text{aux}_{i}}\right \}$
+			\STATE Calculate ${\boldsymbol{p}}_{\text{x}}$ and $f \to $ by \eqref{eq:px_opt}  with  $ \boldsymbol{s}$ instead of ${\boldsymbol{c}}_{\text{out}}$ \\
+			\textbf{until} convergence criterion triggers
+		\end{algorithmic}
+		\end{algorithm}
+
+

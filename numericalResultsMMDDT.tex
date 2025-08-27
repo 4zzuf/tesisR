@@ -1,0 +1,32 @@
+\subsection{Numerical Results}
+This section presents the numerical evaluation of the  proposed MMDDT TI ZX precoding techniques, in terms of the uncoded BER. The proposed precoding methods are compared with the state-of-the-art method in terms of quantization precoding \cite{LarsonB_2017}. The simulations were carried out for different sets of signaling rate (${M_{\text{Tx}}}/T$)  and sampling rate (${M_{\text{Rx}}}/T$). For all the evaluated configurations, $g_{\text{Tx}}(t)$ is an RC filter and the receive  filter $g_{\text{Rx}}(t)$  is \textcolor{r}{an} RRC filter, where the roll-off factors are $\epsilon_{\text{Tx}} = \epsilon_{\text{Rx}} = 0.22$, as in \cite{LarsonB_2017}. The bandwidth is defined with $W_{\text{Rx}}=W_{\text{Tx}} =\left ( 1 + \epsilon_{\text{Tx}} \right )/T_{\text{s}}$, wherein the simulations it is considered $T = T_{\text{s}}$. A Rayleigh fading model is considered for the channel matrix ${\boldsymbol{H}}$, whose entries are i.i.d. zero-mean complex Gaussian distributed with unit variance. Moreover, in all the evaluated scenarios, the BS is equipped with $N_{\text{t}} = 8$ antennas, $N_{\text{u}} = 2$ users, $N = 30$ Nyquist intervals, and maximum energy constraint $E_{\text{0}}$. The SNR is defined by the ratio between the transmit power and the  noise power in the occupied bandwidth. With noise spectral density $N_0$, the SNR can be defined as
+\begin{equation}
+\label{SNRMMDDT}
+    \mathrm{SNR} = \frac{ E_0/(NT) }{N_0 (1+\epsilon_\mathrm{Tx})/T} = \frac{E_0}{N N_0 (1+\epsilon_\mathrm{Tx})}.
+\end{equation}
+Note that \eqref{SNRMMDDT} can also be interpreted as the common receive SNR (in the occupied frequency band) for the case of uncorrelated  signals at the transmit antennas.
+\begin{figure}[H]
+\begin{center}
+\input{figures/modulation_comparisona}
+\captionsetup{justification=centering,font=scriptsize}
+\caption{BER comparison of the considered modulations. In (a) for $M_{\text{Rx}}=2$ and in (b) for $M_{\text{Rx}}= 3$.} 
+\label{fig:BER_QP}    
+\end{center}
+\end{figure}
+
+A BER comparison  between TI ZX modulation,  QP modulation  \cite{LarsonB_2017} and RLL modulation \cite{Landau_EURASIP} is presented, where the established precoding methods are considered with per user per dimension MMDDT in combination with spatial ZF precoding \cite{viveros2020_ICASSP}, \cite{LarsonB_2017}.
+
+The TI ZX modulation and QP modulation approaches are evaluated with the same rate and under the same simulation environment for different sets. The considered modulations result in different data rate: For TI ZX with $M_{\text{Rx}}= 3$, $2$ bit/$T$/dim  and with $M_{\text{Rx}}= 2$,  $1.5$ bit/$T$/dim. In the case of RLL sequences for $M_{\text{Rx}}= 2$ and parameter $d =1$,  $1.33$ bit/$T$/dim are considered and for $M_{\text{Rx}}= 3$ and  $d =2$, $1.5$  bit/$T$/dim. With this, the throughput for TI ZX is higher than the  throughput for RLL and QPSK.
+
+Fig.~\ref{fig:BER_QP} compares the  TI ZX modulation, QP modulation \cite{LarsonB_2017} and RLL sequences in terms of the BER. It can be observed that the TI ZX modulation yields better performance than QP modulation, which can be explained by the fact that TI ZX modulation sequences contain  on average, a smaller number of zero-crossings in comparison with sequences constructed with QP modulation \cite{LarsonB_2017}. In the presence of appropriate bandlimitation,  the QP method with its relatively large number of zero-crossings, indirectly yields a lower performance in the waveform optimization. Note that, without  bandlimitation, QP modulation \cite{LarsonB_2017} and the proposed TI ZX modulation can be equivalent in terms of $\gamma$ or MSE as shown in  \cite[Fig.~3]{viveros2020_ICASSP} and  \cite[Fig.~3]{viveros2020_WSA}, where the effect of bandlimitation is investigated.  On the other hand, RLL mapping achieves a lower BER than TI ZX and QP modulation approaches.  However,  the proposed TI ZX yields a higher data rate and its detection scheme has lower complexity than the Viterbi detector for RLL sequences \cite{Neuhaus_ViVeros}. Note that sequence construction with 4ASK symbols \cite{Haelsig_VTC2014_Fall, Son2019, Landau_EURASIP} has a lower computational complexity than the proposed modulation approach but would result in out-of-band radiation.
+
+The BER comparison of the  MMDDT based precoding techniques is shown in Fig.~\ref{fig:MMDDT_BER}. It can be observed that in the high SNR regime, the established MMDDT ZF precoding technique is  outperformed significantly by the precoders considering the MMDDT criterion jointly in space and time. Moreover, Fig.~\ref{fig:MMDDT_BER}  shows that the alternative formulation of the joint MMDDT with \eqref{eq:convex22} yields an equivalent performance to the direct joint MMDDT formulation \eqref{eq:convex2}. A complexity performance trade-off is found in the total MMDDT ZF \eqref{eq:convex3}, which yields a better BER performance than the MMDDT ZF while having the lowest computational complexity among all the methods, as confirmed in Table~\ref{tab:anyls}.
+
+\begin{figure}[H]
+\begin{center}
+\input{figures/MMDDT_BER}
+\captionsetup{justification=centering,font=scriptsize}
+\caption{BER vs. SNR for  Joint MMDDT and Total MMDDT ZF with $M_{\text{Rx}}= M_{\text{Tx}}=2$, considering the proposed TI ZX modulation.} 
+\label{fig:MMDDT_BER}   
+\end{center}
+\end{figure}

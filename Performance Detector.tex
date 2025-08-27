@@ -1,0 +1,126 @@
+
+\begin{tikzpicture}
+   \begin{semilogyaxis}[
+        width=\textwidth,
+        height=0.6\textwidth,
+        xlabel={SNR (dB)},
+        ylabel={BER},
+        grid=both,
+        minor grid style={dotted},
+        major grid style={solid, gray!50},
+        legend style={at={(0.5,-0.25)}, anchor=north, legend columns=2},  
+        legend cell align={left},
+        title={Performance of linear detectors},
+        title style={font=\bfseries},
+        ticklabel style={font=\small},
+        label style={font=\small},
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    ]
+    
+
+    % MMSE Detector
+    \addplot[black, thick] coordinates {
+      (-10, 0.33691)
+      (-8, 0.23345)
+      (-6, 0.140088)
+      (-4, 0.068568)
+      (-2, 0.025776)
+      (0, 0.006678)
+      (2, 0.001105)
+      (4, 9.4e-05)
+      (6, 6e-06)
+      (8, 0)
+      (10, 0)
+      (12, 0)
+      (14, 0)
+      (16, 0)
+      (18, 0)
+      (20, 0)
+    };
+    \addlegendentry{MMSE Detector  \eqref{eqn:W_MMSE}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    % Matched Filter
+    \addplot[blue, thick, mark=triangle*] coordinates {
+      (-10, 0.355700333333333)
+      (-8, 0.260033333333333)
+      (-6, 0.175817333333333)
+      (-4, 0.110332)
+      (-2, 0.0656493333333333)
+      (0, 0.0390003333333333)
+      (2, 0.0240573333333333)
+      (4, 0.0160243333333333)
+      (6, 0.0118306666666667)
+      (8, 0.00929233333333333)
+      (10, 0.00772466666666667)
+      (12, 0.006811)
+      (14, 0.00624966666666667)
+      (16, 0.00594366666666667)
+    };
+    \addlegendentry{Matched Filter  \eqref{MF}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    % Zero Forcing
+    \addplot[cyan, thick, mark=triangle*] coordinates {
+      (-10, 0.360077)
+      (-8, 0.252404666666667)
+      (-6, 0.15401)
+      (-4, 0.077203)
+      (-2, 0.0296703333333333)
+      (0, 0.00814633333333333)
+      (2, 0.00139666666666667)
+      (4, 0.000140333333333333)
+      (6, 6.66666666666667e-6)
+      (8, 0)
+      (10, 0)
+      (12, 0)
+      (14, 0)
+      (16, 0)
+      (18, 0)
+      (20, 0)
+    };
+    \addlegendentry{Zero Forcing \eqref{eqn:W_ZF}}
+
+  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    % LRA-MMSE WITH COMPARATORS
+    %\addplot[brown, thick, mark=diamond*] coordinates {
+    %%%%%%%%%%%%% (-10,	0.139812450000000)
+    %%%%%%%%%%%% (-8,	0.0945083000000000)
+    %%%%%%%%%%% (-6,	0.0576430500000000)
+   %%%%%%%%%  (-4,	0.0316741000000000)
+  %%%%%%%%%%  (-2,	0.0159153000000000)
+    %%%%%%%% (0,	0.00755565000000000)
+   %%%%%%%  (2,	0.00356375000000000)
+     %%(4,	0.00175950000000000)
+  %%%%%%   (6,	0.000933900000000000)
+     %%(8, 	0.000552000000000000)
+  %  (10,	0.000357950000000000)
+  %%%%%  (12,	0.000250600000000000)
+  %%  (14,	0.000194200000000000)
+  %%%  (16,	0.000165850000000000)
+  %%% (18,	0.000142450000000000)
+    %%(20,	0.000126800000000000)
+  %%  };
+
+    \addlegendentry{LRA-MMSE- Random}
+    
+% LRA-MMSE WITH COMPARATORS
+    %\addplot[brown, thick, mark=diamond*] coordinates {
+   
+    
+    %(-10,	0.209365650000000)
+    %%%%%%%%%(-5,	0.0895682200000000)
+    %%%%%%%(0,	0.0193462200000000)
+    %%%%%%%%(5,	0.00235761000000000)
+    %%%%%%(10,	0.000297180000000000)
+    %%%%%(15,	5.58500000000000e-05)
+    %%%%(20,	1.47600000000000e-05)
+   %%% (25,	2.76000000000000e-06)
+   %% (30,	6.00000000000000e-08)
+   % };
+  % \addlegendentry{LRA-MMSE- Random}
+ % \addlegendentry{LRA-MMSE- Random}
+    \end{semilogyaxis}
+\end{tikzpicture}
+
+

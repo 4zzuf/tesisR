@@ -1,0 +1,149 @@
+\tikzset{%
+	harddecision/.style={draw, 
+		path picture={
+			% Get the width and height of the path picture node
+			\pgfpointdiff{\pgfpointanchor{path picture bounding box}{north east}}%
+			{\pgfpointanchor{path picture bounding box}{south west}}
+			\pgfgetlastxy\x\y
+			% Scale the x and y vectors so that the range
+			% -1 to 1 is slightly shorter than the size of the node
+			\tikzset{x=\x*.4, y=\y*.4}
+			%
+			% Draw annotation
+			\draw (-0.5,-0.5)--(0,-0.5)--(0,0.5)--(0.5,0.5);  
+			\draw (-0.25,0)--(0.25,0);
+	}}
+}
+
+	\begin{tikzpicture}
+	\node (c0) {};
+	%line1
+	\node[coordinate,below=1.4cm of c0] (c1) {};
+	\node[coordinate,right=1cm of c1] (c2) {};
+	\node[coordinate,right=0.5cm of c2] (c3) {};
+	\node[coordinate,right=0.5cm of c3] (c6) {};
+	
+	%line2
+	\node[coordinate,below=0.4cm of c1] (c02) {};
+	\node[coordinate,right=1cm of c02] (c22) {};
+	\node[coordinate,right=0.5cm of c22] (c62) {};
+	\node[coordinate,right=1cm of c22, yshift=-0.2cm] (c32) {};
+	\node[coordinate,right=0.5cm of c32] (c4) {};
+	\node[coordinate,above=0.3cm of c4] (c43) {};
+	\node[coordinate,below=0.25cm of c4] (c45) {};
+	\node[coordinate,right=1.1cm of c45] (c46) {};
+	\node[coordinate,right=1cm of c46] (c47) {};
+	%sign
+	\node[coordinate,right=0.1cm of c4] (c48) {};
+	\node[coordinate,right=0.1cm of c48] (c49) {};
+	\node[coordinate,right=0.2cm of c48] (c5) {};
+	\node[coordinate,above=0.1cm of c49] (c492) {};
+	\node[coordinate,below=0.1cm of c49] (c493) {};
+	
+	%line3
+	\node[coordinate,below=0.4cm of c02] (c03) {};
+	\node[coordinate,right=1cm of c03] (c23) {};
+	\node[coordinate,right=0.5cm of c23] (c64) {};
+	\node[coordinate,right=1cm of c23, yshift=-0.25cm] (c33) {};
+	\node[coordinate,right=0.5cm of c33] (c42) {};
+	\node[coordinate,below=0.3cm of c42] (c44) {};
+	%sign
+	\node[coordinate,right=0.1cm of c42] (c494) {};
+	\node[coordinate,right=0.2cm of c494] (c495) {};
+	
+	
+	%line4
+	\node[coordinate,below=0.8cm of c03] (c04) {};
+	\node[coordinate,right=1cm of c04] (c24) {};
+	\node[coordinate,right=0.5cm of c24] (c34) {};
+	\node[coordinate,right=0.5cm of c34] (c63) {};
+	
+	%box1
+	\node[coordinate,right=0.4cm of c0,yshift=-1cm] (c8) {};
+	\node[coordinate,right=3.6cm of c8] (c82) {};
+	\node[coordinate,below=2.6cm of c8] (c83) {};
+	\node[coordinate,right=3.6cm of c83] (c84) {};
+	\node[coordinate,below=2.6cm of c82] (c85) {};
+	
+	%box2
+	\node[coordinate,right=0.9cm of c0,yshift=-0.5cm] (c86) {};
+	\node[coordinate,right=3.5cm of c86] (c87) {};
+	\node[coordinate,below=0.5cm of c86] (c88) {};
+	\node[coordinate,below=2.6cm of c87] (c89) {};
+	\node[coordinate,left=0.4cm of c89] (c9) {};
+	
+	\node[coordinate,below=0.8cm of c82] (c97) {};
+	\node[coordinate,right=0.9cm of c97] (c98) {};
+	
+	%box3
+	\node[coordinate,right=1.3cm of c0] (c92) {};
+	\node[coordinate,right=3.5cm of c92] (c93) {};
+	\node[coordinate,below=0.5cm of c92] (c94) {};
+	\node[coordinate,below=2.6cm of c93] (c95) {};
+	\node[coordinate,left=0.4cm of c95] (c96) {};
+	
+	\node[coordinate,below=0.8cm of c87] (c99) {};
+	\node[coordinate,right=0.8cm of c99] (c10) {};
+
+	
+	%Conections
+	\draw[thick] (c1) -- node[] {} (c2);
+	\draw node at (1,-1.51) {\tiny \textbullet};
+	\draw[thick] (c02) -- node[] {} (c22);
+	\draw node at (1,-1.91) {\tiny \textbullet};
+	\draw[thick] (c03) -- node[] {} (c23);
+	\draw node at (1,-2.3) {\tiny \textbullet};
+	\draw[thick] (c04) -- node[] {} (c24);
+	\draw node at (1,-3.11) {\tiny \textbullet};
+	
+	\draw node at (1,-2.55) {\tiny \textbullet};
+	\draw node at (1,-2.71) {\tiny \textbullet};
+	\draw node at (1,-2.85) {\tiny \textbullet};
+	
+	\draw node at (2,-2.1) {\tiny \textbullet};
+	\draw[thick] (c3) -- node[] {} (c32);
+	\draw node at (2,-2.55) {\tiny \textbullet};
+	\draw[thick] (c33) -- node[] {} (c34);
+	\draw[thick] (c32) -- node[] {} (c4);
+	\draw[thick] (c33) -- node[] {} (c42);
+	\draw[thick] (c43) -- node[] {} (c44);
+	\draw[thick] (c43) -- node[] {} (c46);
+	\draw[thick] (c44) -- node[] {} (c46);
+	\draw[thick] (c46) -- node[] {} (c47);
+	\draw node at (4.6,-2.35) {\tiny \textbullet};
+	
+	\draw[thick] (c48) -- node[] {} (c5);
+	\draw[thick] (c492) -- node[] {} (c493);
+	\draw[thick] (c494) -- node[] {} (c495);
+	
+	\draw[-stealth,shorten >= 2pt] (c6.north) to[bend right] node[midway,above] {} (c62.north);
+	\draw[-stealth,shorten >= 2pt] (c63.north) to[bend left] node[midway,above] {} (c64.north);
+	
+	%box1
+	\draw[thick] (c8) -- node[] {} (c82);
+	\draw[thick] (c8) -- node[] {} (c83);
+	\draw[thick] (c83) -- node[] {} (c84);
+	\draw[thick] (c82) -- node[] {} (c85);
+
+	%box2
+	\draw[thick] (c86) -- node[] {} (c87);
+	\draw[thick] (c86) -- node[] {} (c88);
+	\draw[thick] (c87) -- node[] {} (c89);
+	\draw[thick] (c89) -- node[] {} (c9);
+	\draw[thick] (c97) -- node[] {} (c98);
+	\draw node at (5,-1.8) {\tiny \textbullet};
+	
+	%box3
+	\draw[thick] (c92) -- node[] {} (c93);
+	\draw[thick] (c92) -- node[] {} (c94);
+	\draw[thick] (c93) -- node[] {} (c95);
+	\draw[thick] (c95) -- node[] {} (c96);
+	\draw[thick] (c99) -- node[] {} (c10);
+	\draw node at (5.3,-1.3) {\tiny \textbullet};
+	
+	\draw node at (1.3,-0.15) {\tiny \textbullet};
+	\draw node at (1.2,-0.25) {\tiny \textbullet};
+	\draw node at (1.1,-0.35) {\tiny \textbullet};
+	
+	
+	\end{tikzpicture}

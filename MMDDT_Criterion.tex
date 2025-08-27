@@ -1,0 +1,30 @@
+\section{MMDDT Criterion}
+\label{sec:joint_MMDDT}
+When processing samples prior to detection, it is known that samples close to the decision threshold are more sensitive to perturbations. In this regard, MMDDT considers maximizing the minimum distance to the decision threshold, denoted as $\gamma$, as the optimization 
+criterion. The maximization of $\gamma$  is performed in the desired direction induced by ${\boldsymbol{c}}_{\text{out}}$. These techniques 
+ are presented in the following. First, the optimization problem is a direct formulation of the MMDDT precoding problem, which corresponds to a quadratically constrained quadratic program. The second strategy relies on an equivalent problem formulation which implies  minimization of  the transmit energy while taking the minimum distance to the decision threshold as a constraint, followed by scaling to the desired transmit energy. Another strategy to approach the MMDDT criterion in space and time involves using spatial ZF precoding and appropriately scaled, quality of service constrained temporal precoding, which further reduces the computational complexity. The existing technique  based on the MMDDT criterion presented in \cite{thesisViveros}, which yields the temporal precoding vector for user $k$ for in-phase or quadrature component reads as
+ \begin{equation}
+\label{eq:convex}
+\begin{aligned}
+& \min_{\boldsymbol{r}_{{k\mathcal{R}/\mathcal{J}}}}
+& & \boldsymbol{a}^{\text{T}}\boldsymbol{r}_{{k\mathcal{R}/\mathcal{J}}} \\
+& \text{subject to:}
+& & \boldsymbol{B}_{k}\boldsymbol{r}_{{k\mathcal{R}/\mathcal{J}}} \preceq  \boldsymbol{0} \\
+&&&  \boldsymbol{r}_{{k\mathcal{R}/\mathcal{J}}}^{\text{T}}   \boldsymbol{W} ^{\text{T}} \boldsymbol{W}\boldsymbol{r}_{{k\mathcal{R}/\mathcal{J}}}  \leq 
+ \frac{1}{2} {E_{\text{Tx}}}
+%\frac{E_{0}}{2N_{\text{u}}}
+\text{,}
+\end{aligned}
+\end{equation}
+where  $\boldsymbol{r}_{{k\mathcal{R}/\mathcal{J}}}   = \left [ \boldsymbol{p}_{\text{x}_{{k\mathcal{R}/\mathcal{J}}}}^T,\gamma \right ]^{\text{T}}$ and
+$\boldsymbol{a} = \left [ \boldsymbol{0}_{1\times N_{\text{q}}},-1 \right]^{\text{T}}$. The first constraint implies \hfill \break
+ $\boldsymbol{B}_{k} =& -\left [ \beta \boldsymbol{C}_{k}\boldsymbol{V}\boldsymbol{U}, \boldsymbol{1}_{N_{\text{tot}}\times 1} \right]$ with
+$\boldsymbol{C}_{k} = \textrm{diag}\left (  \boldsymbol{c}_{\text{out}_{{k\mathcal{R}/\mathcal{J}}}}  \right )$ and $\beta$ refers to the real-valued beamforming gain. In 
+the second constraint 
+$ \boldsymbol{W} = \left [  \boldsymbol{G}^{T}_{{\text{Tx}}}\boldsymbol{U} , \boldsymbol{0}_{N_{\text{tot}}\times 1} \right]$ accounts for the transmit energy constraint considering $\frac{E_{\text{0}}}{E_{\text{Tx}}}= N_{\text{u}}$ and $E_{\text{0}}$ as the total transmit energy \cite{viveros2020_ICASSP}.
+
+\input{MMDDTSpaceTime}
+
+
+
+\input{numericalResultsMMDDT}

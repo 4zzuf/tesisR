@@ -1,0 +1,402 @@
+% This file was created by matlab2tikz v0.4.7 running on MATLAB 8.3.
+% Copyright (c) 2008--2014, Nico Schlömer <nico.schloemer@gmail.com>
+% All rights reserved.
+% Minimal pgfplots version: 1.3
+% 
+% The latest updates can be retrieved from
+%   http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz
+% where you can also make suggestions and rate matlab2tikz.
+% 
+%
+% defining custom colors
+\definecolor{mycolor1}{rgb}{0.00000,1.00000,1.00000}%
+\definecolor{mycolor2}{rgb}{1.00000,0.00000,1.00000}%
+\definecolor{mycolor3}{rgb}{0.83,0.69,0.22}%
+%
+
+\pgfplotsset{every axis label/.append style={font=\footnotesize},
+every tick label/.append style={font=\footnotesize}
+}
+
+
+
+
+\begin{tikzpicture}[font=\footnotesize] 
+
+\begin{axis}[%
+name=IF0,
+width=0.85\columnwidth,%5.63489583333333in,
+height=0.5\columnwidth,%4.16838541666667in,
+scale only axis,
+ymode=log,
+xmin=-10,
+xmax=28,
+xlabel={SNR  [dB]},
+xmajorgrids,
+ymin=10e-6,
+ymax=0.5,
+ylabel={BER},
+ymajorgrids,
+%legend entries={$M_{\text{Tx}} = M_{\text{Rx}}= 2$,},
+%legend columns=2,
+legend style={at={(0,0)},anchor=south west, fill opacity=0.6, draw opacity=1, text opacity =1,fill=white,legend cell align=left,font=\tiny}
+]
+%legend style={at={(1,0.4665)},anchor=south east,draw=black,fill=white,legend cell align=left,font=\tiny,cells={align=left},legend columns=2}
+%]
+
+% Add a (a) below x-axis
+%\pgfplotsset{
+    %every axis/.append style={
+        %extra description/.code={
+            %\node at (0.5,-0.2) {(a)};
+        %},
+    %},
+%}
+
+%\addlegendimage{no markers}
+%\addlegendimage{no markers,color=blue}
+%\addlegendimage{no markers,color=red}
+%\addlegendimage{no markers,color=black}
+
+
+
+
+%\node at (axis cs:-5,1.3884) [anchor=south west] {$2 \cdot 0.6942$};
+
+%\node at (axis cs:-5,1.3884) [anchor=north west] {max entropy rate $d=1$};
+
+%\node [draw,fill=white,font=\tiny,anchor= south west] at (axis cs: -10, 0.00004 ) { $M_{\text{Tx}} = M_{\text{Rx}}= 2$ };
+
+
+%\node [draw,fill=white,font=\tiny,anchor= north west] at (axis cs: -3, 3.55 ) { $n_{\textrm{IF}}=0$ };
+%\node [draw,fill=white,font=\tiny,anchor= north west] at (axis cs: -3, 3.25 ) { $N=0$ };
+
+%QPSK
+\addplot+[smooth,color=black,dashed, every mark/.append style={solid, fill=black!50}, mark=none, line width=1pt]
+  table[row sep=crcr]{%
+-10	0.268088709677419\\
+-8	0.216403225806452\\
+-6	0.163193548387097\\
+-4	0.107008064516129\\
+-2	0.0606693548387097\\
+0	0.0265322580645161\\
+2	0.00776612903225806\\
+4	0.00129032258064516\\
+6	0.000145161290322581\\
+8	8.06451612903226e-06\\
+10	0\\
+12	0\\
+14	0\\
+16	0\\
+18	0\\
+20	0\\
+22	0\\
+24	0\\
+26	0\\
+28	0\\
+30	0\\
+};
+%\addlegendentry{QPSK}
+
+
+%MRx=2-MTx=2
+%OptimalMMSE ACE
+\addplot+[smooth,color=green,solid, every mark/.append style={solid, fill=green!50}, mark=*, line width=1pt]
+  table[row sep=crcr]{%
+-10	0.433631944444444\\
+-8	0.404347222222222\\
+-6	0.370777777777778\\
+-4	0.320458333333333\\
+-2	0.261631944444444\\
+0	0.199770833333333\\
+2	0.137090277777778\\
+4	0.0850347222222222\\
+6	0.0422152777777778\\
+8	0.0177222222222222\\
+10	0.00538194444444444\\
+12	0.00104861111111111\\
+14	0.000222222222222222\\
+16	0\\
+18	0\\
+20	0\\
+22	0\\
+24	0\\
+26	0\\
+28	0\\
+30	0\\
+};
+%\addlegendentry{Proposed optimal MMSE ACE}
+
+
+
+
+%MRx=2-MTx=2
+%Optimal MMSE ACE Iter max30
+\addplot+[smooth,color=blue,solid, every mark/.append style={solid,fill=blue!50}, mark=*,line width=1pt]
+  table[row sep=crcr]{%
+-10	0.433625\\
+-8	0.404347222222222\\
+-6	0.370777777777778\\
+-4	0.320458333333333\\
+-2	0.261631944444444\\
+0	0.199770833333333\\
+2	0.137055555555556\\
+4	0.0851180555555555\\
+6	0.0424375\\
+8	0.0184166666666667\\
+10	0.00595833333333333\\
+12	0.00121527777777778\\
+14	0.000263888888888889\\
+16	0\\
+18	0\\
+20	0\\
+22	0\\
+24	0\\
+26	0\\
+28	0\\
+30	0\\
+};
+%\addlegendentry{ Proposed MMSE ACE iter $i_{\text{max}}=30$}
+
+%%MRx=2-MTx=2
+%%Optimal MMSE ACE Iter max5
+%\addplot+[smooth,color=cyan,solid, every mark/.append %style={solid,fill=cyan!50}, mark=*,line width=1pt]
+%  table[row sep=crcr]{%
+%-10	0.43165\\
+%-8	0.404802777777778\\
+%-6	0.366891666666667\\
+%-4	0.319063888888889\\
+%-2	0.264211111111111\\
+%0	0.199825\\
+%2	0.139891666666667\\
+%4	0.08885\\
+%6	0.050075\\
+%8	0.0253444444444444\\
+%10	0.0119833333333333\\
+%12	0.00525277777777778\\
+%14	0.00176944444444444\\
+%16	0.0005\\
+%18	0.000172222222222222\\
+%20	2.22222222222222e-05\\
+%22	2.5e-05\\
+%24	0\\
+%26	0\\
+%28	0\\
+%30	0\\
+%};
+
+
+%MRx=2-MTx=2
+%Optimal MMSE ACE Iter max20
+\addplot+[smooth,color=magenta,solid, every mark/.append style={solid,fill=magenta!50}, mark=*,line width=1pt]
+  table[row sep=crcr]{%
+-10		0.436811111111111\\
+-8		0.410955555555556\\
+-6		0.367022222222222\\
+-4		0.320966666666667\\
+-2		0.261744444444444\\
+0			0.199688888888889\\
+2			0.1371\\
+4			0.0836111111111111\\
+6			0.0442333333333333\\
+8			0.0182333333333333\\
+10		0.00575555555555556\\
+12		0.00132222222222222\\
+14		0.000311111111111111\\
+16		7.77777777777778e-05\\
+18		0\\
+20		0\\
+22		0\\
+24		0\\
+26		0\\
+28		0\\
+30		0\\
+};
+%\addlegendentry{ Proposed MMSE ACE iter $i_{\text{max}}=20$}
+
+%MRx=2-MTx=2
+%MMDDT ZF
+\addplot+[smooth,color=red,solid, every mark/.append style={solid,fill=red!50}, mark=square*,line width=1pt]
+  table[row sep=crcr]{%
+-10	0.453569444444444\\
+-8	0.430284722222222\\
+-6	0.399715277777778\\
+-4	0.355159722222222\\
+-2	0.300104166666667\\
+0	0.231048611111111\\
+2	0.163\\
+4	0.0956111111111111\\
+6	0.0472777777777778\\
+8	0.0177569444444444\\
+10	0.00485416666666667\\
+12	0.000826388888888889\\
+14	9.02777777777778e-05\\
+16	0\\
+18	0\\
+20	0\\
+22	0\\
+24	0\\
+26	0\\
+28	0\\
+30	0\\
+};
+%\addlegendentry{ MMDDT ZF \cite{viveros2020_ICASSP}}
+
+
+
+
+%MRx=2-MTx=2
+%joint MMDDT
+\addplot+[smooth,color=black,solid, every mark/.append style={solid, fill=black!50}, mark=square*,line width=1pt]
+  table[row sep=crcr]{%
+-10	0.453916666666667\\
+-8	0.430722222222222\\
+-6	0.401006944444444\\
+-4	0.354763888888889\\
+-2	0.300715277777778\\
+0	0.232451388888889\\
+2	0.162\\
+4	0.0942847222222222\\
+6	0.0443125\\
+8	0.0150555555555556\\
+10	0.00347222222222222\\
+12	0.000277777777777778\\
+14	2.08333333333333e-05\\
+16	0\\
+18	0\\
+20	0\\
+22	0\\
+24	0\\
+26	0\\
+28	0\\
+30	0\\
+};
+%\addlegendentry{Proposed joint MMDDT}
+%MRx=2-MTx=2
+%MMSEWSA
+\addplot+[smooth,color=mycolor3,solid, every mark/.append style={solid,fill=mycolor3!50}, mark=triangle*, line width=1pt]
+  table[row sep=crcr]{%
+-10	0.433083333333333\\
+-8	0.4056\\
+-6	0.3681\\
+-4	0.320316666666667\\
+-2	0.265572222222222\\
+0	0.203994444444444\\
+2	0.150788888888889\\
+4	0.103966666666667\\
+6	0.0697777777777778\\
+8	0.0448\\
+10	0.0295444444444444\\
+12	0.0197611111111111\\
+14	0.0132777777777778\\
+16	0.00892777777777778\\
+18	0.00639444444444444\\
+20	0.00431666666666667\\
+22	0.00313888888888889\\
+24	0.00246666666666667\\
+26	0.00196666666666667\\
+28	0.00156666666666667\\
+30	0.00115\\
+};
+%\addlegendentry{Proposed MMSE}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\addplot [color=black,dashed,domain=-5.5:37,samples=300] (\x-10*ln(0.9)/ln(10) ,{ln(1+10^(\x/10))/(ln(2)*0.9)   });
+%\label{p_Cap_Norm1}
+%
+%
+%\addplot [domain=-5.5:37,samples=300] (\x,{ln(1+10^(\x/10))/ln(2)   });
+%\label{p_Cap}
+%
+%
+%\node [draw,fill=white,font=\tiny,anchor= south east] at (axis cs: 31.5,1.1525) {
+ %\setlength{\tabcolsep}{0.5mm}
+%\renewcommand{\arraystretch}{1}
+%\begin{tabular}{cl}
+%\ref{p_Cap_Norm1}  & $ \log_2 \left( 1+\mathrm{SNR} \right)$ w.r.t.\ $B_{90\%}$ \\
+%\ref{p_Cap}  & $\log_2\left( 1+ \mathrm{SNR} \right)$ \\
+%\end{tabular}
+%};
+
+
+
+
+\addplot[smooth,color=red,only marks, every mark/.append style={solid,fill=red!50}, mark=square*]
+  table[row sep=crcr]{%
+	50 2\\
+};\label{P0_Zz}
+
+
+\addplot[smooth,color=black,only marks, every mark/.append style={solid,fill=black!50}, mark=square*]
+  table[row sep=crcr]{%
+	50 2\\
+};\label{P1_Zz}
+
+\addplot[smooth,color=green,only marks, every mark/.append style={solid, fill=green!50}, mark=*]
+  table[row sep=crcr]{%
+	50 2\\
+};\label{P2_Zz}
+
+\addplot[smooth,color=blue,only marks, every mark/.append style={solid, fill=blue!50}, mark=*]
+  table[row sep=crcr]{%
+	50 2\\
+};\label{P3_Zz}
+
+\addplot[smooth,color=mycolor3,only marks, every mark/.append style={solid, fill=mycolor3!50}, mark=triangle*]
+  table[row sep=crcr]{%
+	50 2\\
+};\label{P4_Zz}
+
+\addplot[smooth,color=magenta,only marks, every mark/.append style={solid, fill=magenta!50}, mark=*]
+  table[row sep=crcr]{%
+	50 2\\
+};\label{P5_Zz}
+
+\addplot[smooth,color=cyan,only marks, every mark/.append style={solid, fill=cyan!50}, mark=*]
+  table[row sep=crcr]{%
+	50 2\\
+};\label{P6_Zz}
+
+\addplot[color=black, dashed, mark=none,line width=0.75pt,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}]
+  table[row sep=crcr]{%
+	1 50\\
+};\label{P_qpsk}
+
+
+\node [draw, fill opacity=0.6, draw opacity=1, text opacity =1,fill=white,font=\tiny,anchor= south west] at (axis cs: -10, 0.00001 ) {
+\setlength{\tabcolsep}{0.5mm}
+\renewcommand{\arraystretch}{.8}
+\begin{tabular}{l l}
+\ref{P2_Zz}{ Proposed optimal MMSE ACE} \\
+\ref{P3_Zz}{ Proposed MMSE ACE iter $i_{\text{max}}=30$} \\
+\ref{P5_Zz}{ Proposed MMSE ACE iter $i_{\text{max}}=20$} \\
+\ref{P6_Zz}{ Proposed MMSE ACE iter $i_{\text{max}}=5$} \\
+\ref{P0_Zz}{ MMDDT ZF \cite{viveros2020_ICASSP} } \\
+\ref{P1_Zz}{ Proposed Joint MMDDT } \\
+\ref{P4_Zz}{ Proposed MMSE} \\
+\ref{P_qpsk}{QPSK}\\
+\end{tabular}
+};
+
+
+
+
+
+\end{axis}
+
+
+
+
+
+\end{tikzpicture}%

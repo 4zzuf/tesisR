@@ -1,0 +1,102 @@
+\begin{tikzpicture}
+    \begin{semilogyaxis}[
+        width=\textwidth,
+        height=0.6\textwidth,
+        xlabel={SNR (dB)},
+        ylabel={BER},
+        grid=both,
+        minor grid style={dotted},
+        major grid style={solid, gray!50},
+        legend style={at={(0.5,-0.25)}, anchor=north, legend columns=2},  
+        legend cell align={left},
+        title={LRA-MMSE with 1-bit quantization and comparator network Nr=10},
+        title style={font=\bfseries},
+        ticklabel style={font=\small},
+        label style={font=\small},
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    ]
+
+%%%%%%FULL
+ \addplot[color= blue , thick] table {
+-10	0.182335000000000
+-8	0.130441500000000
+-6	0.0825075000000000
+-4	0.0443865000000000
+-2	0.0193380000000000
+0	0.00653750000000000
+2	0.00164800000000000
+4	0.000315000000000000
+6	5.95000000000000e-05
+8	5.50000000000000e-06
+10	1.00000000000000e-06
+12	0
+14	0
+16	0
+18	0
+20	0
+};
+\addlegendentry{Full ($\alpha_\textsubscript{full} =190$) \eqref{largefull1}}
+
+%%Random
+\addplot[color= violet , thick] table {
+-10	0.208984500000000
+-8	0.159319500000000
+-6	0.111039000000000
+-4	0.0697425000000000
+-2	0.0386585000000000
+0	0.0189170000000000
+2	0.00835300000000000
+4	0.00343850000000000
+6	0.00136850000000000
+8	0.000584500000000000
+10	0.000245000000000000
+12	8.45000000000000e-05
+14	3.60000000000000e-05
+16	1.25000000000000e-05
+18	8.50000000000000e-06
+20	6.00000000000000e-06
+};
+\addlegendentry{Random ($\alpha_\textsubscript{random} =20$)\eqref{largerand1}}
+% WCN
+\addplot[color= cyan ] table {
+-10	0.225562000000000
+-8	0.176966500000000
+-6	0.129230500000000
+-4	0.0872325000000000
+-2	0.0540705000000000
+0	0.0308985000000000
+2	0.0168835000000000
+4	0.00899600000000000
+6	0.00480700000000000
+8	0.00279750000000000
+10	0.00157850000000000
+12	0.00101650000000000
+14	0.000662500000000000
+16	0.000488000000000000
+18	0.000502000000000000
+20	0.000521000000000000
+};
+\addlegendentry{Without comparator \eqref{without}}
+%%%%Sequential
+\addplot[color= black , thick] table {
+-10	0.203819000000000
+-8	0.153969000000000
+-6	0.105650000000000
+-4	0.0644445000000000
+-2	0.0338755000000000
+0	0.0149330000000000
+2	0.00562400000000000
+4	0.00173950000000000
+6	0.000470500000000000
+8	0.000109500000000000
+10	2.55000000000000e-05
+12	3.50000000000000e-06
+14	5.00000000000000e-07
+16	0
+18	0
+20	0
+};
+\addlegendentry{Sequential SINR Algoritmo [\ref{alg:SINR}]}
+\end{semilogyaxis}
+\end{tikzpicture}
+    

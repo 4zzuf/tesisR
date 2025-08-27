@@ -1,0 +1,57 @@
+%\usepackage{tikzpicture}
+\usetikzlibrary{positioning, shapes.geometric}
+
+\def\antenna{
+	-- +(0mm,2.0mm) -- +(1.625mm,4.5mm) -- +(-1.625mm,4.5mm) -- +(0mm,2.0mm)
+}
+
+\tikzset{%
+	harddecision/.style={draw, 
+		path picture={
+			\pgfpointdiff{\pgfpointanchor{path picture bounding box}{north east}}%
+			{\pgfpointanchor{path picture bounding box}{south west}}
+			\pgfgetlastxy\x\y
+			\tikzset{x=\x*.4, y=\y*.4}
+			%
+			\draw (-0.5,-0.5)--(0,-0.5)--(0,0.5)--(0.5,0.5);  
+			\draw (-0.25,0)--(0.25,0);
+	}}
+}
+
+\begin{tikzpicture}
+	% Transmisores
+	\node (c0) {\footnotesize Transmitter 1};
+	\node[coordinate,right= 0.5cm of c0] (c2) {};
+	\node[below= 0.6cm of c0] (dots1) {\tiny \textbullet};
+	\node[below= 0.04cm of dots1] (dots2) {\tiny \textbullet};
+	\node[below= 0.04cm of dots2] (dots3) {\tiny \textbullet};
+	\node[below= 2.4cm of c0] (c00) {\footnotesize Transmitter $N_t$};
+	\node[coordinate,right= 0.4cm of c00] (c22) {};
+
+	% Antenas
+	\node[coordinate,right= 2cm of c2] (c3) {};
+	\node[coordinate,right= 2cm of c22] (c32) {};
+
+	% Bloques de componentes (real e imaginario)
+	\node[dspsquare, right= 1cm of c3, minimum width=1.4cm] (c5) {\footnotesize $\mathfrak{R}\{\cdot\}$};
+	\node[dspsquare, below= 0.5cm of c5, minimum width=1.4cm] (c52) {\footnotesize $\mathfrak{I}\{\cdot\}$};
+	\node[dspsquare, right= 1cm of c32, minimum width=1.4cm] (c53) {\footnotesize $\mathfrak{R}\{\cdot\}$};
+	\node[dspsquare, below= 0.5cm of c53, minimum width=1.4cm] (c54) {\footnotesize $\mathfrak{I}\{\cdot\}$};
+
+	% Conexiones de transmisores a antenas
+	\draw[thick] (c0) -- (c2);
+	\draw[thick] (c00) -- (c22);
+	\draw[thick] (c2) \antenna;
+	\draw[thick] (c22) \antenna;
+	\draw[thick] (c3) \antenna;
+	\draw[thick] (c32) \antenna;
+
+	% Conexiones de antenas a bloques de componentes
+	\draw[thick] (c3) -- ++(0.5cm, 0) coordinate (split1);
+	\draw[thick] (split1) |- (c5.west);
+	\draw[thick] (split1) |- (c52.west);
+
+	\draw[thick] (c32) -- ++(0.5cm, 0) coordinate (split2);
+	\draw[thick] (split2) |- (c53.west);
+	\draw[thick] (split2) |- (c54.west);
+\end{tikzpicture}

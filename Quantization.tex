@@ -1,0 +1,342 @@
+
+
+
+\chapter{MIMO System Model}
+\label{sec:system}
+ The system model considered Multi-User MU-MIMO in Uplink transmission (UL). This study is based on the MIMO system model, which considers \cite{9984699} with $N_r$ received antennas and,  $N_t$ transmit antennas. MIMO antenna selection offers greater flexibility than single-input Single-Output (SISO) systems.  
+
+In MIMO (Multiple-Input Multiple-Output), many modulation schemes can be used. For this purpose, the following characteristics can be considered: 
+
+\begin{itemize}
+    
+    \item In QPSK and QAM schemes, it can achieve high spectral efficiency values. 
+
+    \item The signal-to-noise ratio (SNR) affects the performance of modulation schemes. Higher-order modulations like 64-QAM require a higher SNR to maintain an acceptable bit error rate (BER). 
+
+    \item Depends on the application requirements. For example, video streaming may prioritize high data rates and quality, while IoT applications may prioritize low power consumption and reliability.
+    
+\end{itemize}
+%%%%%%%%%%
+The Quadrature Phase Shift Keying (QPSK) technique has applications in communications that transmit with phase deviation. Each symbol of the signal transmits two bits of data. QPSK duplicates the data rate compared with PSK. MIMO systems are versatile and can use many modulation techniques, depending on the application and environment. QPSK and QAM (16-QAM and 64-QAM) are common choice variants owing to their balance between efficiency and robustness.  Each symbol is represented by a quadrature deviation. The real part (I) is a discrete value, and the imaginary part (Q) is a discrete value and token-specific value according to the phase angle of the symbol. 
+\begin{itemize}
+    \item Gray Code: QPSK modulation employs a Gray code map, a representation to differentiate two consecutive symbols in one bit.
+    \item Hamming distance is the comparison between two consecutive symbols with the same length 
+    and measures the difference of bits:It is used in QPSK to reduce the error probability and improve the data transmission.
+\end{itemize}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[h!]
+  \begin{center}
+  \scalebox{0.89}{\input{QPSK}}\\
+  \caption{QPSK diagram constellation and symbols}
+\end{center}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%
+The channel is considered a random variable owing to refraction, reflection, and diffraction. Stochastic processes characterize the behavior of a random MIMO channel by considering temporal variations, such as in the case of a Rayleigh fading channel. The channel $\mathbf{H}$ is modeled as a Rayleigh fading distribution, which models wireless communication.  \( \mathbf{H} \in \mathbb{C}^{N_r \times N_t} \) represents the communication channel between the transmit and receive antennas in the MIMO system.
+
+This complex matrix models both the attenuation and phase shift of the signal as it propagates through the channel. Each element of the matrix \( \mathbf{H} \) represents the channel between a transmit antenna and a receive antenna, and is often modeled as a complex random variable.
+
+The noise vector \( \mathbf{n} \in \mathbb{C}^{N_r \times 1} \) is a complex vector representing the noise affecting the signals received at the \( N_r \) receiving antennas. This noise is additive white Gaussian Noise (AWGN), with zero mean and variance \(\sigma_{n}^{2}\) representing the noise level in the system.\
+
+ In the following equation, \(\mathbf H \) operates on \(\mathbf x \) to generate \(\mathbf y \), and \(\mathbf n \) adds the variation in the output \cite{fernandes2020comparator}.\\
+
+ 
+
+ The equation of the MIMO system model with vector representation is given by the following equation
+
+ The  received vector is denoted by \( \mathbf{y}\), and has dimensions \( \mathbb{C}^{N_r \times 1} \). The channel matrix is denoted by \( \mathbf{H} \), and  has dimensions \( \mathbb{C}^{N_r \times N_t}\). The transmitted symbol vector  is denoted by \( \mathbf{x}\), which is complex and has dimensions \( \mathbb{C}^{N_t \times 1} \). The complex noise vector is denoted by \( \mathbf{n}\), and  has dimensions \( \mathbb{C}^{N_r \times 1} \) with a complex Gaussian distribution for each antenna element $ \mathcal{N}(0, \sigma_{n}^2)$.
+This indicates $y_{N_r}$ equations representing the received signal. The following representation is used to explain how each component of the different channel coefficients contributes to the received signal: A simple visualization vector expansion of the MIMO system is represented in 
+\ref{mis}
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+ \mathbf{y} = \mathbf{H}\mathbf{x} + \mathbf{n}.
+ \label{mis}
+\end{align}
+ %%%%%%%%%%%%%%%%%%%%%%%%
+ The  received vector is denoted by \( \mathbf{y}\), and has dimensions \( \mathbb{C}^{N_r \times 1} \). The channel matrix is denoted by \( \mathbf{H} \), and  has dimensions \( \mathbb{C}^{N_r \times N_t}\). The transmitted symbols vector  is denoted by \( \mathbf{x}\), is complex and has dimensions \( \mathbb{C}^{N_t \times 1} \). The complex noise vector is denoted by \( \mathbf{n}\), and  has dimensions \( \mathbb{C}^{N_r \times 1} \) with complex Gaussian distribution for each antenna element $ \mathcal{N}(0, \sigma_{n}^2)$.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+This indicates $y_{N_r}$ equations representing the received signal. The following representation is used to explain how each component of the different channel coefficients contributes to the received signal. A simple visualization vector expansion of the MIMO system is represented in 
+\ref{equation:MIMO}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{align}
+\begin{bmatrix}
+y_1 \\
+y_2 \\
+\vdots \\
+y_{N_r}
+\end{bmatrix}
+=
+\begin{bmatrix}
+h_{11} & h_{12} & \cdots & h_{1N_t} \\
+h_{21} & h_{22} & \cdots & h_{2N_t} \\
+\vdots & \vdots & \ddots & \vdots \\
+h_{N_r1} & h_{N_r2} & \cdots & h_{N_rN_t}
+\end{bmatrix}
+\begin{bmatrix}
+x_1 \\
+x_2 \\
+\vdots \\
+x_{N_t}
+\end{bmatrix}
++
+\begin{bmatrix}
+n_1 \\
+n_2 \\
+\vdots \\
+n_{N_r}
+\end{bmatrix}.
+\label{equation:MIMO}
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The input to the channel matrix consists of independent and identically distributed complex Gaussian symbols with zero mean and unit variance.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%   
+In this system model, the transmission power was divided between both the real part \( \mathfrak{R}\{\mathbf{x}_i\} \) and the imaginary part \( \mathfrak{I}\{\mathbf{x}_i\} \) of each symbol \(\mathbf {x}_i \). 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+These parts of the transmitted symbols are normalized as
+\begin{align}
+  \mathbb{E}\left\{ \Re \{\mathbf x_i\}^2 \right\} = \mathbb{E}\left\{ \mathfrak{I}\{\mathbf{x}_i\}^2 \right\} = \frac{1}{2}   \sigma_ \mathbf {x}^2,  
+\end{align}
+where \( \Re\mathbf \{\mathbf{x}_i\} \) and \( \mathbf {\Im\{\mathbf{x}_i\}} \) are the real and imaginary parts of the complex symbol \( \mathbf {x}_i \),
+\( \sigma_  \mathbf {x}^2 \) is the variance of the transmitted symbols.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The factor \( \frac{1}{2} \) arises because the total power of the complex symbol \( \mathbf {x}_I \) is evenly distributed in real and imaginary parts, which are statistically independent. This equation states that the average power of each transmitted symbol is equally distributed between its real and imaginary components \cite{fernandes2020comparator}.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Manage each component in real values each element in the equation \eqref{mis} can be expressed in an extended representation as shown as follows
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+\begin{bmatrix}
+\Re\{\mathbf{y}\} \\
+\Im\{\mathbf{y}\}
+\end{bmatrix}
+=
+\begin{bmatrix}
+\Re\{\mathbf{H}\} & -\Im\{\mathbf{H}\} \\
+\Im\{\mathbf{H}\} & \Re\{\mathbf{H}\}
+\end{bmatrix}
+\begin{bmatrix}
+\Re\{\mathbf{x}\} \\
+\Im\{\mathbf{x}\}
+\end{bmatrix}
++
+\begin{bmatrix}
+\Re\{\mathbf{n}\} \\
+\Im\{\mathbf{n}\}
+\end{bmatrix},
+\label{matrix}
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+where $\Re\{.\}$ indicates real values and $\Im\{.\}$ indicates imaginary representation.
+This expanded representation doubled the dimension due to the content of real and imaginary values.
+The last equation offers advantages and reduces the complexity of the process. The following equation represents the stacked real value representation of the equation $\eqref{matrix}$
+\begin{align}
+    \mathbf{y}_{\mathrm{R}} = \mathbf{H}_{\mathrm{R}} \mathbf{x}_{\mathrm{R}} + \mathbf{n}_{\mathrm{R}},
+    \label{y}
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%   
+where the equivalent representation for the received vector \( \mathbf{y}_{\mathrm{R}} \) has dimensions \( \mathbb{R}^{2N_r \times 1} \). The real compact valued channel matrix \( \mathbf{H}_{\mathrm{R}} \) has dimensions \( \mathbb{R}^{2N_r \times 2N_t} \). The real compact valued transmitted vector \( \mathbf{x}_{\mathrm{R}} \) has dimensions \( \mathbb{R}^{2N_t \times 1} \). The real compact valued noise vector \( \mathbf{n}_{\mathrm{R}}\)  has dimensions \( \mathbb{R}^{2N_r\times 1} \) with Gaussian distribution  with media 0 and variance ${\frac{\sigma_{n}^{2}}{2}}$.
+\\
+In the first stage of the system model, consider an MIMO system with  $N_t$ transmitters, at the receiver, consider an expanded real value representation, such as shown in Figure \ref{figure:first}.
+%
+% \begin{figure}[h!]
+% \begin{center}
+% \scalebox{0.85}{\input{figures/MIMO}}\\
+% %\scalebox{0.85}{\input{figures/Creciente}}
+% \caption{The first stage of the MIMO system model considered}
+% \label{figure:first}
+% \end{center}
+% \end{figure}
+
+%%%%%%%%%%%%%%%%%
+\begin{figure}[h!]
+\begin{center}
+\scalebox{0.85}{\input{figures/MIMO2}}\\
+%\scalebox{0.85}{\input{figures/Creciente}}
+\caption{The first stage of the MIMO system model considered}
+\label{figure:first}
+\end{center}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+In the second stage, the model MIMO system is considered a 1-bit ADCs (Analog to Digital Converter), and adding a comparator network gives additional information about the received signal. In the third stage, the output of the 1-bit quantization and comparator networks is the input of the LRA-MMSE detector; the whole system model is shown in Figure \ref{system}. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[H]
+	\centering
+	\scalebox{0.75}{\input{figures/comparator}}
+	
+        \caption {Base band system model of multi-user MIMO with 1-bit ADCs and comparator network}
+        \label{system}
+\end{figure}
+
+The overall system model for the proposed multiple-input multiple-output (MIMO) receiver architecture system model with 1-bit quantization reduces the power consumption \cite{fernandes2020comparator}.\\
+The channel was considered a Rayleigh fading distribution and perfect Channel State Information (CSI). The MIMO system model 1-bit quantization and comparator network makes the subtraction from two different antennas, and then compares it with a umbral in the output, which has binary values considering the real value representation. The following graph represents the insight of the comparator network.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        \begin{figure}[H]
+	\centering
+	\scalebox{0.75}{\input{figures/comp_network}}
+	\label{fig:comp}
+        \caption {Insight of comparator network}
+        \end{figure}
+ %%%
+%\input{detection}
+\chapter{Quantization at the receiver side}  \label{sec:quantization_at_the_receiver}
+In the UL-MIMO system, the quantization process at the received side is
+used with different resolutions this resolution varies according of necessities of the system.  Typically, the representation of the ADCs is a
+comparator in low resolution. The quantization in the receptor can be dynamic adapt according the conditions of the channel setting of resolution of the ADCs in function of the quality of receive signal. 
+\label{sec:ZC_modulation}
+ 
+\section{Quantization with 1-bit ADCs at the receiver side}
+In the MIMO system, the uplink received signal at the base station was quantized by one bit, significantly affecting the detection process. Let \( \mathbf{y}_{R} \in \mathbb{R}^{N_r} \) be the actual received signal, and \( \mathcal{Q}(\mathbf{y}) \) represent the nonlinear quantization function applied element-by-element to \( \mathbf{y}_{R} \). In the case of one-bit quantization, the function \( \mathcal{Q}(\cdot) \) produces values constrained to  \( \{-1, +1 \}\), depending on whether the input is below or above a predefined threshold is typically considered zero. Introduces significant challenges in transmission due to information loss.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The equation of the quantization of the received signal  \( \mathbf{z}_\mathcal{Q} \) is represented by
+\begin{equation}
+\mathbf{z}_\mathcal{Q} = \mathcal{Q}(\mathbf{y}) = \mathcal{Q}(\mathbf{H} \mathbf{x} + \mathbf{n}),
+\end{equation}
+where the transmitted vector  is denoted by \( \mathbf{x}\), and has dimensions \( \mathbb{C}^{N_t \times 1} \).
+\( \mathcal{Q}(\cdot) \) represents the non linear 1-bit quantization constrained to  \( \{-1, +1 \}.\)
+
+Quantization is a non-linear process applied to real and imaginary parts separated, such as shown in the following equation
+\begin{equation}
+\mathbf{z}_\mathcal{Q} = \mathcal{Q}(\mathbf{y}) = \mathcal{Q}(\Re\{\mathbf{y}\}) + j\mathcal{Q}(\Im\{\mathbf{y}\}).
+\end{equation}
+ Additional quantization noise was introduced in the quantization process. Bussgang decomposition was used to model the effect of non-linear quantization in the system.\\
+ The Bussgang decomposition allows an approach to the noise quantization of such a linear function; this process enables management and mathematical analysis. This linear approximation of the noise quantization is represented by $\mathbf{n}_q$. The following equation represents this approach to the linear noise quantization employing Bussgang decomposition 
+ 
+   \begin{align}
+    \mathbf{z}_\mathcal{Q} = \mathbf{A} (\mathbf{H}\mathbf{x} + \mathbf{n}) + \mathbf{n}_{q},
+    \end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    where  $\mathbf{z}__\mathcal{Q}$ is the quantized signal at the output of 1-bit ADCs. The matrix $\mathbf{A}$ is a linear operator. The transmitted vector  is denoted by \( \mathbf{x}\), and has dimensions \( \mathbb{C}^{N_t \times 1} \). And, $\mathbf{n}_{q}$ is an equivalent linear approach to quantization noise. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%//   
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Quantization at the receiver side with 1-bit ADCs and Comparator Networks}
+Quantization at the receiver side, a 1-bit ADC and comparator network in MIMO systems, enables a simple, low-cost solution. The quantization process involves both the received signal $\mathbf{y}_{\text{R}}$ and the comparator network. Each row of the matrix represents a comparator network. Compares two received signals and quantizes the differences. The network compares pairs of components from the received signal and outputs quantized values \( \pm {1}
+\). This process ensures that each comparison results in a binary decision. The following equation represents the quantization at the output of the ADCs with the comparator network.
+The subtraction in each comparator is depicted through the multiplication of $\mathbf{B}_\text{prime}$ with $\mathbf{y}_\text{R}$, which is illustrated in the following equation
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+\mathbf{z}^{\text{R}}_\mathcal{Q} = \mathcal{Q}\left(\begin{bmatrix}
+\mathbf{y}_{\text{R}} \\
+\mathbf{B}'\cdot \mathbf{y}_{\text{R}}\end{bmatrix}\right), 
+\label{eq:quantizationc}
+\end{align}
+
+where $\mathbf{B}'$ with dimensions $\mathbb{R}^{\alpha \times 2Nr}$ corresponds to a modified matrix related to the processing or filtering of the signal after it has been passed through the quantization network or comparator network.
+Factorizing the received real-valued signal, the equivalent form of representation is
+\begin{align}
+\mathbf{z}^{\text{R}}_\mathcal{Q} = \mathcal{Q}\left(\begin{bmatrix}
+\mathbf{I}_{2N_r} 
+\mathbf{B}'\end{bmatrix}\cdot\mathbf{y}_{\text{R}}\right).
+\end{align}
+
+
+%%%%%%%%%%%%%%%
+The 1-bit samples and comparator output are represented in the following equation; both are considered in the detection process. Taking into account that matrix $\mathbf{B}$ is the representation of the concatenation of the identity matrix with $\mathbf{B}$, the final equation to represent quantization at the output of the ADCs and the comparator network reads as 
+%%%%
+\begin{align}
+\mathbf{z}^{\text{R}}_\mathcal{Q}=\mathcal{Q}\left(\mathbf{B\cdot y}_{\text{R}}\right).
+\label{eq:new_system_model}
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Comparator network}
+\label{CN}
+    A comparator network system compares pairs of input signals and produces binary symbol outputs, typically representing whether one input is greater or less than the other. Hence, these networks are commonly applied in signal processing, sorting, and decision-making applications.
+In communication systems, the comparator network in low-resolution MIMO receivers has benefits mainly in power consumption and low computational cost.
+The matrix \(\mathbf{B}\) represents the relationship between the received signals and the transformed versions of those signals. However, combining these elements with appropriate detection techniques makes it possible to recover the transmitted signal and optimize the system. The matrix \(\mathbf{B}\) is presented in the following equation
+ %%%%%
+ \begin{align}
+\mathbf{B} = \left(\begin{bmatrix}
+\mathbf{I}_{2N_r} \\
+\mathbf{B}'
+\end{bmatrix}\right),
+\label{eq:quantizationc}
+\end{align}
+where  $\mathbf{I}_{2N_r}$ is an identity matrix with dimension in $\mathbb{R}^{2Nr \times 2Nr}$. $\mathbf{B}'$ $\in \mathbb{R}^{\alpha \times 2\cdot Nr} $ is the matrix related to the processing or filtering of the signal after passing through the quantization network or comparator network.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%
+\section{Fully Comparator Network} This configuration implies the connection between all antennas. The fully connected comparator matrix \( \mathbf{B'}\) is constructed to include all possible pairwise connections
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+\mathbf{B}' = \frac{1}{\sqrt{2}}\begin{bmatrix}
+1 & -1 & 0 & 0 & \cdots & 0 \\ 
+-1 & 0 & 1 & 0 & \cdots & 0 \\ 
+0 & 0 & 0 & -1 & \cdots & 1 \\ 
+\vdots & \vdots & \vdots & \vdots & \vdots & \vdots \\ 
+0 & 1 & 0 & 0 & \cdots & -1 \\
+\end{bmatrix}.
+\label{fco}
+\end{align}
+
+Each comparator is represented for each row, and each row contains 1 and -1, and the other components are zero. The main drawback of the fully connected network is the significant number of comparators \(\alpha_\text{full}\), which grows approximately proportional to the square of the number of receive antennas \(N_r\).
+
+ For instance,  if a system with \(N_r = 2\) receive antennas is considered, it requires \(\alpha_{\textsubscript{full}} = \binom{4}{2} = 6\) comparator in this network
+
+	\begin{align}
+	    \mathbf{B}'= \frac{1}{\sqrt{2}}\begin{bmatrix}
+	 1&-1&0&0\\ 1&0&-1&0\\ 1&0&0&-1\\ 0&1&-1&0\\ 0&1&0&-1\\ 0&0&1&-1\\
+	 \end{bmatrix},
+	\label{eq:fully_connected}
+	\end{align}
+    where \( \mathbf{B}' \in \mathbb{R}^{\alpha \times 2N_r} \) represents the normalized comparator network \cite{fernandes2020comparator}.
+% \begin{itemize}
+%     \item \( \mathbf{I}_{2N_r} \) is the \( 2N_r \times 2N_r \) identity matrix, corresponding to the original received signals.
+%     \item \( \mathbf{B}_\textsubscript{prime} \) is an \( \alpha \times 2N_r \) matrix (with \( \alpha = N_r(2N_r-1) \) for a fully connected network), representing the comparator network.
+% \end{itemize}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\\
+In this network, every pair of received signals is compared, which means that the number of comparators is given as follows 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+    \alpha_\textsubscript{full} = \binom{2N_r}{2} = N_r\cdot(2N_r - 1),
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+where
+ $\alpha_\textsubscript{full}$ number of comparators networks.
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%
+\section{Partially Connected Network}  Involves choosing a specific subset of elements based on predetermined criteria or performance metrics. This method maximizes a particular objective. One option for a partially connected network is represented in the following matrix 
+ \begin{equation}
+    \mathbf{B}'_ {{\alpha_{\text{partial}}}} =  \frac{1}{\sqrt{2}}\begin{bmatrix}
+        1 & -1 & 0 & 0 \\ 
+        1 & 0 & -1 & 0 \\ 
+        1 & 0 & 0 & -1 \\ 
+        0 & 1 & -1 & 0 
+    \end{bmatrix}.
+\label{eq:partially_connected}
+\end{equation}
+ The random comparator network $\alpha_\textsubscript{partial}$ selects some rows from $\alpha_\textsubscript{fully}$. The random comparator network is a combinatorial problem and exists in different combinations $\alpha_\textsubscript{partial} = \binom{N_r\cdot(2\cdot N_r-1)}{\alpha_\textsubscript{partial}}$.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 

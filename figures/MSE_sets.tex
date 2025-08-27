@@ -1,0 +1,469 @@
+% This file was created by matlab2tikz v0.4.7 running on MATLAB 8.3.
+% Copyright (c) 2008--2014, Nico Schlömer <nico.schloemer@gmail.com>
+% All rights reserved.
+% Minimal pgfplots version: 1.3
+% 
+% The latest updates can be retrieved from
+%   http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz
+% where you can also make suggestions and rate matlab2tikz.
+% 
+%
+% defining custom colors
+\definecolor{mycolor1}{rgb}{0.00000,1.00000,1.00000}%
+\definecolor{mycolor2}{rgb}{1.00000,0.00000,1.00000}%
+\definecolor{mycolor3}{rgb}{0.83,0.69,0.22}%
+%
+%
+
+\pgfplotsset{every axis label/.append style={font=\scriptsize
+},
+every tick label/.append style={font=\scriptsize
+}
+}
+
+
+
+
+\begin{tikzpicture}[font=\scriptsize
+] 
+\begin{axis}[%
+name=IF1,
+%width=0.85\columnwidth,%5.63489583333333in,
+width=0.5\columnwidth,
+height=0.4\columnwidth,%4.16838541666667in,
+scale only axis,
+ymode=log,
+xmin=-10,
+xmax=28,
+xlabel={SNR  [dB]},
+xmajorgrids,
+ymin=0.0005,
+ymax=4,
+ylabel={MSE},
+ymajorgrids,
+%legend entries={$M_{\text{Tx}} = M_{\text{Rx}}= 2$,
+								%$M_{\text{Tx}} =1\text{, } M_{\text{Rx}} = 2$,
+                %$M_{\text{Tx}} = M_{\text{Rx}} = 3$,
+                %$M_{\text{Tx}} =1\text{, } M_{\text{Rx}} = 3$,},
+legend style={at={(0,0)},anchor=south west,draw=black,fill=white,legend cell align=left,font=\tiny}
+]
+
+
+% Add a (b) below x-axis
+\pgfplotsset{
+    every axis/.append style={
+        extra description/.code={
+            \node at (0.5,-0.3) {(a)};
+        },
+    },
+}
+
+\node [draw,fill=white,font=\tiny,anchor= north east] at (axis cs: 28, 4 ) { $M_{\text{Tx}} =1$, $M_{\text{Rx}}= 2$  };
+
+
+
+
+
+\addlegendimage{no markers,color=green}
+\addlegendimage{no markers,color=blue}
+\addlegendimage{no markers,color=red}
+\addlegendimage{no markers,color=black}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%MRx=2-MTx=1
+%OptimalMMSE ACE
+\addplot+[smooth,color=mycolor1,solid, every mark/.append style={solid, fill=mycolor1!50}, mark=*, line width=0.8pt]
+  table[row sep=crcr]{%
+-10	3.10734262030484\\
+-8	2.78908907727368\\
+-6	2.44339855606239\\
+-4	2.09838980959033\\
+-2	1.77619856661655\\
+0		1.48305229355484\\
+2		1.21615948766866\\
+4		0.974525288072428\\
+6		0.760459901901128\\
+8		0.577167800033894\\
+10	0.426099557975445\\
+12	0.306092846924967\\
+14	0.214167988482884\\
+16	0.146234215437646\\
+18	0.0977410460761655\\
+20	0.0642129707315236\\
+22	0.0416426493663446\\
+24	0.026757624649319\\
+26	0.017084769369649\\
+28	0.0108627168791639\\
+30	0.00688762301705144\\
+};
+
+
+
+
+%MRx=2-MTx=1
+%Optimal MMSE ACE Iter imax30
+\addplot+[smooth,color=mycolor2,solid, every mark/.append style={solid,fill=mycolor2!50}, mark=square*, line width=0.8pt]
+  table[row sep=crcr]{%
+-10	3.10834923818081\\
+-8	2.79064456846053\\
+-6	2.44552904160216\\
+-4	2.10093168683112\\
+-2	1.77876124911021\\
+0	1.48538184498429\\
+2	1.21813475431343\\
+4	0.976083601186014\\
+6	0.761712015616845\\
+8	0.578577965246443\\
+10	0.42872528168984\\
+12	0.311414025790314\\
+14	0.223457494965604\\
+16	0.160134972159345\\
+18	0.116107657453873\\
+20	0.0863389797162276\\
+22	0.0666338570579651\\
+24	0.0537911788045819\\
+26	0.0455116649371412\\
+28	0.0402135183829158\\
+30	0.0368399788412842\\
+};
+
+
+
+%MRx=2-MTx=1
+%MMSEWSA
+\addplot+[smooth,color=mycolor3,solid, every mark/.append style={solid,fill=mycolor3!50}, mark=triangle*, line width=0.8pt]
+  table[row sep=crcr]{%
+-10	3.10734258495681\\
+-8	2.78908909105597\\
+-6	2.44344314856492\\
+-4	2.09956719832687\\
+-2	1.78573410499564\\
+0		1.5214500899302\\
+2		1.31415101115104\\
+4		1.16091820003147\\
+6		1.05284159196512\\
+8		0.979252292907265\\
+10	0.930396264412528\\
+12	0.898523055748198\\
+14	0.877972413806698\\
+16	0.864824385288228\\
+18	0.856454643466166\\
+20	0.851143843575744\\
+22	0.847780961359472\\
+24	0.845654323061445\\
+26	0.844310585738983\\
+28	0.843461978929501\\
+30	0.842926238875224\\
+};
+
+
+
+
+
+\addplot[smooth,color=gray,only marks, every mark/.append style={solid}, mark=square]
+  table[row sep=crcr]{%
+	50 2\\
+};\label{P0_Z}
+
+
+
+\addplot[smooth,color=mycolor1,only marks, every mark/.append style={solid, fill=mycolor1!50}, mark=*]
+  table[row sep=crcr]{%
+	50 2\\
+};\label{P2_Z}
+
+\addplot[smooth,color=mycolor2,only marks, every mark/.append style={solid,fill=mycolor2!50}, mark=square*]
+  table[row sep=crcr]{%
+	50 2\\
+};\label{P3_Z}
+
+\addplot[smooth,color=mycolor3,only marks, every mark/.append style={solid,fill=mycolor3!50}, mark=triangle*]
+  table[row sep=crcr]{%
+	50 2\\
+};\label{P4_Z}
+
+
+\node [draw,fill=white,font=\tiny,anchor= south  west] at (axis cs: -10,0.0005) {
+\setlength{\tabcolsep}{0.5mm}
+\renewcommand{\arraystretch}{.8}
+\begin{tabular}{l l}
+\ref{P2_Z}{$\;$ Proposed optimal MMSE ACE} \\
+\ref{P3_Z}{$\;$ Proposed MMSE ACE iter $i_{\text{max}}=30$ } \\
+\ref{P4_Z}{$\;$ Proposed MMSE} \\
+\end{tabular}
+};
+
+\end{axis}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\begin{axis}[%
+name=IF2,
+    at={($(IF1.south)+(0em,-19em)$)},
+		anchor= south,
+%width=0.85\columnwidth,%5.63489583333333in,
+width=0.5\columnwidth,
+height=0.4\columnwidth,%4.16838541666667in,
+scale only axis,
+ymode=log,
+xmin=-10,
+xmax=28,
+xlabel={SNR  [dB]},
+xmajorgrids,
+ymin=0,
+ymax=4,
+ylabel={MSE},
+ymajorgrids,
+legend style={at={(1,0)},anchor=south east,draw=black,fill=white,legend cell align=left,font=\tiny}
+]
+
+% Add a (c) below x-axis
+\pgfplotsset{
+    every axis/.append style={
+        extra description/.code={
+            \node at (0.5,-0.3) {(b)};
+        },
+    },
+}
+
+%\node at (axis cs:-5,1.3884) [anchor=south west] {$2 \cdot 0.6942$};
+
+%\node at (axis cs:-5,1.3884) [anchor=north west] {max entropy rate $d=1$};
+
+
+\node [draw,fill=white,font=\tiny,anchor= north east] at (axis cs: 28, 4 ) { $M_{\text{Tx}} = M_{\text{Rx}}= 3$ };
+
+
+
+%MRx=3-MTx=3
+%OptimalMMSE ACE
+\addplot+[smooth,color=mycolor1,solid, every mark/.append style={solid, fill=mycolor1!50}, mark=*, line width=0.8pt]
+  table[row sep=crcr]{%
+-10	3.18891723560306\\
+-8	2.89991752032473\\
+-6	2.58162207782622\\
+-4	2.25838173707664\\
+-2	1.9527460502943\\
+0	1.67704293774281\\
+2	1.43151293387913\\
+4	1.20906054387583\\
+6	1.00346156742293\\
+8	0.814589662096006\\
+10	0.646035016333846\\
+12	0.500980153708347\\
+14	0.38039137375163\\
+16	0.282988204325213\\
+18	0.206200058574936\\
+20	0.146874959937156\\
+22	0.102099071741766\\
+24	0.0693170943259609\\
+26	0.046109264638967\\
+28	0.0301791840814099\\
+30	0.019517594338877\\
+};
+
+
+
+
+%MRx=3-MTx=3
+%Optimal MMSE ACE Iter
+\addplot+[smooth,color=mycolor2,solid, every mark/.append style={solid,fill=mycolor2!50}, mark=square*, line width=0.8pt]
+  table[row sep=crcr]{%
+-10	3.18891719833151\\
+-8	2.89991747652889\\
+-6	2.58162195248416\\
+-4	2.25838166286588\\
+-2	1.95274601432923\\
+0	1.67704290369486\\
+2	1.43151306020012\\
+4	1.20906916796355\\
+6	1.00360587368838\\
+8	0.815564794259469\\
+10	0.649691501299173\\
+12	0.510344641208664\\
+14	0.398935522041682\\
+16	0.313535584574184\\
+18	0.250126239078891\\
+20	0.204018820892174\\
+22	0.170829367552094\\
+24	0.14696250535443\\
+26	0.129633350245067\\
+28	0.116859642655887\\
+30	0.107254982211832\\
+};
+
+
+
+%MRx=3-MTx=3
+%MMSEWSA
+\addplot+[smooth,color=mycolor3,solid, every mark/.append style={solid,fill=mycolor3!50}, mark=triangle*, line width=0.8pt]
+  table[row sep=crcr]{%
+-10	3.18891719833151\\
+-8	2.89991747652889\\
+-6	2.58162792714666\\
+-4	2.25873038093058\\
+-2	1.95616081626035\\
+0	1.69236873509459\\
+2	1.47606812575931\\
+4	1.30707634358737\\
+6	1.17953020946419\\
+8	1.08529095325436\\
+10	1.01629682438434\\
+12	0.965707126364089\\
+14	0.928207836248278\\
+16	0.899890889496886\\
+18	0.877979784904885\\
+20	0.860541306510334\\
+22	0.846243582162384\\
+24	0.834173748667189\\
+26	0.82370420635797\\
+28	0.814401400572103\\
+30	0.805970790965955\\
+};
+
+%M=2
+\node[coordinate] (M2_edge) at  (axis cs:14,-10){};  
+%\node[coordinate,label=below:{{(c)}}] (M2_label) at  (axis cs:14,-10){};  
+
+
+\end{axis}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{axis}[%
+name=IF3,
+    %at={($(IF1.south)+(2em,-13em)$)},
+		at={($(IF2.south)+(0em,-19em)$)},
+		anchor= south,
+%width=0.85\columnwidth,%5.63489583333333in,
+width=0.5\columnwidth,
+height=0.4\columnwidth,%4.16838541666667in,
+scale only axis,
+ymode=log,
+xmin=-10,
+xmax=28,
+xlabel={SNR  [dB]},
+xmajorgrids,
+ymin=0,
+ymax=4,
+ylabel={MSE},
+ymajorgrids,
+legend style={at={(1,0)},anchor=south east,draw=black,fill=white,legend cell align=left,font=\tiny}
+]
+
+% Add a (d) below x-axis
+\pgfplotsset{
+    every axis/.append style={
+        extra description/.code={
+            \node at (0.5,-0.3) {(c)};
+        },
+    },
+}
+
+%\node at (axis cs:-5,1.3884) [anchor=south west] {$2 \cdot 0.6942$};
+
+%\node at (axis cs:-5,1.3884) [anchor=north west] {max entropy rate $d=1$};
+
+
+\node [draw,fill=white,font=\tiny,anchor= north east] at (axis cs: 28, 4 ) { $M_{\text{Tx}} =1$, $M_{\text{Rx}}= 3$  };
+
+
+
+%MRx=3-MTx=1
+%OptimalMMSE ACE
+\addplot+[smooth,color=mycolor1,solid, every mark/.append style={solid, fill=mycolor1!50}, mark=*, line width=0.8pt]
+  table[row sep=crcr]{%
+-10	3.21482766486845\\
+-8	2.9373309232599\\
+-6	2.6341872333758\\
+-4	2.32954031744906\\
+-2	2.04365027224316\\
+0	1.78547671756257\\
+2	1.55383734721826\\
+4	1.34291700963851\\
+6	1.14732807836442\\
+8	0.964813312642627\\
+10	0.796077774281254\\
+12	0.643202990699851\\
+14	0.508454320660739\\
+16	0.393262292111859\\
+18	0.29767863948447\\
+20	0.220503900452281\\
+22	0.159722195495554\\
+24	0.113016739561992\\
+26	0.0781229148006238\\
+28	0.0528469941756765\\
+30	0.0350893717033118\\
+};
+
+
+
+
+%MRx=3-MTx=1
+%Optimal MMSE ACE Iter imax30
+\addplot+[smooth,color=mycolor2,solid, every mark/.append style={solid,fill=mycolor2!50}, mark=square*, line width=0.8pt]
+  table[row sep=crcr]{%
+-10	3.21482762465637\\
+-8	2.93733088438142\\
+-6	2.63418720182034\\
+-4	2.3295402893166\\
+-2	2.04365025010555\\
+0	1.78547670146245\\
+2	1.55383745739893\\
+4	1.34292565273813\\
+6	1.14750939598621\\
+8	0.966289265878178\\
+10	0.802494964883824\\
+12	0.661533910199884\\
+14	0.547394858674246\\
+16	0.46039750773554\\
+18	0.39748319608054\\
+20	0.353836683431325\\
+22	0.324471765585339\\
+24	0.305139088021224\\
+26	0.292598527964303\\
+28	0.284543314294783\\
+30	0.279402375650335\\
+};
+
+
+
+
+%MRx=3-MTx=1
+%MMSEWSA
+\addplot+[smooth,color=mycolor3,solid, every mark/.append style={solid,fill=mycolor3!50}, mark=triangle*, line width=0.8pt]
+  table[row sep=crcr]{%
+-10	3.21482762465637\\
+-8	2.93733095539109\\
+-6	2.63422053109331\\
+-4	2.33050895732477\\
+-2	2.05104612000695\\
+0	1.81362924692459\\
+2	1.62577569831532\\
+4	1.48580389441363\\
+6	1.38640888756274\\
+8	1.31836689155318\\
+10	1.27301295268226\\
+12	1.24334056748824\\
+14	1.22417187769801\\
+16	1.21189220299552\\
+18	1.20406865748842\\
+20	1.19910173658049\\
+22	1.19595551085012\\
+24	1.19396544267713\\
+26	1.19270782192573\\
+28	1.19191352944157\\
+30	1.19141205074709\\
+};
+
+\end{axis}
+
+
+
+
+\end{tikzpicture}%

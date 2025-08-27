@@ -1,0 +1,36 @@
+\begin{tikzpicture}
+\begin{axis}[
+    title={Number of Comparators in a Fully Connected Network},
+    xlabel={Number of Receiving Antennas ($N_r$)},
+    ylabel={Total Number of Comparators},
+    grid=major,
+    xmin=2, xmax=20,
+    ymin=0, ymax=800,
+    width=12cm, height=8cm,
+    legend style={at={(0.03,0.97)}, anchor=north west, font=\small, cells={anchor=west}},
+    legend cell align={left},
+    tick label style={font=\small},
+    label style={font=\small},
+    title style={font=\small},
+    mark options={scale=1.2}
+]
+
+% Fully Connected Comparator Network
+\addplot[
+    color=blue,
+    thick,
+    mark=o,
+    mark options={fill=blue}
+]
+coordinates {
+    (2,6) (3,15) (4,28) (5,45) (6,66) (7,91) (8,120) (9,153) (10,190) 
+    (11,231) (12,276) (13,325) (14,378) (15,435) (16,496) (17,561) (18,630) (19,703) (20,780)
+};
+\addlegendentry{Fully Connected Comparator Network}
+
+\end{axis}
+\end{tikzpicture}
+
+
+
+

@@ -1,0 +1,242 @@
+\documentclass[phd,american]{ThesisPUC}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{dsfont}
+\usepackage{textcomp}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{graphicx}
+\pgfplotsset{compat=newest}
+\usetikzlibrary{shapes,arrows,fit,positioning,calc}
+\usetikzlibrary{plotmarks}
+\usetikzlibrary{decorations.pathreplacing}
+\usetikzlibrary{patterns}
+\usetikzlibrary{chains,arrows,shapes,spy}
+\usepackage{algorithm,algorithmic}
+\usepackage{circuitikz}
+\usetikzlibrary{automata}
+\usepackage{algpseudocode}
+\usepackage{algorithm}
+\usepackage{tikz}
+
+
+\usetikzlibrary{positioning, calc}
+\bibliographystyle{IEEEtran}
+%%\usepackage{algpseudocode}
+%\usepackage{algorithmicx}
+\DeclareMathOperator{\col}{col}
+\DeclareMathAlphabet\calbf{OMS}{cmsy}{b}{n}
+
+%% ThesisPUC option
+\tablesmode{figtab} %% [nada, fig, tab ou figtab]
+% \abreviationsmode{use} %% [none ou use] %% Default is [use]
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+
+\usecolour{true}
+
+%%%
+%%% Titulos
+%%%
+
+\author{Reencarnación Quispe Achahuanco}
+\authorR{Reencarnación Quispe Achahuanco}
+
+\advisor{Dr.-Ing. Lukas Tobias Nepomuk Landau}{Prof.}
+\advisorR{Landau, Lukas T. N.}
+
+\coadvisor{Dr. Ahmed Mohammed Noreldien MARAI AHMED}
+
+
+
+    
+\titleuk{Design of Comparator Networks-Aided Low-Resolution MIMO Receivers via Convex Optimization}
+
+%% 
+
+
+
+
+\vfill
+
+\day{30}
+\month{August}
+\year{2025}
+
+\city{Rio de Janeiro}
+\CDD{621.3}
+\department{Engenharia Elétrica}
+\departmentuk{Electrical Engineering}
+\program{Engenharia Elétrica}
+ \programuk{Electrical Engineering}
+\school{Centro Técnico Científico}
+\university{Pontifícia Universidade Católica do Rio de Janeiro}
+\uni{PUC-Rio}
+
+%%%
+%%% Jury
+%%%
+\jury{%
+    \jurymember{Luis Alencar Reis Silva da Mello}{Prof. Dr.}
+    {Departamento de Engenharia Eletrica}{PUC-Rio}
+    \jurymember{Alexander Beremiz Hilario Tacuri}{Prof. Dr.}
+    {Universidad Nacional de San Agustin}{UNSA-Peru}
+    \jurymember{Elizabeth Verdugo Munoz}{Dra.}
+    {Departamento de Engenharia Elétrica}{PUC-Rio}
+    %\jurymember{Lukas Tobias Nepomuk Landau}{Prof.}
+   %{Departamento de Engenharia Elétrica}{PUC-Rio}
+   % \jurymember{Silvio Fernando Bernardes Pinto}{Dr.}
+    %{Departamento de Engenharia Elétrica}{PUC-Rio}
+}
+
+%%%
+%%% Resume
+%%%
+\resume{%
+
+  }
+
+%%%
+%%% Acknowledgment (REMINDER TO SCHOLARSHIP STUDENTS. Do not forget to thank the agencies that supported your work.)
+%%%
+
+%\acknowledgment{%
+
+%}
+%%%
+%%% Catalog prekeywords
+%%%
+
+\catalogprekeywords{%
+  \catalogprekey{Engenharia Elétrica}%
+  \catalogprekey{Processamento de Sinais, Automação e Robótica}%
+}
+
+%%%\textbf{}
+%%% Keywords
+%%%
+
+\keywords{%
+  \key{Quantização de 1-bit}%
+  \key{MIMO}%
+  \key{BER}%
+  \key{LRA-MMSE}%
+  \key{convex optimização convex}%
+
+}
+
+\keywordsuk{%
+  \key{1-bit quantization}%
+  \key{MIMO}%
+  \key{BER}
+  \key{LRA-MMSE}%
+  \key{convex optimization}%
+  
+}
+%
+% \begin{acronym}
+%   \acro{API}{Interfaz de Programación de Aplicaciones}
+%   \acro{HTML}{Lenguaje de Marcado de Hipertexto}
+%   \acro{URL}{Localizador Uniforme de Recursos}
+% \end{acronym}
+ %\begin{center}
+ %    \Large Dissertation presented to the Programa de Pós-graduação em Engenharia Elétrica of PUC-Rio in partial fulfillment of the requirements for the degree of Mestre em Engenharia Elétrica.\\
+%     Approved by the Examination Committee.
+ %\end{center}
+
+%
+%%%
+%%% Abstract
+%%%
+\abstract{% PT-BR
+%
+ Considerando conversores analógico-digitais (ADCs) de baixa resolução, o MIMO (Multiple-Input, Multiple Output) é
+promissor em termos de custo de hardware e consumo de energia.
+Para reduzir a degradação do desempenho causada pelos ADCs de baixa resolução, informações adicionais podem ser fornecidas
+por redes comparadoras, que podem ser interpretadas como canais virtuais. O projeto de uma rede comparadora corresponde a
+um problema combinatório complexo. Neste estudo, é proposta uma rede de comparadores
+com otimização convexa que considera
+a taxa de soma como função objetivo. A formulação original do problema
+é aproximada, relaxada e expressa como um problema de otimização convexa. Os resultados numéricos mostram que a estratégia de otimização proposta produz um desempenho de taxa de soma próximo à
+busca exaustiva da solução ótima com complexidade polinomial.
+Além disso, as simulações confirmaram que a taxa de soma
+aumenta significativamente com a adição de redes comparadoras e que pode ser
+aumentada ainda mais com o uso da estratégia de otimização proposta.
+}
+% 
+\abstractuk{
+%  Considering low-resolution analog-to-digital converters
+% (ADCs) in large-scale multiple-input–multiple-output (MIMO). Additional
+% information can be provided by the comparator network. The comparator network corresponds to a difficult combinatorial problem. The main objective in this work is to apply convex optimization to maximize the sum rate, considering a low-resolution MIMO system at the receiver. On the other hand, 1-bit quantization causes
+% loss of information; to avoid and compensate for this effect, a considerable
+% number of works employ time analog-to-digital space oversampling, special
+% sigma delta. Another recent technique applied is the comparator network
+% with 1-bit quantization, which reduces the performance loss due to coarse
+% quantization and improves the sum-rate. Additional information can be pro-
+% vided by comparator networks, which can be interpreted as virtual channels
+% to mitigate the performance degradation caused by the low-resolution ADCs.
+% Finally, the simulations confirm that the sum rate significantly increases by
+% adding comparator networks and can be further increased using the 
+% proposed optimization strategy the computational complexity and hardware cost analysis of
+% these linear detectors. Moreover, are presented
+% in the form of BER vs SNR and sum rate to compare the performance of
+% the detectors.
+
+Considering low-resolution analog-to-digital con-
+verters (ADCs), multiple-input, multiple output (MIMO) is
+promising in terms of hardware cost and power consumption.
+In order to reduce the performance degradation caused by the
+low-resolution ADCs, additional information can be provided
+by comparator networks, which can be interpreted as virtual
+channels. The design of a comparator network corresponds to
+a difficult combinatorial problem. In this study, a comparator
+network with convex optimization is proposed that considers
+the sum rate as the objective function. The original problem
+formulation is approximated, relaxed, and expressed as a convex
+optimization problem. Numerical results show that the proposed
+optimization strategy yields a sum rate performance close to the
+optimal solution exhaustive search with polynomial complexity.
+Moreover, the simulations confirm that the sum rate significantly
+increases by adding comparator networks and that it can be
+further increased by using the proposed optimization strategy.
+Index Terms—massive MIMO, 1-bit ADCs, comparator networks, Bussgang theorem, sum rate, convex optimization.
+}
+%%%
+%%% Dedication
+%%%
+
+\dedication{%
+ 
+This thesis is dedicated to my family\\
+ for their endless love, support, and encouragement.
+}
+
+\documentclass{article}
+
+
+
+
+\hyphenation{PON-TI-FÍ-CIA}
+ 
+
+
+\begin{document}
+  \input{Introduction}
+   \input{Quantization}
+  %\input{System Model}
+  \input{chapter-detection}
+  \input{design}
+  \input{Numerical}
+  \input{Cost}
+  \input{Conclusions}
+ %\input{References}
+  
+  %% 
+  \arial
+  \bibliography{References}
+  \normalfont
+  %\input{appendix}
+
+\end{document}

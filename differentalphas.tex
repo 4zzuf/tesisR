@@ -1,0 +1,106 @@
+
+    \begin{tikzpicture}
+    \begin{semilogyaxis}[
+        width=\textwidth,
+        height=0.6\textwidth,
+        xlabel={SNR (dB)},
+        ylabel={BER},
+        grid=both,
+        minor grid style={dotted},
+        major grid style={solid, gray!50},
+        legend style={at={(0.5,-0.25)}, anchor=north, legend columns=2},  
+        legend cell align={left},
+        title={LRAMMSE with 1-bit quantization and comparator network $Nr=4$},
+        title style={font=\bfseries},
+        ticklabel style={font=\small},
+        label style={font=\small},
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    ]
+
+% LMMSE Nr=4 alpha=8
+%  \addplot[magenta, thick, mark=triangle*] table {
+% -10 0.281886500000000
+% -8 0.237819500000000
+% -6 0.191343500000000
+% -4 0.143089500000000
+% -2 0.0988685000000000
+% 0 0.0610005000000000
+% 2 0.0329760000000000
+% 4 0.0152710000000000
+% 6 0.00576500000000000
+% 8 0.00183300000000000
+% 10 0.000471000000000000
+% 12 8.20000000000000e-05
+% 14 5.50000000000000e-06
+% 16 0
+% 18 0
+% 20 0
+% };
+% \addlegendentry{LMMSE Nr=4 $\alpha=8$};
+
+% FULL Nr=4 alpha=8
+ \addplot[violet, thick, mark=triangle*] table {
+-10 0.294433500000000
+-8 0.252957500000000
+-6 0.209259000000000
+-4 0.164054500000000
+-2 0.121507000000000
+0 0.0842545000000000
+2 0.0552075000000000
+4 0.0338340000000000
+6 0.0199925000000000
+8 0.0120425000000000
+10 0.00758400000000000
+12 0.00511550000000000
+14 0.00378350000000000
+16 0.00317650000000000
+18 0.00284100000000000
+20 0.00260800000000000
+};
+\addlegendentry{Full  ($\alpha_\textsubscript{full}=28$) \eqref{largefull1}};
+
+% RANDOM Nr=4 alpha=8
+ \addplot[blue, thick, mark=triangle*] table {
+-10 0.307060000000000
+-8 0.268257500000000
+-6 0.226758500000000
+-4 0.184147500000000
+-2 0.143678500000000
+0 0.107852000000000
+2 0.0784710000000000
+4 0.0557990000000000
+6 0.0402065000000000
+8 0.0297825000000000
+10 0.0230280000000000
+12 0.0190540000000000
+14 0.0163905000000000
+16 0.0146475000000000
+18 0.0134205000000000
+20 0.0120135000000000
+};
+\addlegendentry{Random ($\alpha_\textsubscript{partial}=8$) \eqref{largerand1}};
+
+% WITHOUT Nr=4 alpha=8
+ \addplot[cyan, thick, mark=triangle*] table {
+-10 0.319135000000000
+-8 0.282775500000000
+-6 0.243930500000000
+-4 0.203706000000000
+-2 0.166393000000000
+0 0.132952000000000
+2 0.105171000000000
+4 0.0828710000000000
+6 0.0667340000000000
+8 0.0550860000000000
+10 0.0472190000000000
+12 0.0410160000000000
+14 0.0373065000000000
+16 0.0347370000000000
+18 0.0332435000000000
+20 0.0319520000000000
+};
+\addlegendentry{Without comparator network \eqref{without} };
+
+\end{semilogyaxis}
+\end{tikzpicture}
+

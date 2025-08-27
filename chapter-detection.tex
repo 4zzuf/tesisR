@@ -1,0 +1,1327 @@
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \section{Sum Rate with 1-bit Quantization ADCs}
+ 
+% Only the last two terms on the right-hand side depend on \(\mathbf{W}^*\), which can be rewritten as
+% %%%%%%%%%%%%%%%%%%%%%%
+% \begin{equation}
+% \mathbb{E}\left[\mathbf{z}^H \mathbf{G}^H \mathbf{x}\right] +\mathbb{E}\left[\mathbf{z}^H \mathbf{W}^H \mathbf{W} \mathbf{z}\right] = -\text{tr}\left(\mathbb{E}\left[\mathbf{z} \mathbf{x}^H\right] \mathbf{W}^H\right) + \text{tr}\left(\mathbb{E}\left[\mathbf{z} \mathbf{z}^H\right] \mathbf{W}^H \mathbf{W}\right). 
+% \end{equation}
+% %%%%%%%%%%%%%%%%%%%%%%
+% Taking the derivative with respect to \(\mathbf{W}^*\) and setting it to zero yields. Consequently, the optimal filter is given by
+% %%%%%%%%%%%%%%%%%%%%%%
+% \begin{align}
+% \mathbf{F} = \mathbf{C}_{ \mathbf{x}, \mathbf{z}} \mathbf{C}_{\mathbf{z}}^{-1}, 
+% \end{align}
+
+% where $\mathbf{C}_{\mathbf{x}, \mathbf{z}}$ is the \text{cross-correlation matrix} between the transmitted signal $\mathbf{x}$ and the covariance of quantized received signal $\mathbf{z}$. $\mathbf{C}_{\mathbf{z}}$ is the \text{autocorrelation matrix} of the received signal $\mathbf{z}$. The cross-correlation matrix \(\mathbf{C}_\mathbf{x,z}\) can be expressed as
+% %%%%%%%%%%%%%%%%%%%%%%
+% \begin{align}
+% \mathbf{C}_\mathbf{x,z} = \mathbb{E}[\mathbf{x} \mathbf{z}^H], 
+% \end{align}
+% where  $\mathbf{x}$ is the transmitted signal.
+% $\mathbf{z}^H$ is the Hermitian of the received signal $\mathbf{z}$. $\mathbf{C}_{\mathbf{x}, \mathbf{z}}$ is the cross-correlation matrix between the transmitted signal $\mathbf{x}$ and the received signal $\mathbf{z}$. Take into account the Bussgang decomposition
+% \begin{align}
+%  \mathbf{C}_\mathbf{x,z} = \mathbb{E}[\mathbf{x}(\mathbf{x}^H \mathbf{H}^H \mathbf{A}^H + \mathbf{n}^H \mathbf{A}^H +\mathbf{n}_q^H)], 
+% \end{align}
+% where $\mathbf{x}$ is the transmitted signal. $\mathbf{H}$ is the channel matrix. $\mathbf{A}$ is a matrix involved in the quantization process. $\mathbf{n}$ is the noise vector. $\mathbf{n}_q$ is the quantization linear approach noise vector. 
+% \\Finally, the cross-correlation is expressed as follows
+
+% \begin{equation}
+% \mathbf{C}_\mathbf{x,z} = \mathbf{C}_\mathbf{x} \mathbf{H}^H \mathbf{A}^H.
+% \end{equation}
+
+% The cross-correlation between the input \( \mathbf{y} \) and the quantized output \( \mathbf{z} \) is given by
+
+% \begin{equation}
+% \mathbf{C}_\mathbf{z,y} = \sqrt{\frac{2}{\pi}} \mathbf{C}_\mathbf{z} \, \text{diag}(\mathbf{C}_\mathbf{z})^{-\frac{1}{2}}.
+% \end{equation}
+
+% From the two expressions for the cross-correlation function obtained
+
+% \begin{equation}
+% \sqrt{\frac{2}{\pi}} \mathbf{C}_\mathbf{z} \, \text{diag}(\mathbf{C}_\mathbf{z})^{-\frac{1}{2}} = \mathbf{C}_\mathbf{z} \mathbf{A}^H.
+% \end{equation}
+
+% Finally, the following value is obtained for \( \mathbf{A} \)
+
+% \begin{equation}
+% \mathbf{A} = \sqrt{\frac{2}{\pi}} \, \text{diag}(\mathbf{C}_\mathbf{z})^{-\frac{1}{2}},
+% \end{equation}
+% %%%%%%%%
+% where A represents a scaling matrix that is applied to the correlation matrix applied $\mathbf{C}_\mathbf{z}$.\\
+% The cross-correlation between the unquantized and quantized received signals is then given by
+% \begin{align}
+% \mathbf{C}_{\mathbf{z} \mathcal{Q}} = \frac{2}{\pi} \Bigg( &\text{sin}^{-1}\left( \operatorname{diag}(\mathbf{C}_\mathbf{y})^{-\frac{1}{2}} 
+% \operatorname{Re}(\mathbf{C}_\mathbf{y}) \operatorname{diag}(\mathbf{C}_\mathbf{y})^{-\frac{1}{2}} \right) \\
+% & + j \cdot \text{sin}^{-1} \left( \operatorname{diag}(\mathbf{C}_\mathbf{y})^{-\frac{1}{2}} 
+% \operatorname{Im}(\mathbf{C}_\mathbf{y}) \operatorname{diag}(\mathbf{C}_\mathbf{y})^{-\frac{1}{2}} \right) \Bigg),
+% \end{align}
+% where $\mathbf{C}_\mathbf{z}$ is the autocorrelation matrix of the quantized received signal $\mathbf{z}$.
+
+% This matrix describes how each element of the quantized signal is related to the others.
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Then, the covariance matrix of the unquantized signal is given 
+% %%%%%%%%%%%%%%%%%%
+% \begin{align}
+% \mathbf{C}_\mathbf{y} = \mathbb{E}[\mathbf{y}\mathbf{y}^H]=\mathbf{H}\mathbf{C}_\mathbf{x}\mathbf{H}^H+\mathbf{C}_\mathbf{n}.
+% \end{align}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{align}
+% \mathbf{C}_{\mathbf{z} \mathcal{Q}} = \frac{2}{\pi} \sin^{-1} \left( \operatorname{diag}(\mathbf{C}_{\mathbf{y}_R})^{-\frac{1}{2}} \operatorname{Re}(\mathbf{C}_{\mathbf{y}_R}) \operatorname{diag}(\mathbf{C}_{\mathbf{y}_R})^{-\frac{1}{2}} \right)
+% \end{align}
+
+% %%%%%%%%%%%%%%%%%%%%
+% \begin{align}
+% \mathbf{F}=\mathbf{C}_{\mathbf{z}{\mathcal{Q}}}^{-1}\mathbf{C}_{\mathbf{z}_{\mathcal{Q}}\mathbf{x}_{\text{R}}},
+% \label{equ_LRAMMSE}
+% \end{align}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{ Sum rate}
+\label{sum rate}
+ This section presents the sum rate for the proposed receiver with 1-bit ADCs and a comparator network, as the sum rate strongly depends on the comparator network configuration. Employing 1-bit quantization renders the system inherently non-linear. To described as a linear process employing the Bussgang decomposition.
+\section{Sum Rate Lower bound}
+ In this section, develop a sum rate expression for the proposed receiver with 1-bit ADCs and a comparator network, as the sum rate strongly depends on the comparator network configuration. Based on the Bussgang theorem, this approach helps preserve the correlation of the original signal despite the non-linearity.
+The transmission capacity decreases with 1-bit quantization due to the low resolution in signal detection \cite{9984699}. 
+Virtual channels are introduced through the comparator network to compensate for this limitation. Despite binary quantization, these virtual channels represent a new way of extracting useful information from the received signals.     
+These virtual channels allow the MIMO system to take advantage of its spatial diversity. Even if no additional antennas are physically added, the comparator network creates a kind of “virtual expansion” in the number of signals that can be processed and optimized.
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% The received signal is \(\mathbf{y_R}\) and is quantified by ADCs with 1-bit. The matrix \( \mathbf{B} \) represents the comparator network and quantized differences such as +1 or -1 with a threshold.  
+% where \(\mathbf{z}^{\text{R}}_{\mathcal{Q}}\) is the quantized signal after passing through the ADCs and comparator network.\\
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % \begin{align}
+% % \mathbf{W}=\mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}}}^{-1}\mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}}\mathbf{x}_{\text{R}}},
+% % \label{equ_LRAMMSE}
+% % \end{align}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% where  \( \mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}}} \) represents the covariance matrix of the quantized quantization at the output of the ADCs and the comparator network.      \(\mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}}\mathbf{x}_{\text{R}}} \) is the covariance matrix describing the relationship between the quantized signal vector \( \mathbf{z}^{\text{R}}_{\mathcal{Q}}\) and the transmitted signal \( \mathbf{x} \),  configuration. The sum rate for each configuration is computed using the capacities of the channels, depending on the covariance matrices and the correlations between the transmitted and quantified signals. Where the matrix involves computing, such as\textit{}
+% \begin{align}
+%     \mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}}} &= \frac{2}{\pi} \sin^{-1} \left( \mathbf{K}_{\text{R}} \operatorname{Re}\left\{\mathbf{C}_{\mathbf{z}_{\text{R}}}\right\} \mathbf{K}_{\text{R}} \right),
+%     \label{eq_autocorrelation}
+% \end{align}
+% where the autocorrelation is $\mathbf{C}_{\mathbf{z}_{\text{R}}}$. 
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %%%%%%%%%%%%%%%
+%      \begin{align}
+%      \mathbf{K}_{\text{R}} = \operatorname{diag}(\mathbf{C}_{\mathbf{z}_{\text{R}}})^{-\frac{1}{2}} ,
+%      \end{align}
+%  %%%%%%%%%%%%%%%
+% \begin{align}
+% \mathbf{C}_{\mathbf{z}_{\text{R}}} = \mathbf{B} \mathbf{H}_{\text{R}} \mathbf{C}_{\mathbf{x}_R} (\mathbf{H}_{\text{R}})^T \mathbf{B}^T + \mathbf{B} \mathbf{C}_{\mathbf{n}_\text{R}} \mathbf{B}^T,
+% \end{align}
+% where the covariance of noise is the real value. It is represented in the following equation
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  where \( \mathbf{K}_\text{R}\) is a diagonal matrix related to the covariance. The cross-correlation matrix is obtained using the Bussgang theorem.
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % Real-valued covariance of noise
+% \begin{equation}
+% \mathbf{C}_{\mathbf{n}_\text{R}} = \mathbb{E}[\mathbf{n}_\text{R} \mathbf{n}_\text{R}^T],
+% \end{equation}
+% %%%%%%%%%%
+% where $\mathbf{C}_{\mathbf{n}_\text{R}}$ is the real-valued covariance matrix of the noise. $\mathbf{n}_\text{R}$ represents the real-valued noise vector.\\ 
+% The matrix \( \mathbf{B} \) represents the comparator network and quantized differences such as +1 or -1 with a threshold in the following \text{with} diagonal matrix 
+
+
+% %%%%%%%%%
+% \begin{align}
+% \mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}}\mathbf{x}_{\text{R}}}= \sqrt{\frac{2}{\pi}} \mathbf{K}_{\text{R}} \mathbf{C}_\mathbf{{z}_\text{R}{x}_\text{R}}. 
+% \label{eq_crosscorrelation3}
+% \end{align}
+% $\mathbf{C}_\mathbf{{z}_\text{R}{x}_\text{R}}$
+% represents the cross-correlation matrix between $\mathbf{{x}_{R}}$ and $\mathbf{{z}_{R}}$. The equation that defines it is given by
+% \begin{align}
+% \mathbf{C}_{\mathbf{{z}_R {x}_R}} = \frac{1}{2}\mathbf{B}\mathbf{H}_R.
+% \label{eq:cros}
+% \end{align}
+ %%
+% \section{Sum Rate approximation}
+   The quantization and comparator operation step is a nonlinear process. However, this process can be described as a linear process through the Bussgang decomposition \cite{7931630}. With this, the sum rate expression, considering 1-bit ADCs and a comparator network, can be given as
+\begin{align}
+I(\mathbf{x}; \mathbf{z}_{Q}) = \frac{1}{2} \log_2 \left| \left( \mathbf{I}_{2Nr+\alpha} +\mathbf{C}_{{\eta'}_\mathrm{R}}^{-1} \mathbf{H'}_{\mathrm{R}} \mathbf{C}_{\mathbf{x}_{\mathrm{R}}} \mathbf{H'}_\mathrm{R}^T  \right)\right|,
+\label{summ}
+\end{align}
+where \(I(\mathbf{x};\mathbf{z}_{Q}) \) is the mutual information between the input \( \mathbf{x} \) and the output \( \mathbf{z}_{Q} \), considering Gaussian input, and is used as a lower bound of the sum rate. \( \mathbf{C}_{{\eta'}_\mathrm{R}} \) is the covariance matrix of the effective noise including the quantization effect in terms of quantization noise. \( \mathbf{H'}_\mathrm{R} \) is the effective channel taking into account the 1-bit ADCs and the comparator network. \( \mathbf{C}_{\mathbf{x}_\mathrm{R}} \) is the covariance matrix of the transmitted signal.
+In the following, it is described in detail how to compute the expression for noise covariance and effective channel.
+\section{Lower bound of Sum Rate with comparator aided low resolution MIMO at the receiver}
+To calculate \( \mathbf{H'}_\mathrm{R} \), we start with the expression of the autocorrelation of the quantized signal, which is presented in \cite{jacovitti1994estimation} as
+\begin{align}
+\mathbf{C}_{\mathbf{z}_\mathcal{Q}} = \frac{2}{\pi}  &\text{sin}^{-1}\left( \operatorname{diag}(\mathbf{C}_{\mathbf{z}_{\mathrm{R}}})^{-\frac{1}{2}} 
+\mathbf{C}_{\mathbf{z}_{\mathrm{R}}}\operatorname{diag}(\mathbf{C}_{\mathbf{z}_{\mathrm{R}}})^{-\frac{1}{2}} \right), 
+\label{QRS}
+\end{align}
+where \( \mathbf{C}_{\mathbf{z}_\mathrm{R}} \) is the autocorrelation matrix of the received signal before the quantization step, given by
+\begin{align}
+\mathbf{C}_{\mathbf{z}_{\text{R}}} = \mathbf{B} \mathbf{H}_{\text{R}} \mathbf{C}_{\mathbf{x}_\mathrm{R}} \mathbf{H}_{\text{R}}^T \mathbf{B}^T + \mathbf{B} \mathbf{C}_{\mathbf{n}_\text{R}} \mathbf{B}^T.
+\label{autocorrelation}
+\end{align}
+With $\mathbf{K}_\mathrm{R}= \operatorname{diag}(\mathbf{C}_{\mathbf{z}_{\mathrm{R}}})^{-\frac{1}{2}}$ the autocorrelation matrix of the quantized received signal from \eqref{QRS} reads as follows 
+\begin{align}
+\mathbf{C}_{\mathbf{z}_{\mathcal{Q}}} = \frac{2}{\pi} \sin^{-1} \left( \mathbf{K}_{\mathrm{R}} \mathbf{C}_{\mathbf{z}_{\mathrm{R}}}\mathbf{K}_{\mathrm{R}} \right). 
+\end{align}
+
+The effective channel with the 1-bit ADCs and comparator network system, can be expressed based on \cite{7931630}, \cite{9984699} as
+\begin{align}
+    \mathbf{H'}_{\mathrm{R}} =  \mathbf{C}_{\mathbf{z}_{\mathcal{Q} }\mathbf{z}_\mathrm{R}}(\mathbf{C}_{\mathbf{z}_\mathrm{R}})^{-1} \mathbf{B}\mathbf{H}_{\mathrm{R}},
+    \label{effective}
+\end{align}
+where $\mathbf{C}_{\mathbf{z}_{\mathcal{Q} }\mathbf{z}_\mathrm{R}} =
+\sqrt{\frac{2}{\pi}} 
+\mathbf{K}_\mathrm{R}  \mathbf{C}_{\mathbf{z}_\mathrm{R}},$ is the cross correlation between the quantized and un-quantized versions of the received signal. Hence, the effective channel can be written as
+    \begin{align}
+    \mathbf{H'_\mathrm{R}} = \sqrt{\frac{2}{\pi}} 
+    \mathbf{K}_\mathrm{R}  \mathbf{B}\mathbf{H}_\mathrm{R}  
+     \in \mathbb{R}^{2N_r +\alpha \times 2N_t}.
+    \label{effective channel}
+\end{align}
+Moreover, the effective noise covariance matrix based on \cite{7931630}, \cite{9984699} can be expressed as
+\begin{align}
+    \mathbf{C}_{\eta'_{\mathrm{R}}} = \frac{2}{\pi} \Big[ & \ \text{sin}^{-1}(\mathbf{K}_\mathrm{R} \mathbf{C}_{\mathbf{z}_\mathrm{R}} \mathbf{K}_\mathrm{R}) 
+    - \mathbf{K}_\mathrm{R} \mathbf{C}_{\mathbf{z}_\mathrm{R}} \mathbf{K}_\mathrm{R} \notag \\
+    & + \mathbf{K}_\mathrm{R} \mathbf{B} \mathbf{C}_{\mathbf{n}_\mathrm{R}} \mathbf{B}^T \mathbf{K}_\mathrm{R} \Big],
+    \label{covar_noiseff}
+\end{align}
+where the matrix $\mathbf{BB^T}$ is approximately a scaled identity matrix, and %\(\mathbb{E}  \{ \mathbf{B} \mathbf{B}^T \}  \) 
+$\in$ $\mathbb{R}^{2N_r +\alpha \times 2N_r+\alpha
+
+
+Substituting \eqref{effective} and \eqref{covar_noiseff} into \eqref{summ}, we have the sum rate for the system with 1-bit ADCs and a comparator network.
+% \begin{align}
+% I(\mathbf{x}; \mathbf{z}_{\mathcal{Q}G})) = \frac{1}{2} \log_2 \left| \left( \mathbf{I}_{2N_r} + \mathbf{C}_{\eta'_R}^{-1} \mathbf{H'}_{R} \mathbf{C}_\mathbf{x_R} \mathbf{H'}_R^T \right| \right).
+% \end{align}
+To formulate the objective function of the convex optimization problem, an approximation of \eqref{covar_noiseff} is useful. First, the approximation of the first term can be obtained through the first-order Taylor series, and can be written as
+\begin{align}
+\text{sin}^{-1}(\mathbf{K}_\mathrm{R} \mathbf{C}_{\mathbf{z}_\mathrm{R}} \mathbf{K}_\mathrm{R})  &\approx \mathbf{K}_\mathrm{R} \mathbf{C}_{\mathbf{z}_\mathrm{R}} \mathbf{K}_\mathrm{R} +\left(\frac{\pi}{2}-1\right)\mathbf{I}.
+\end{align}
+Hence, \eqref{covar_noiseff} can be re-expressed as the effective noise covariance
+\begin{align}
+     \mathbf{C}_{\eta'_R} \approx \frac{2}{\pi} \Big[\left(\frac{\pi}{2}-1\right)\mathbf{I} 
+     + \mathbf{K}_\mathrm{R} \mathbf{B} \mathbf{C}_{\mathbf{n}_\mathrm{R}} \mathbf{B}^T \mathbf{K}_\mathrm{R} \Big].
+    \label{covar_noiseff2}
+\end{align}  
+
+To approximate $\mathbf{K}_\mathrm{R}$, first we rewrite $\mathbf{C}_{\mathbf{z}_\mathrm{R}}$, considering $\mathbf{C}_{\mathbf{x}_\mathrm{R}}= \frac{\sigma_x^2}{2} \mathbf{I}$ and $ \mathbf{C}_{\mathbf{n}_\mathrm{R}}= \frac{\sigma_n^2}{2}\mathbf{I}$. With this, we rewrite \eqref{autocorrelation} as
+\begin{align}
+\mathbf{C}_{\mathbf{z}_\mathrm{R}}=\mathbf{B}\left(\frac{\sigma_x^2}{2}\mathbf{H}_\mathrm{R}\mathbf{H}_\mathrm{R}^T+\frac{\sigma_n^2}{2} \mathbf{I}  \right)  \mathbf{B}^T.
+\label{eq:Czr}
+\end{align}
+
+In the following, we consider a Rayleigh fading channel with $\mathbb{E} \{\mathbf{H}_\mathrm{R} \mathbf{H}_\mathrm{R}^T \}   = N_t \mathbf{I}$.
+With this, \eqref{eq:Czr} can be expressed as
+\begin{align}
+\mathbf{C}_{\mathbf{z}_\mathrm{R}}= \left( N_t  \frac{\sigma_x^2}{2} +\frac{\sigma_n^2}{2} \right)  \mathbf{B}\mathbf{B}^T.
+\end{align}
+% Based on \cite{10639095}, considering large values of $N_r$, the \(\mathbb{E} \{\mathbf{B}\mathbf{B}^T \}
+%  \)$\approx(1+\frac{\alpha}{2Nr})\mathbf{I}$. The previous expression is derived to make the scaled identity approximation for $\mathbf{B'}$, considering the Vandermonde identity \cite{gallier2022mathematical}, as \(\mathbb{E}  \{ \mathbf{B'} \mathbf{B'}^T \}  \) $\approx (\frac{\alpha}{2Nr}) \mathbf{I}$.
+ Consequently, the approximated autocorrelation matrix of signal $\mathbf{z}_\mathrm{R}$ reads as
+\begin{align}
+\mathbf{C}_{\mathbf{z}_\mathrm{R}}
+&\approx \left( N_{t} \frac{\sigma_x^2}{2} + \frac{\sigma_n^2}{2} \right)\mathbf{I}.
+\label{covariance}
+\end{align}
+With this, matrix $\mathbf{K_\mathrm{R}}$ can be approximated as
+\begin{align}
+\mathbf{K}_{\mathrm{R}} &\approx \left[  \left( N_t \frac{\sigma_x^2}{2} + \frac{\sigma_n^2}{2} \right) \right]^{-\frac{1}{2}} \mathbf{I}.
+\label{Kr}
+\end{align}
+Thus, we can present the identity-scaled approximation for the third term of \eqref{covar_noiseff} as follows
+\begin{align}
+\mathbf{K}_\mathrm{R} \mathbf{B} \mathbf{C}_{\mathbf{n}_\mathrm{R}} \mathbf{B}^T \mathbf{K}_\mathrm{R} &\approx \frac{\sigma_n^2}{2} 
+  \left[\left(N_t\frac{\sigma_x^2}{2} + \frac{\sigma_n^2}{2} \right) \right]^{-1} \mathbf{I}.
+\label{tercer}
+\end{align}
+Substituting \eqref{tercer} in \eqref{covar_noiseff2}, the effective noise covariance matrix can be represented as 
+\begin{align}
+     \mathbf{C}_{\eta'_R} \approx \frac{2}{\pi} \Big[\left(\frac{\pi}{2}-1\right)\mathbf{I} 
+     + \frac{\sigma_n^2}{2} \left(N_t\frac{\sigma_x^2}{2} + \frac{\sigma_n^2}{2} \right) ^{-1} \mathbf{I} \Big].
+    \label{covar_noiseff3}
+\end{align}
+Considering that \( \mathbf{C}_{\eta'_R} \approx \lambda\cdot \mathbf{I} \), the scaled identity approximation factor $\lambda$ of the effective noise covariance \eqref{covar_noiseff}, reads as
+\begin{align}
+\lambda &= \frac{2}{\pi} \left[ \frac{\pi}{2} - 1 + \frac{\sigma_n^2}{2} \left( N_t\frac{ \sigma_x^2}{2} + \frac{\sigma_n^2}{2}\right)^{-1} \right].
+\label{factor}
+\end{align}
+Substituting \eqref{factor} in \eqref{summ}, we get the sum rate approximation for 1-bit ADCs and comparator network systems as a function of a scaled identity matrix. This expression is used as an objective function for the optimization problem and reads as
+\begin{align}
+    \tilde{I}(\mathbf{x}; \mathbf{z}_{\mathcal{Q}}) = \frac{1}{2} \log_2 \left( \left| \mathbf{I}_{2Nr+\alpha} + \frac{1}{\lambda}  \frac{\sigma^2_x}{2} \mathbf{H'}_\mathrm{R} \mathbf{H'}_\mathrm{R}^T \right| \right).
+    \label{sumaap}
+\end{align}
+
+\begin{figure}[h!]
+    \centering
+    \scalebox{0.75}{\input{graph5}}
+    \caption{Approximation of $\mathbf{C}_{n_R}$ to scaled identity matrix}
+    \label{fig:comp1}
+\end{figure}
+%%%55%
+The Fig. \ref{comparacion}  shows the comparison 
+between quantized real and unquantized real. The graph shows that as SNR increases, the sum rate also increases, but the different techniques behave differently. Unquantized techniques (in both the complex and real-world domains) exhibit higher sum rates than quantized techniques. 
+\begin{itemize}
+    \item \textbf{Unquantized Complex} Indicates the sum rate without quantization in the complex domain
+    \item \textbf{Unquantized Real} Represented the sum rate without quantization in the real domain
+    \item \textbf{Quantized 1-bit real} Shows the blue circle that is the sum rate with 1-bit quantization in the real domain.
+   
+     \item \textbf{Quantized full CN } Indicates the 1-bit quantification in the real domain. 
+\end{itemize}
+    
+The Fig. \ref{fig:capacity_comparison2}  compares the network capacity of a 1-bit quantized MIMO system for two configurations: 3x8 and 3x16. At low SNR values, both systems show very low capacity. As SNR increases, the capacity rises sharply, but the 3x16 system consistently outperforms the 3x8 system. At high SNR values, both curves saturate around 10–11 bits/s/Hz, with the 3x16 configuration always achieving a higher rate. In simple terms, having more receiving antennas (3x16) increases the transmission capacity in quantized MIMO systems, especially as signal quality improves.
+
+
+\begin{figure}
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            xlabel={SNR (dB)},
+            ylabel={Sum Rate (bits/s/Hz)},
+            %title={Sum Rate vs SNR in Quantized and Unquantized MIMO},
+            grid=major,
+            legend pos=north west,
+            width=12.3cm,
+            height= 12cm
+        ]
+        
+        % 
+        \addplot[color=red ,mark=diamond, thick] table[x index=0, y index=1, col sep=space] {capacidades_mimo.dat};
+    \addlegendentry{Unquantized (Complex)}
+
+       % \addplot[color=red, mark=o, thick] table[x index=0, y index=2, col sep=space] {capacidades_mimo.dat};
+       % \addlegendentry{Quantized (1-bit, Complex)}
+
+        \addplot[color=blue, mark=star, thick] table[x index=0, y index=3, col sep=space] {capacidades_mimo.dat};
+        \addlegendentry{Unquantized (Real)}
+
+        \addplot[color=blue, mark=diamond, thick] table[x index=0, y index=4, col sep=space] {capacidades_mimo.dat};
+        \addlegendentry{Quantized (1-bit, Real)}
+
+         %Datos del archivo capacidades_mimo2.dat
+        %\addplot[color=green, mark=x, thick] table[x index=0, y index=1, col sep=space] {capacidades_mimo2.dat};
+        %\addlegendentry{Unquantized (Complex) - CN}
+
+        %\addplot[color=purple, mark=+, thick] table[x index=0, y index=3, col sep=space] {capacidades_mimo2.dat};
+        %\addlegendentry{Unquantized (Real) - CN}
+
+        \addplot[color=green, mark=o, thick] table[x index=0, y index=4, col sep=space] {capacidades_mimo2.dat};
+        \addlegendentry{Quantized full CN (1-bit, Real)}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Comparison of Sum Rate lower bound 2 x 2}
+    \label{comparacion}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%
+\begin{figure}
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            xlabel={SNR (dB)},
+            ylabel={Sum Rate (bits/s/Hz)},
+            %title={Capacity vs SNR - Quantized Comparator Network (3x8 and 3x16)},
+            ymin=0, % 
+            grid=major,
+            width=12cm, % 
+            height=8.5cm,
+            legend style={at={(0.5,-0.25)}, anchor=north, legend columns=-1} % 
+        ]
+        
+        % Quantized capacity for 3x8
+        \addplot[color=blue, mark=o, thick] table[x index=0, y index=1, col sep=space] {capacities_low_SNR2.dat};
+        \addlegendentry{Quantized CN (1-bit, real) 3x8}
+
+        % Low SNR approximation for 3x8
+        %\addplot[color=blue, dashed, thick] table[x index=0, y index=3, col sep=space] {capacities_low_SNR2.dat};
+        %\addlegendentry{Low SNR Approximation 3x8}
+
+        % Quantized capacity for 3x16
+        \addplot[color=red, mark=square, thick] table[x index=0, y index=2, col sep=space] {capacities_low_SNR2.dat};
+        \addlegendentry{Quantized CN (1-bit, real) 3x16}
+
+        % Low SNR approximation for 3x16
+        %\addplot[color=purple, dotted, thick] table[x index=0, y index=4, col sep=space] {capacities_low_SNR2.dat};
+        %\addlegendentry{Low SNR Approximation 3x16}
+
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Comparison of Quantized Comparator Network Capacity for 3x8 and 3x16 MIMO}
+    \label{fig:capacity_comparison2}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Linear Detection}
+\label{sec:detection}
+In the MIMO system, the challenge is to recover the received signal; the detection aim is to recover the transmitted signal based on the received signal, taking into account estimation and decision. The detector is also known as a filter because it reduces the interference effects. For this reason, an estimation method of approach is used, which belongs to a discrete set. The input signals \(\mathbf {x}_{Nt} \) belong to a discrete set denoted as \( \mathcal{A} \). 
+At the output of the linear detection \( \tilde{\mathbf{x}}\) is received. The closest symbol maps \( \tilde{\mathbf{x}}\) to the nearest symbol of the set \( \mathcal{A} \) and consequently produces \(\hat{\mathbf {x}}\). This approximation is a decision-making operation that was transmitted based on proximity in the constellation. This is mapped based on Euclidean distance. The equation for the approach of the estimated signal is as follows \ref{eq:approximation}
+%%%%%%%%%%%%%%%%%%%5%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+\tilde{\mathbf{x}}\rightarrow \hat{\mathbf {x}}, 
+\label{eq:approximation}
+\end{align}
+where  \( \tilde{\mathbf{x}}\) is the estimated signal after applying of linear filter, such as shown in the \eqref{eq:transmitted_signal}.
+\(\hat{\mathbf {x}}\) is the detected signal, and is the result of applying a quantization process.
+%%%%%%%%%%%%%%%%%%%5%%%%%%%%%%%%%%%%%%%%%
+The main objective is to obtain the transmit signal \( \tilde{\mathbf{x}} \in \mathbb{R}^{N_t \times 1} \). From equation (4-1), the estimated transmitted signal vector is obtained as follows
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+\tilde{\mathbf {x}} = \mathbf{W}\cdot \mathbf {y},
+\label{eq:transmitted_signal}
+\end{align}
+where $\mathbf{W}$ is the filter.\\
+Considering the equivalent real value representation as read as
+%
+\begin{align}
+\tilde{\mathbf{x}}_{R} = \mathbf{W}_{R}\cdot \mathbf {y}_{R}.
+\label{eq:transmitted_signal2}
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The following equations define these properties for the transmitted signal and noise vectors. Expresses the expectation of the cross product between the transmitted signal vector \( \mathbf{x} \) and the noise vector \( \mathbf{n}\)
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{equation}
+\mathbb{E}[\mathbf{n}\cdot\mathbf{x}^H] = 0,
+\end{equation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+where the transmitted vector  is denoted by \( \mathbf{x}\), and has dimensions \( \mathbb{C}^{N_t \times 1} \). This relationship indicates that the noise \( \mathbf{n} \) is uncorrelated with the transmitted signal \( \mathbf{x}\). 
+ \section{Infinite resolution}
+Infinite resolution is a theoretical scenario in which an unlimited number of bits represent all possible values in the continuous domain as the digital representation matches the original analog signal. Therefore, no quantization error occurs. 
+In this context, the Bit Error Rate (BER) performance reaches its theoretical limits, as the absence of quantization error ensures the most accurate signal detection. Consequently, infinite resolution can achieve significantly lower BER, which sets a higher performance.
+
+\section*{Zero Forcing Linear detector}
+The Zero Forcing linear detector is based on the Moore-Penrose pseudo-inverse technique. Zero Forcing detection aims to cancel the interference from different transmitted channels by using the inverse or pseudo-inverse of the channel. Although it effectively reduces interference, it amplifies noise, particularly when the channel matrix is ill-conditioned. Importantly, the ZF approach does not account for the effects of noise during the detection process, which can lead to suboptimal performance in practical scenarios in which noise is present. Among the linear detector schemes with less computational complexity are ZF, MF, and MMSE. The Zero Forcing filter $\mathbf{W}_{ZF}$ is represented in the following equation
+
+\begin{equation}
+\mathbf{W}_{ZF} = \left(\mathbf{H}^H \mathbf{H}\right)^{-1} \mathbf{H}^H, \tag{4-6}
+\label{eqn:W_ZF}
+\end{equation}
+where the channel matrix is denoted by \( \mathbf{H} \), and  has dimensions \( \mathbb{C}^{N_r \times N_t} \).
+
+\section*{MMSE Linear Detector}  
+Compared to ZF, the MMSE detector balances interference cancellation and noise amplification (to avoid higher noise values). The MMSE generates better performance regarding the Bit Error Rate (BER), especially in channels with low SNR. The MMSE linear detector is represented by
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+\mathbf {W}_{MMSE} = \arg \min_ \mathbf {W} \, \mathbb{E}[\|\mathbf {x} - \tilde{ \mathbf x}\|_2^2],
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+where $\mathbf {W}_{MMSE}$ is the MMSE filter. In the same way \( \mathbf{x}\) is the original signal vector and has dimensions \( \mathbb{C}^{N_t \times 1} \).
+
+The expected value argument represents the squared error defined as the mean of the Euclidean norm to the square. The Euclidean norm measures the squared distance between the transmitted signal and the estimated signal. In other words, the squared error is computed for all realizations. Finally, the expected value is applied to calculate the mean squared error of the original transmitted signal and the estimated signal after filtering. 
+Expanding this expression, one obtains the following equation
+%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+\mathbb{E}[\|\mathbf {x} - \tilde{ \mathbf x}\|_2^2] =
+\mathbb{E}\left[\| (\mathbf{I}_{\mathbf{N_t}} - \mathbf{W}\mathbf{H}) \mathbf{x}\|_2^2\right] + \mathbb{E}\left[\|\mathbf{W}\mathbf{n}\|_2^2\right].
+\end{align}
+
+Makes the differentiate with respect to \(\mathbf{W}^*\) and set it to zero the MMSE filter 
+and applying the matrix inversion lemma to the MMSE, the expression for the MMSE filter is given for
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+\mathbf{W}_{MMSE} = 
+\left( \mathbf{C}_{\mathbf{x}}^{-1} +  \mathbf{H}^H \mathbf{C}_{\mathbf{n}}^{-1} \mathbf{H} \right)^{-1} \mathbf{H}^H \mathbf{C}_{\mathbf{n}}^{-1},
+\label{eqn:W_MMSE}
+\end{align}
+where  \( \mathbf{C}_\mathbf{x} \) is the correlation matrix of the transmitted signal. \( \mathbf {C}_\mathbf{{n}} \) is the noise correlation matrix, and \( \mathbf{H} \) is the channel matrix.
+
+Considering the two cases, the MMSE detector's low SNR approaches the matched filter solution, maximizing the received signal relative to noise. High SNR The MMSE detector approaches the zero-forcing filter solution, eliminating signal interference such as shown in the following equation
+%%%%%%%%%%%%%%%%%%%%%%
+\begin{equation}
+\lim_{\text{SNR} \to 0} \mathbf{W}_{\text{MMSE}} \approx \mathbf{C}_\mathbf{x}\mathbf{H}^H \mathbf{C}_\mathbf{n}^{-1}.
+\end{equation}
+%%%%%%%%%%%%%%%%%%%%%%
+When the SNR tends to be infinite, the filter equivalent is obtained in the following equation
+%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+\lim_{\text{SNR} \to \infty} \mathbf{W}_{\text{MMSE}} \approx \left(  \mathbf {H}^H \mathbf{C}_\mathbf{n}^{-1}\mathbf {H} \right)^{-1}\mathbf {H}^H\mathbf{C}_\mathbf{n}^{-1}.
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%
+A special case is considered when specific values for the signal and noise covariance are assigned, as shown in the following equation
+ %%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+\mathbf{C}_\mathbf{n} = \sigma_n^2 \mathbf{I}_{N_r},
+\end{align}
+where $\sigma_n^2$ is the variance of the noise. $N_r$ is the number of receive antennas. $\mathbf{I}_{N_r}$ is the identity matrix of size $N_r \times N_r$. \\
+The signal covariance, considering the real value representation, is expressed as follows
+%%%%%%%%%%%%%%%%%%%
+\begin{align}
+\mathbf{C}_{\mathbf{x}_\text{R}}= \frac{\sigma_\mathbf{x}^2}{2}\mathbf{I}_{N_t_R},
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%
+ where $\mathbf{C}_{\mathbf{x}_\text{R}}$ is a real value representation of the covariance matrix of the transmitted signal vector $\mathbf{x}$. 
+ 
+ With the last consideration, the MMSE filter is characterized as follows
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+\begin{align}
+\mathbf{W}_{MMSE} = \left(\frac{N_t \sigma_\mathbf{n}^2}{E_{tx}}\mathbf{I}_{N_t} + \mathbf{H}^H \mathbf {H}\right)^{-1} \mathbf{H}^H.
+\end{align}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The noise covariance matrix denoted $\mathbf{C}_\mathbf{n} = \sigma_\mathbf{n}^2 \mathbf{I}_{N_R}$, with the variance of the noise \( \sigma_\mathbf{n}^2 \). The identity matrix of receiver antennas \( \mathbf{I}_{N_R} \).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ In the MMSE framework, the noise covariance minimizes the expected squared error in estimating the transmitted signal. For the high Signal Noise to Radio (SNR) values, the equations for Zero Forcing and Minimum Mean Squared Error are  equivalent.
+%%
+\section*{Matched Filter Detector}
+The Matched Filter is a linear detector that maximizes the signal-to-noise ratio (SNR) at its output and requires less computation. The Matched filter does not consider the interference effects. The Matched Filter is represented with the following equation
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+   \begin{equation}
+   {\mathbf{W}}_{MF} = \mathbf{H}^H \mathbf{y},   
+     \label{MF}
+\end{equation}
+where $\mathbf{W}_{MF}$ denotes the weight vector obtained through the Matched Filter technique, which maximizes the signal-to-noise ratio (SNR) by aligning the received signal with the transmitted signal.
+
+%%%%%%%%%%%%%%%%%%
+\begin{table}[h!]
+\begin{center}
+\caption{Comparison of Linear Detection Techniques}
+\begin{tabular}{c|c|c}
+ \textbf{Zero Forcing} & \textbf{MMSE} & \textbf{Matched Filter} \\
+\hline
+Requires CSI & Requires CSI  & Requires CSI   \\ 
+\hline
+Minimize the interference & Minimize the MSE & Best performance at low SNR \\ 
+\hline
+Matrix Inversion  & Matrix Inversion  & No Matrix Inversion 
+\end{tabular}
+\label{tab:detectors}
+\end{center}
+\end{table}
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \section{Detection MMSE with 1-bit Quantization ADCs}
+ The linear MMSE filter aims to minimize the Mean Squared Error between the transmitted signal \(\mathbf{x}_\text{R}\) and estimate  \(\tilde{\mathbf{x}}_\R\) is given by
+%%%%%%%%%%%%%%%%
+\begin{equation}
+\mathbf{W}_{\text{MMSE}, \text{1-bit}} = \arg \min_{\mathbf{W}} E\left[\|\mathbf{x} - \mathbf{W} \mathbf{z}\|_2^2\right],
+\end{equation}
+where $\mathbf{x}$ is the transmitted signal. $\mathbf{z}$ is the quantized received signal.
+$\|\cdot\|_2^2$ represents the squared Euclidean norm. The squared distance between the transmitted signal $\mathbf{x}$ and the filtered quantized signal $\mathbf{W} \mathbf{z}$. \\
+The objective function can be expressed as
+%%%%%%%%%%%%%%%%%%%%%%
+\begin{equation}
+\mathbb{E}\left[\|\mathbf{x} - \mathbf{W} \mathbf{z}\|_2^2\right] = \mathbb{E}\left[\mathbf{x}^H \mathbf{x}\right] - \mathbb{E}\left[\mathbf{x}^H \mathbf{W} \mathbf{z}\right] - \mathbb{E}\left[\mathbf{z}^H \mathbf{W}^H \mathbf{x}\right] + \mathbb{E}\left[\mathbf{z}^H \mathbf{W}^H \mathbf{W} \mathbf{z}\right]. 
+\end{equation}
+%%%%%%%%%%%%%%%%%%%%%%
+Only the last two terms on the right-hand side depend on \(\mathbf{W}^*\), which can be rewritten as
+%%%%%%%%%%%%%%%%%%%%%%
+\begin{equation}
+\mathbb{E}\left[\mathbf{z}^H \mathbf{G}^H \mathbf{x}\right] +\mathbb{E}\left[\mathbf{z}^H \mathbf{W}^H \mathbf{W} \mathbf{z}\right] = -\text{tr}\left(\mathbb{E}\left[\mathbf{z} \mathbf{x}^H\right] \mathbf{W}^H\right) + \text{tr}\left(\mathbb{E}\left[\mathbf{z} \mathbf{z}^H\right] \mathbf{W}^H \mathbf{W}\right). 
+\end{equation}
+%%%%%%%%%%%%%%%%%%%%%%
+Taking the derivative with respect to \(\mathbf{W}^*\) and setting it to zero yields. Consequently, the optimal filter is given by
+%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+\mathbf{W}_{MMSE} = \mathbf{C}_{ \mathbf{x}, \mathbf{z}} \mathbf{C}_{\mathbf{z}}^{-1}, 
+\end{align}
+
+where $\mathbf{C}_{\mathbf{x}, \mathbf{z}}$ is the \text{cross-correlation matrix} between the transmitted signal $\mathbf{x}$ and the covariance of quantized received signal $\mathbf{z}$. $\mathbf{C}_{\mathbf{z}}$ is the \text{autocorrelation matrix} of the received signal $\mathbf{z}$. The cross-correlation matrix \(\mathbf{C}_\mathbf{x,z}\) can be expressed as
+%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+\mathbf{C}_\mathbf{x,z} = \mathbb{E}[\mathbf{x} \mathbf{z}^H], 
+\end{align}
+where  $\mathbf{x}$ is the transmitted signal.
+$\mathbf{z}^H$ is the Hermitian of the received signal $\mathbf{z}$. $\mathbf{C}_{\mathbf{x}, \mathbf{z}}$ is the cross-correlation matrix between the transmitted signal $\mathbf{x}$ and the received signal $\mathbf{z}$. Take into account the Bussgang decomposition
+\begin{align}
+ \mathbf{C}_\mathbf{x,z} = \mathbb{E}[\mathbf{x}(\mathbf{x}^H \mathbf{H}^H \mathbf{A}^H + \mathbf{n}^H \mathbf{A}^H +\mathbf{n}_q^H)], 
+\end{align}
+where $\mathbf{x}$ is the transmitted signal. $\mathbf{H}$ is the channel matrix. $\mathbf{A}$ is a matrix involved in the quantization process. $\mathbf{n}$ is the noise vector. $\mathbf{n}_q$ is the quantization linear approach noise vector. 
+\\Finally, the cross-correlation is expressed as follows
+
+\begin{equation}
+\mathbf{C}_\mathbf{x,z} = \mathbf{C}_\mathbf{x} \mathbf{H}^H \mathbf{A}^H.
+\end{equation}
+
+The cross-correlation between the input \( \mathbf{y} \) and the quantized output \( \mathbf{z} \) is given by
+
+\begin{equation}
+\mathbf{C}_\mathbf{z,y} = \sqrt{\frac{2}{\pi}} \mathbf{C}_\mathbf{z} \, \text{diag}(\mathbf{C}_\mathbf{z})^{-\frac{1}{2}}.
+\end{equation}
+
+From the two expressions for the cross-correlation function obtained
+
+\begin{equation}
+\sqrt{\frac{2}{\pi}} \mathbf{C}_\mathbf{z} \, \text{diag}(\mathbf{C}_\mathbf{z})^{-\frac{1}{2}} = \mathbf{C}_\mathbf{z} \mathbf{A}^H.
+\end{equation}
+
+Finally, the following value is obtained for \( \mathbf{A} \)
+
+\begin{equation}
+\mathbf{A} = \sqrt{\frac{2}{\pi}} \, \text{diag}(\mathbf{C}_\mathbf{z})^{-\frac{1}{2}},
+\end{equation}
+%%%%%%%%
+where A represents a scaling matrix that is applied to the correlation matrix applied $\mathbf{C}_\mathbf{z}$.\\
+The cross-correlation between the unquantized and quantized received signals is then given by
+\begin{align}
+\mathbf{C}_{\mathbf{z}} = \frac{2}{\pi} \Bigg( &\text{sin}^{-1}\left( \operatorname{diag}(\mathbf{C}_\mathbf{y})^{-\frac{1}{2}} 
+\operatorname{Re}(\mathbf{C}_\mathbf{y}) \operatorname{diag}(\mathbf{C}_\mathbf{y})^{-\frac{1}{2}} \right) \\
+& + j \cdot \text{sin}^{-1} \left( \operatorname{diag}(\mathbf{C}_\mathbf{y})^{-\frac{1}{2}} 
+\operatorname{Im}(\mathbf{C}_\mathbf{y}) \operatorname{diag}(\mathbf{C}_\mathbf{y})^{-\frac{1}{2}} \right) \Bigg),
+\end{align}
+where $\mathbf{C}_\mathbf{z}$ is the autocorrelation matrix of the quantized received signal $\mathbf{z}$.
+
+This matrix describes how each element of the quantized signal is related to the others.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Then, the covariance matrix of the unquantized signal is given 
+%%%%%%%%%%%%%%%%%%
+\begin{equation}
+\mathbf{C}_\mathbf{y} = \mathbb{E}[\mathbf{y}\mathbf{y}^H]=\mathbf{H}\mathbf{C}_\mathbf{x}\mathbf{H}^H+\mathbf{C}_\mathbf{n}.
+\end{equation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Thus, the MMSE detection at the receiver becomes
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%
+\begin{align}
+\mathbf{W}_{\text{MMSE, 1-bit}} &= \sqrt{\frac{\pi}{2}} \, \mathbf{C}_\mathbf{x} \mathbf{H}^H 
+\operatorname{diag}\left(\mathbf{H} \mathbf{C}_\mathbf{x} \mathbf{H}^H + \mathbf{C}_\mathbf{n}\right)^{-\frac{1}{2}} \nonumber \\
+&\quad \times \Bigg[ 
+\Bigg( 
+\sin^{-1} \Big( 
+\operatorname{diag}\left(\mathbf{H} \mathbf{C}_\mathbf{x} \mathbf{H}^H + \mathbf{C}_\mathbf{n}\right)^{-\frac{1}{2}} \nonumber \\
+&\quad\quad \times \operatorname{Re}\left(\mathbf{H} \mathbf{C}_\mathbf{x} \mathbf{H}^H + \mathbf{C}_\mathbf{n}\right) 
+\operatorname{diag}\left(\mathbf{H} \mathbf{C}_\mathbf{x} \mathbf{H}^H + \mathbf{C}_\mathbf{n}\right)^{-\frac{1}{2}}
+\Big) \nonumber \\
+&\quad + j\cdot\sin^{-1} \Big( 
+\operatorname{diag}\left(\mathbf{H} \mathbf{C}_\mathbf{x} \mathbf{H}^H + \mathbf{C}_\mathbf{n}\right)^{-\frac{1}{2}} \nonumber \\
+&\quad\quad \times \operatorname{Im}\left(\mathbf{H} \mathbf{C}_\mathbf{x} \mathbf{H}^H + \mathbf{C}_\mathbf{n}\right) 
+\operatorname{diag}\left(\mathbf{H} \mathbf{C}_\mathbf{x} \mathbf{H}^H + \mathbf{C}_\mathbf{n}\right)^{-\frac{1}{2}}
+\Big)
+\Bigg)^{-1} \Bigg].
+\end{align}
+Finally, the MMSE detection with 1-bit quantization at the receiver for  equivalent real value representation becomes
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}    
+\mathbf{W}_{\text{MMSE}, \text{1-bit}_R} = \sqrt{\frac{\pi}{2}} \, \mathbf{C}_{\mathbf{x}_R} \mathbf{H}^T \mathbf{K}_R  
+\Bigg( \sin^{-1} \left(\mathbf{K}_R 
+\operatorname{Re} \{\mathbf{C}_{\mathbf{z}_R}\}
+\mathbf{K}_R \right)\Bigg). 
+\label{eqn:W_MMSE_1bit}
+\end{align}
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{multline}
+% \mathbf{W}_{\text{MMSE}, \text{1-bit}} = \sqrt{\frac{\pi}{2}} \, \mathbf{C}_\mathbf{x} \mathbf{H}^H 
+% \operatorname{diag} \left( \mathbf{H} \mathbf{C}_\mathbf{x} \mathbf{H}^H + \mathbf{C}_\mathbf{n} \right)^{-\frac{1}{2}} \\
+% \times \Bigg( \sin^{-1} \left( \operatorname{diag} \left( \mathbf{H} \mathbf{C}_\mathbf{x} \mathbf{H}^H + \mathbf{C}_\mathbf{n} \right)^{-\frac{1}{2}} 
+% \operatorname{Re} \left( \mathbf{H} \mathbf{C}_\mathbf{x} \mathbf{H}^H + \mathbf{C}_\mathbf{n} \right) 
+% \operatorname{diag} \left( \mathbf{H} \mathbf{C}_\mathbf{x} \mathbf{H}^H + \mathbf{C}_\mathbf{n} \right)^{-\frac{1}{2}} \right) \\
+% \end{multline}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  \section{Detection LRA-MMSE with 1-bit ADCs and Comparator Networks}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The \textbf{Low-Resolution Aware (LRA)} detection MMSE with 1-bit ADCs and Comparator Network approach allows for modeling the non-linearity of 1-bit quantization. Based on the Bussgang theorem, this approach helps preserve the correlation of the original signal despite the non-linearity. The Bussgang theorem allows a model of the autocorrelation between the quantized signal \(\mathbf {z}_R\)  in the function of no quantized signal \(\mathbf {y}_R\), decreasing the analysis and design of the LRA-MMSE detector.
+The transmission capacity decreases with 1-bit quantization due to the low resolution in signal detection \cite{9984699}. 
+Virtual channels are introduced through the comparator network to compensate for this limitation. Despite binary quantization, these virtual channels represent a new way of extracting useful information from the received signals.     
+These virtual channels allow the MIMO system to take advantage of its spatial diversity. Even if no additional antennas are physically added, the comparator network creates a kind of “virtual expansion” in the number of signals that can be processed and optimized.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The received signal is \(\mathbf{y_R}\) and is quantified by ADCs with 1-bit. The matrix \( \mathbf{B} \) represents the comparator network and quantized differences such as +1 or -1 with a threshold. The received signal is sent to the ADCs with 1-bit and to the comparator network as shown in the following equation   
+
+\setlength{\itemsep}{10pt}
+	\begin{align}
+	\mathbf{W}_{\text{R},\text{LRA-MMSE}}= \arg\min_{\mathbf{W}}\enspace \mathbb{E}\left[\left\vert\left\vert \mathbf{x}_{\text{R}}-\mathbf{W}_\text{R}^T\cdot\mathbf{z}^{\text{R}}_{\mathcal{Q}}\right\vert\right\vert^2_2\right], 
+    \label{reduce}
+	\end{align}
+ 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+where \(\mathbf{z}^{\text{R}}_{\mathcal{Q}}\) is the quantized signal after passing through the ADCs and comparator network.\\
+The matrix \( \mathbf{W}_{\text{R},\text{LRA-MMSE}}\) representing the ideal linear optimal filter receptor \in  \(\mathbb{R}^{(2N_r+\alpha)\times 2N_t}\). The solution to the formulated problem is 
+
+\begin{align}
+  \mathbf{W}_{\text{R},\text{LRA-MMSE}}=\mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}}}^{-1}\mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}}\mathbf{x}_{\text{R}}},
+	\label{equ_LRAMMSE}
+	\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+where  \( \mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}}} \) represents the covariance matrix of the quantization at the output of the ADCs and the comparator network.      \(\mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}}\mathbf{x}_{\text{R}}} \) is the covariance matrix describing the relationship between the quantized signal vector \( \mathbf{z}^{\text{R}}_{\mathcal{Q}}\) and the transmitted signal \( \mathbf{x} \),  configuration. Where the matrix involves computing, such as
+\begin{align}
+    \mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}}} &= \frac{2}{\pi} \sin^{-1} \left( \mathbf{K}_{\text{R}} \operatorname{Re}\left\{\mathbf{C}_{\mathbf{z}_{\text{R}}}\right\} \mathbf{K}_{\text{R}} \right),
+    \label{eq_autocorrelation}
+\end{align}
+where the autocorrelation is $\mathbf{C}_{\mathbf{z}_{\text{R}}}$. 
+\\In the output comparator network \textbf{is}
+ %%%%%%%%%%%%%%%
+\begin{equation}
+\mathbf{C}_{\mathbf{z}_{\text{R}}} = \mathbf{B} \mathbf{H}_{\text{R}} \mathbf{C}_{\mathbf{x}_R} (\mathbf{H}_{\text{R}})^T \mathbf{B}^T + \mathbf{B} \mathbf{C}_{\mathbf{n}_\text{R}} \mathbf{B}^T,
+\end{equation}
+where the covariance of noise is the real value. It is represented in the following equation
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Real-valued covariance of noise
+\begin{equation}
+\mathbf{C}_{\mathbf{n}_\text{R}} = \mathbb{E}[\mathbf{n}_\text{R} \mathbf{n}_\text{R}^T],
+\end{equation}
+%%%%%%%%%%
+where $\mathbf{C}_{\mathbf{n}_\text{R}}$ is the real-valued covariance matrix of the noise. $\mathbf{n}_\text{R}$ represents the real-valued noise vector.\\ 
+The matrix \( \mathbf{B} \) represents the comparator network and quantized differences such as +1 or -1 with a threshold in the following \text{with} diagonal matrix 
+%
+     \begin{align}
+     \mathbf{K}_{\text{R}} = \operatorname{diag}(\mathbf{C}_{\mathbf{z}_{\text{R}}})^{-\frac{1}{2}} ,
+     \end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ where \( \mathbf{K}_\text{R} \in \mathbb{R}^{(2N_r + \alpha) \times (2N_r + \alpha)} \) is a diagonal matrix related to the covariance. The cross-correlation matrix is obtained using the Bussgang theorem.
+
+%%%%%%%%%
+\begin{align}
+\mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}}\mathbf{x}_{\text{R}}}= \sqrt{\frac{2}{\pi}} \mathbf{K}_{\text{R}} \mathbf{C}_\mathbf{{z}_\text{R}{x}_\text{R}}. 
+\label{eq_crosscorrelation3}
+\end{align}
+$\mathbf{C}_\mathbf{{z}_\text{R}{x}_\text{R}}$
+represents the cross-correlation matrix between $\mathbf{{x}}$ and $\mathbf{{z}}$. The equation that defines it is given by
+\begin{align}
+\mathbf{C}_{\mathbf{{z}_R {x}_R}} = \frac{1}{2}\mathbf{B}\mathbf{H}_R.
+\label{eq:cros}
+\end{align}
+ %%
+ Substituting \ref{eq:cros} in \ref{eq_crosscorrelation3} obtained the expression as follows
+\begin{align}
+\mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}}\mathbf{x}_{\text{R}}}= \sqrt{\frac{2}{\pi} }\frac{1}{2} \mathbf{K}_{R} \mathbf{B} \mathbf{H}_\mathbf{R}.
+\label{cros}
+\end{align}
+This equation represents the cross-covariance matrix between the real-valued quantized output vector $\mathbf{z}^{\text{R}}_{\mathcal{Q}}$ and the real-valued input vector 
+$\mathbf{x}_{\text{R}}$. The factor $\sqrt{\frac{2}{\pi}} $ arises from the statistical properties of the one-bit quantization process.
+Consequently replacing \ref{cros} in \ref{equ_LRAMMSE} obtained the following equation
+%%%%%%%
+\begin{align}
+\mathbf{W}_{\text{R},\text{LRA-MMSE}} &= \left( \frac{2}{\pi} \sin^{-1} \left( \mathbf{K}_{R} \operatorname{Re} \left\{\mathbf{B} \mathbf{H}_{\text{R}}\mathbf{C}_{\mathbf{x}_R} (\mathbf{H}_{\text{R}})^T \mathbf{B}^T + \mathbf{B}\mathbf{C}_{\mathbf{n}_R}\mathbf{B}^T
+  \right\} \mathbf{K}_{R} \right) \right)^{-1} \nonumber \\
+&\quad \times \left( \sqrt{\frac{2}{\pi}} \mathbf{K}_{R} \mathbf{C}_\mathbf{{z}_R{x}_R} \right).
+\end{align}
+
+% %%%%%%%%%%%%%%%%%%%%%%%
+% Substituting \ref{eq_autocorrelation} and \ref{eq_crosscorrelation3} in \ref{reduce}.
+% \begin{align}
+% \mathbf{W}_{\text{R},\text{LRA-MMSE}} &= \left( \frac{2}{\pi} \sin^{-1} \left( \mathbf{K}_{R} \operatorname{Re} \left\{ \mathbf{B} \mathbf{H}_{\text{R}} \mathbf{C}_{\mathbf{x}_R} (\mathbf{H}^\T_{\text{R}}) \mathbf{B}^\T + \mathbf{B} \mathbf{C}_{\mathbf{n}_R} \mathbf{B}^\T \right\} \mathbf{K}_{R} \right) \right)^{-1} \nonumber \\
+% &\quad \times \left( \sqrt{\frac{2}{\pi}} \mathbf{K}_{R} \frac{1}{2} \mathbf{B} \mathbf{H}_R \mathbf{I}_{N_t_R} \right),
+% \end{align}
+
+%%
+% The representation for the complete configuration is given by:
+% \begin{align}
+% \mathbf{W}_{\text{LRA-MMSE}_\textsubscript{full}} &= 
+% \left(\frac{2}{\pi} \sin^{-1} \Big( 
+% \mathbf{K}_{\textsubscript{full}} \operatorname{Re} \Big\{ 
+% \mathbf{B}_{\textsubscript{full}} \mathbf{H}_R^T 
+% \mathbf{C}_{\mathbf{x}_R} \mathbf{H}_R \mathbf{B}_{\textsubscript{full}}^T 
+% + \mathbf{B}_{\textsubscript{full}} \mathbf{C}_{\mathbf{n}_R} 
+% \mathbf{B}_{\textsubscript{full}}^T \Big\} 
+% \mathbf{K}_{\textsubscript{full}} \Big) \right)^{-1} \nonumber \\ 
+% &\quad \times 
+% \left( \sqrt{\frac{2}{\pi}} \mathbf{K}_{\textsubscript{full}} 
+% \mathbf{B}_{\textsubscript{full}} \mathbf{H}_R 
+% \mathbf{C}_{\mathbf{x}_R} \right),
+% \end{align}
+%%%%%%%%%%%%%%%%%%
+Finally, the filter is obtained as shown as follows
+
+\begin{align}
+\mathbf{W}_{\text{R},\text{LRA-MMSE}} &= 
+\sqrt{\frac{\pi}{2}} 
+\Big[ \sin^{-1} \Big( 
+\mathbf{K}_\text{R} \operatorname{Re} \Big\{ 
+\mathbf{B} \mathbf{H}_R^T 
+\mathbf{C}_{\mathbf{x}_R} \mathbf{H}_R \mathbf{B}^T \nonumber \\
+&\quad + \mathbf{B} 
+\mathbf{C}_{\mathbf{n}_R} \mathbf{B}^T \Big\} 
+\mathbf{K}_{R} \Big) \Big]^{-1} \mathbf{K}_{R} \mathbf{B}  \mathbf{H}_\mathbf{x} \mathbf{C}_{\mathbf{x}_{R}}.
+\label{main}
+\end{align}
+
+The equivalent expression is shown below
+
+\begin{align}
+\mathbf{W}_{\text{R},\text{LRA-MMSE}} &= 
+\sqrt{\frac{\pi}{2}} \mathbf{C}_{\mathbf{x}_\text{R}} \mathbf{H}^T_\mathbf{x} \mathbf{B}^T \mathbf{K}_\text{R} 
+\Big[ \sin^{-1} \Big( 
+\mathbf{K}_{\text{R}} \operatorname{Re} \Big\{ 
+\mathbf{B} \mathbf{H}_R^T 
+\mathbf{C}_{\mathbf{x}_R} \mathbf{H}_R \mathbf{B}^T \nonumber \\
+&\quad + \mathbf{B} 
+\mathbf{C}_{\mathbf{n}_R} \mathbf{B}^T \Big\} 
+\mathbf{K}_{R} \Big) \Big]^{-1}.
+\label{final}
+\end{align}
+
+When $\mathbf{B}$ is an identity matrix, there is no comparator network. It is given by the following expression
+\begin{align}    
+\mathbf{W}_{\text{R},\text{LRA-MMSE}, \textsubscript{w-c}} = \sqrt{\frac{\pi}{2}} \mathbf{C}_{\mathbf{x}_{R}} \mathbf{H}^T_\mathbf{x}\mathbf{K}_R \Bigg( \sin^{-1} \left( \mathbf{K_R}
+\operatorname{Re} \{ \mathbf{C}_{\mathbf{z}_R}\}
+ \mathbf{K_R} \right)\Bigg).
+ \label{without}
+\end{align}
+   
+Considered the special case the equivalent expression is
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+\mathbf{W}_{\text{R},\text{LRA-MMSE}} &= \left( \frac{2}{\pi} \sin^{-1} \left( \mathbf{K}_{R} \operatorname{Re} \left\{ \frac{1}{2} {\sigma_{\mathbf{x}}^{2}} \mathbf{B} \mathbf{H}_{\text{R}} (\mathbf{H}_{\text{R}})^H \mathbf{B}^T
+ + \frac{\sigma_{\mathbf{n}}^{2}}{2} \mathbf{B} \mathbf{B}^T \right\} \mathbf{K}_{R} \right) \right)^{-1} \nonumber \\
+&\quad \times \left( \sqrt{\frac{2}{\pi}} \mathbf{K}_\text{R} \mathbf{C}_\mathbf{{z}_R{x}_R} \right).
+\end{align}
+%%%%%%%%%%%%%%%%%%%%
+To represent the full comparator network can be in the following equation
+\begin{align}
+\mathbf{W}_{\text{R},\text{LRA-MMSE}_\textsubscript{full}} &= 
+\sqrt{\frac{\pi}{2}} \mathbf{C}_{\mathbf{x}_{R}} \mathbf{H}^T_\mathbf{x} \mathbf{B}^T \mathbf{K}_{\textsubscript{full}_R} 
+\Big[ \sin^{-1} \Big( 
+\mathbf{K}_{\textsubscript{full}_R} \operatorname{Re} \Big\{ 
+\mathbf{B}_{\textsubscript{full}} \mathbf{H}_R^T 
+\mathbf{C}_{\mathbf{x}_R} \mathbf{H}_R \mathbf{B}_{\textsubscript{full}}^T \nonumber \\
+&\quad + \mathbf{B}_{\textsubscript{full}} 
+\mathbf{C}_{\mathbf{n}_R} \mathbf{B}_{\textsubscript{full}}^T \Big\} 
+\mathbf{K}_{\textsubscript{full}_R} \Big) \Big]^{-1}.
+\label{largefull1}
+\end{align}
+
+The LRA-MMSE with comparator network  weights are computed as follows
+\begin{align}
+\mathbf{W}_{\text{R},\text{LRA,full}}=\mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}},\text{full}}^{-1}\mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}}\mathbf{x}_{\text{R}}, \text{full}},
+\label{short_full}
+\end{align}
+    where
+ \(\mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}}\mathbf{x}_{\text{R}},\text{full}} \) is the covariance matrix describing the relationship between the quantized signal vector and the transmitted signal \( \mathbf{x}_\text{R} \).
+
+To represent the random comparator network is given for the following equation
+\begin{align}
+\mathbf{W}_{\text{R},\text{LRA-MMSE}_{\text{random}}} &= 
+\left( \frac{2}{\pi} \sin^{-1} \left( \mathbf{K}_{\text{random}_R} \operatorname{Re} \left\{ 
+\mathbf{B} \mathbf{H}_R \mathbf{C}_{\mathbf{x}_R} \mathbf{H}_R^T \mathbf{B}^T 
++ \mathbf{B} \mathbf{C}_{\mathbf{n}_R} \mathbf{B}^T 
+\right\} \right) \right)^{-1} \nonumber \\
+&\quad \times \left( \sqrt{\frac{2}{\pi}} \mathbf{K}_{\text{random}_R} \mathbf{B} \mathbf{H}_R \mathbf{C}_{\mathbf{x}_R} \right).
+\label{largerand1}
+\end{align}
+
+ The equivalent expression for random configuration is given by
+\begin{align}
+\mathbf{W}_{\text{R},\text{LRA,random}}=\mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}},\text{random}}^{-1}\mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}}\mathbf{x}_{\text{R}}, \text{random}},
+\label{short_random}
+\end{align}
+    where \(\mathbf{C}_{\mathbf{z}^{\text{R}}_{\mathcal{Q}}\mathbf{x}_{\text{R}},\text{random}} \) is the covariance matrix describing the relationship between the quantized \(\mathbf{z}^{\text{R}}_{\mathcal{Q}}\) and the representation of real value of transmitted signal \( \mathbf{x}_\text{R} \).\\
+\section{Computational complexity}
+In the MIMO system, the computational complexity increases proportionally with the number of transmit antennas and receive antennas, and is also proportional to the product of both. When the Rayleigh distribution channel is used, it is expensive to measure the computational complexity. In \cite{5700422} computes the computational complexity for Zero Forcing, Matched Filter, and MMSE but includes coefficients as a bug fix step, adding additional complexity.\\
+    %%%%%%%%%%%%%%%%%%
+\begin{table}[h!]
+\centering
+\caption{Computational complexity for a typical linear detector}
+\begin{tabular}{c|c}
+\textbf{Linear Detector} & \textbf{Computational Complexity} \\ \hline
+Zero Forcing             & \(\mathcal{O}(N_t^3 + N_t^2 \cdot N_r)\) \\ \hline
+Matched Filter           & \(\mathcal{O}(N_t \cdot N_r)\) \\ \hline
+MMSE                     & \(\mathcal{O}(N_t^3 + N_t^2 \cdot N_r)\) \\ 
+\end{tabular}
+\label{tab:computational_cost}
+\end{table}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The Matched Filter has less computational cost. The MF detector is the most computationally efficient, but has poor interference handling.
+\begin{table}[h!]
+\begin{center}
+\caption{Computational complexity for \(N_t=2 , N_r=2\)}
+\begin{tabular}{c|c}
+ \textbf{Linear Detector} & \textbf{Computational Complexity}\\
+\hline
+Zero Forcing  & $\mathcal{O}(16)$   \\ 
+\hline
+Matched Filter & $\mathcal{O}(4)$ \\ 
+\hline
+MMSE  & $\mathcal{O}(24)$ \\ 
+\end{tabular}
+\label{tab: Computational Cost}
+\end{center}
+\end{table}
+
+ The ZF detector is computationally expensive but cancels interference effectively, while the MMSE detector provides the best trade-off between complexity and performance.
+%%
+Computing the computational complexity order of detectors with 1-bit quantization as shown in Table \ref{tab: c1bit}.
+
+\begin{table}[h!]
+\begin{center}
+\caption{Computational complexity for \(N_t=2 , N_r=2\)}
+\begin{tabular}{c|c}
+ \textbf{Linear Detector with 1-bit quantization} & \textbf{Computational Complexity}\\
+\hline
+Zero Forcing  & $\mathcal{O}(16)$   \\ 
+\hline
+Matched Filter & $\mathcal{O}(4)$ \\ 
+\hline
+MMSE  & $\mathcal{O}(24)$ \\ 
+\end{tabular}
+\label{tab: c1bit}
+\end{center}
+\end{table}
+%%%%%%%%%%%%%%%%%
+When using representation equivalent real values, representation, including comparator networks is represented in Table \ref{tab: Computational Cost}. Table \ref{tab:Computational3} shows the numerical values for computational cost and hardware cost considering LRA-MMSE Detection.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{table}[h!]
+\begin{center}
+\caption{Computational complexity with LRA-MMSE}
+\begin{tabular}{c|c}
+ \textbf{Linear Detector} & \textbf{Computational Cost LRA MMSE detector}   \\
+\hline
+Without network  & $\mathcal{O}((2\cdot N_r)^3+2\cdot N_t\cdot(2\cdot N_r)^2+4\cdot N_r\cdot N_t)$  \\ 
+\hline
+Random selection &  $\mathcal{O}((2\cdot N_r +\alpha_p)^3+2 \cdot N_t\cdot(2\cdot N_r+\alpha_p)^2+2N_t\cdot(2N_r+\alpha_p))$\\ 
+\hline
+Fully Selection  & $\mathcal{O}((2N_r +\alpha_f)^3+2\cdot N_t\cdot(2 \cdot N_r+\alpha_f)^2+2N_t\cdot(2N_r+\alpha_f))$ \\
+\hline
+SINR  & $\mathcal{O}((2N_r +\alpha_p)^3+2\cdot N_t\cdot(2 \cdot N_r+\alpha_p)^2+2N_t\cdot(2N_r+\alpha_p))$ \\
+\hline
+Greedy search  & $\mathcal{O}((2N_r +\alpha_p)^3+2\cdot N_t\cdot(2 \cdot N_r+\alpha_p)^2+2N_t\cdot(2N_r+\alpha_p))$ \\
+\hline
+\end{tabular}
+\label{tab: Computational Cost}
+\end{center}
+\end{table}
+%%%%%%%%%%%%%%%%%
+The next Table \ref{tab:Computational3} shows the compromise between computational cost and hardware cost when selecting an optimization strategy in the context of MIMO with LRA-MMSE detection with a comparator network.
+ 
+\begin{table}[h!]
+\begin{center}
+\caption{Computational cost with LRA-MMSE hardware cost     Nt=2 Nr=10}
+\begin{tabular}{c|c|c}
+ \textbf{Linear Detector} & \textbf{Computational Cost} & \textbf{Hardware Cost} \\
+\hline
+Without network  & $\mathcal{O}(9,68 \cdot 10^{3})$  & $-$   \\ 
+\hline
+Random selection & $\mathcal{O}(7,05\cdot10^4)$ & 20\\ 
+\hline
+Fully Selection & $\mathcal{O}(9,44 \cdot 10^6)$  &  190\\
+\hline
+Greedy Search & $\mathcal{O}(2,18 \cdot 10^8 )$  &  20\\
+\hline
+ SINR & $\mathcal{O}(7,06 \cdot 10^5)$  &  20\\
+\hline
+\end{tabular}
+\label{tab:Computational3}
+\end{center}
+\end{table}
+%
+\chapter{Comparator Selection Optimization Algorithms}
+\label{Comparator Selection}
+ This section involves three optimization strategies to approach the full comparator network with a reduced number of comparator. The random comparator network $\alpha_\textsubscript{partial}$ selects some rows from $\alpha_\textsubscript{fully}$. The random comparator network is a combinatorial problem and exists in different combinations $\alpha_\textsubscript{fully} = \binom{N_r\cdot(2\cdot N_r-1)}{\alpha_\textsubscript{partial}}$. For this reason, three optimization techniques are used to improve performance with fewer comparators: the Greedy search algorithm and the SINR, and proposed convex optimization strategy for comparator selection.
+  \section{MMSE Greedy Search network} The Greedy search algorithm is an iterative process. The following outlines the steps in the algorithm for optimizing the MMSE. First, a fully connected matrix \(\mathbf{B}'\) was considered. Subsequently, with a selection of the first few rows of \(\mathbf{B}'\) is formed $\mathbf{B}'_{\alpha_{\text{partial}}}$ is formed, with \(\mathbf{B}\) is computed W in \eqref{eqn:W_MMSE}, after this compute the MSE defined by \(l_{min}\). For $i=0$ until $\alpha_p$, $i-th$ row is the initial matrix, freezing the other \(\alpha_{\text{partial}} - 1\). Subsequently, the algorithm compares each row \(i\) of \(\mathbf{B}'_{{\alpha_{\text{partial}}}}\) with candidate rows \(j\) from the full matrix \(\mathbf{B}'\). For each replacement, MMSE \(l\) is recalculated. If \(l\) is smaller than \(l_{min}\) then \(l\) is equal to \(l_{min}\), the current row \(i\) is replaced with row \(j\), and \(l_{min}\) is updated. If this row was selected, the process continued with the next row. This process is repeated iteratively for all rows of \( \mathbf{B}'_{{\alpha_{\text{partial}}}}\), and the matrix is refined step-by-step until the possibility of minimizing MMSE is exhausted. Finally, \(\mathbf{B}'_{{\alpha_{\text{partial}}}}\) with possible additional rows was obtained, which conforms to the matrix $\mathbf{B}$ which is the optimized matrix with all the minimum values of the Mean Square Error, and consequently obtains $\mathbf{B}$ optimized matrix. After obtaining $\mathbf{B}$ compute the Minimum Squared Error to ensure that the matrix is optimal, which provides the optimization. Although this method involves significant computational complexity, it is more efficient than random selection and decreases MMSE scores. A value of less MSE improves the detection process. In each search cycle, the comparator configuration with the highest Minimum Square Error (MSE) reduction is selected. The following are the steps to be followed in the Greedy Search Algorithm. The antenna selection problem can be solved through numerical methods, such as semi-definite programming. This section presents the formulation of the optimization problem where we apply a similar strategy as known from the receive antenna selection problem.
+ 
+%%%%%%%%%%%%%
+        \begin{center}
+    \scalebox{0.8}{\begin{minipage}{1\linewidth}
+    	 \begin{algorithm}[H]
+\footnotesize
+		\caption{Minimum Square Error-based Greedy Search}
+		\label{alg:Greedy}
+		\begin{algorithmic}[1]
+		\STATE Find the fully connected network $\mathbf{B}'$ in \eqref{eq:fully_connected} and get the number of rows, defined by $\alpha_\textsubscript{full}$ 
+		\STATE Extract the first $\alpha_\textsubscript{partial}$ rows of $\mathbf{B}'$, defined by $\mathbf{B}'_{\textsubscript{partial}}$
+		\STATE Constitute $\mathbf{B}$ in \eqref{eq:new_system_model} and calculate $\mathbf{W}_{{\text{R}}}$ in \eqref{equ_LRAMMSE}
+		\STATE Compute the MSE with $E\left[\left\vert\left\vert \mathbf{x}_{\text{R}}-\mathbf{W}_{{\text{R}}}\mathbf{z}^{\text{R}}_{\mathcal{Q}}\right\vert\right\vert^2_2\right]$, defined by $l_\text{min}$
+		%\STATE Save the MSE value as the variable $L_v$
+		%\STATE Save the corresponding values of $\boldsymbol{B}$, $\boldsymbol{B_{\alpha}}$ and $\mathbf{W}$
+		%\STATE Define the vector $\mathbf{r}$ as the optimal row indexes and initialize the elements in $\mathbf{r}$ with \TRUE~ corresponding to the indexes of selected $\alpha$ rows
+		\FOR{$i = 1 : \alpha_\textsubscript{partial}$}
+		    %\STATE Initialize the best index variable $b$
+		    \STATE Take the $i$th row of $\mathbf{B}'_{\alpha_\textsubscript{partial}}$ and freeze the other $\alpha_\textsubscript{partial}-1$ rows
+		    \FOR{$j = 1 : \alpha_\textsubscript{f}$}
+		    \IF{the $j$th row of $\mathbf{B}'$ is already in $\mathbf{B'_{\alpha_{\textsubscript{partial}}}}$}
+		    \STATE $j=j+1$
+		    \ELSE
+		    \STATE Replace the $i$th row of $\mathbf{B}'_{\alpha_\textsubscript{partial}}$ with the $j$th row of $\mathbf{B}'$ 
+		    \STATE Constitute $\mathbf{B}$ and calculate $\mathbf{W}_{{\text{R}}}$
+		    \STATE Compute the MSE value, defined by $l$
+		    \IF{$l < l_\text{min}$}
+		                \STATE $l_\text{min}=l$
+		                \STATE Update $\mathbf{B}'_{\alpha_\textsubscript{partial}}$
+		                %\STATE Save the corresponding values of $\boldsymbol{B}$, $\boldsymbol{B_{\alpha}}$ and $\mathbf{W}$
+		                %\STATE Update the $b$ index of $A$ with \FALSE
+		                %\STATE Update $b$ with the row index 
+		                %\STATE Update the $b$ index of $A$ with \TRUE
+		    \ENDIF
+		    \ENDIF
+		        %\STATE Permute the $j$ row with one of the rows of $\mathbf{B}'$ that are not in $\mathbf{B_{\alpha}}$
+		    \ENDFOR
+		\ENDFOR
+        \end{algorithmic}
+	\end{algorithm}
+    \end{minipage}}
+    \end{center}
+
+    %%%%%%%%%%
+     The Greedy search algorithm computes the local in each row and, global MMSE after getting the optimized matrix to ensure the optimal matrix.
+    The Mean Squared Error (MSE) for a system involving quantized observations in the following equation.
+%%
+The Mean Squared Error (MSE) is expressed as
+\begin{align}
+\text{MSE} &= \text{tr}\left( \mathbf{W}_\text{R}^T \mathbf{C}_{\mathbf{z}^R_{\mathcal{Q}}} \mathbf{W}_\text{R} \right) - 2 \, \text{tr}\left( \mathbf{C}_{\mathbf{z}^R_{\mathcal{Q}} \mathbf{x}_\text{R}} \mathbf{W}_\text{R}^T \right) + \text{tr}(\mathbf{C}_{\mathbf{x}_\text{R}}),
+\end{align}
+where \( \text{tr}(\mathbf{C}_{\mathbf{x}_R}) \) is the constant term.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{ Sequential SINR algorithm search}
+The Signal Interference Noise to Ratio SINR reflects the relation between signal power transmission strength and interference noise for a given signal flow.
+%
+Performance-maximizing comparators were selected as the worst-performing comparators with a high MSE. Initially, $\mathbf{B}'$ with $\alpha_\text{full}=Nr(2Nr-1)$ was considered. The next step is defined as L containing the indices of all the available comparators in  $\mathbf{B}'$. The set of comparators is represented as \(L = \{1, \dots, \alpha_\textsubscript{full}\}\). From this one comparator is selected in $\mathbf{B}'_{\alpha_{\text{partial}}}$. This decreases when the comparators are selected for the network. The SINR of each comparator was evaluated concerning each signal flow k.
+
+The SINR for a specific signal \(k-th\) real-valued channel input before quantization at the output of the comparator \(l\). The numerator of SINR corresponds to the desired signal contribution for the weakest stream, represented as $k_{max}$. In the denominator, an expression is the sum of all interferences plus noise contributions. The SINR expression is shown as follows
+%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+    \text{SINR}_{l,k} = 
+    \frac{\frac{1}{2}\sigma_x^2 |[\mathbf{B}' \mathbf{H}_\text{R}]_{l,k}|^2}
+    {\frac{1}{2}\sigma_x^2 \sum_{j=1, j\neq k}^{2N_t} |[\mathbf{B}' \mathbf{H}_\text{R}]_{l,j}|^2 + \sigma_n^2}.
+    \label{SINR}
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+This indicates that the comparator improves the signal of interest against interference and noise. The system is initialized without a comparator network, and only the real received signals are considered, without additional operations. Then, it is iterated from one to $i=\alpha_\textsubscript{full}$. Then, W is calculated as a function of $\mathbf{B}$, including $\mathbf{B}'$ selected so far. The next step was to calculate MSE$_k$ for $N_t$. The flow with the highest MSE $(k_{max})$ that requires improvement is selected.  Subsequently, the one that maximizes the SINR is selected. This selection helps improve the BER. The higher the SINR value, the higher the data transmission rate.
+
+%%%%%%%%%%%%%%%%%%%%%%%%
+    The MSE of the $k-th$ real-valued after passing through the filter $\mathbf{W}_\text{R}$ is given by  
+\begin{align}
+\text{MSE}_k = \left[\mathbf{W}_\mathrm{R}^T \mathbf{C}_{\mathbf{z}^R_Q} \mathbf{W}_R - 2\mathbf{W}_\mathrm{R}^T \mathbf{C}_{\mathbf{z}^R_\mathbf{Q} \mathbf{x}_\mathrm{R}} + \mathbf{C}_{\mathbf{x}_R} \right]_{k,k}.
+\label{min}
+\end{align}
+
+ It is a sequential process, in each search cycle, the comparator configuration with the highest signal interference noise to the ratio (SINR) is selected \cite{fernandes2020comparator}. The following are the steps to be followed in the SINR Search Algorithm.
+
+%%%%%%%%%%%%%
+\begin{center}
+\scalebox{0.8}{\begin{minipage}{1\linewidth}
+    \begin{algorithm}[H]
+\footnotesize
+		\caption{Sequential Signal Interference Noise to Ratio(SINR)}
+		\label{alg:SINR}
+		\begin{algorithmic}[1]
+		
+		%STATE \emph{Finding $\boldsymbol{B}'$ which reduces the MSE:}
+        %\ST
+		  \STATE Define the matrix $\mathbf{B}_\textsubscript{prime}$ (fully connected network) and compute the number of rows $\alpha_\textsubscript{full}$.
+        \STATE Define the set $L = \{1, \dots, \alpha_\texsubscript{full}\}$.
+        \STATE Compute $\text{SINR}_{l,k}$ for all $l$ and $k$ using equation \eqref{SINR}.
+        \STATE Initialize the system without the comparator network with $\mathbf{B} = \mathbf{I}_{2N_r}$.
+        \For{$i = 1:\alpha_p$}
+            \STATE Compute $\mathbf{W}_\text{R}$ using equation \eqref{eqn:W_MMSE} based on $\mathbf{B}$.
+            \STATE Compute $\text{MSE}_k$ for the $2N_t$ signal streams using equation \eqref{min}.
+            \STATE Identify the weakest signal index: $k_{\text{max}} = \arg\max_k \text{MSE}_k$.
+            \STATE Identify the unused comparator with maximum SINR w.r.t. $k_{\text{max}}$: 
+            \[
+            l_{\text{max}} = \arg\max_{l \in L} \text{SINR}_{k_{\text{max}},l}.
+            \]
+            \STATE Extend the comparator network matrix with the \STATE$l_{\text{max}}$-th row of $\mathbf{B}'$:
+            \STATE  \[
+            \mathbf{B} = \begin{bmatrix} \mathbf{B}\\ 
+            \mathbf {B'}_{l_{\text{max}}} \end{bmatrix}.
+            \]
+            \STATE Update the set of unused comparators:
+           \STATE   \[
+            L = \{1, \dots, l_{\text{max}} - 1, l_{\text{max}} + 1, \dots, \alpha_f\}.\]
+         \STATE\EndFor
+        \end{algorithmic}
+    \end{algorithm}
+\end{minipage}}
+\end{center}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\label{sec:system_model}
+\begin{figure}[t]
+\begin{center}
+\captionsetup{justification=centering}
+%\includegraphics[height=7cm, width=15cm]{eps-files/modelo_journal_single_antenna.eps}
+%\caption{Multiuser MIMO system model.}
+\label{fig:system_mimomodel}       % Give a unique label
+\vspace{-0.8em}
+\end{center}
+\vspace{-0.6em}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Proposed Convex Optimization Strategy}
+This section presents the proposed convex optimization strategy based on \cite{1687757}. 
+In the first stage define the binary vector decision $\Delta$ with $\Delta = [\Delta_1,\Delta_2,\ldots,\Delta_{2Nr+\alpha_\text{full}}]$, where,
+\begin{align}
+\Delta_i = \begin{cases}
+1, & \text{if the $i^{\text{th}}$ row comparator}  \text{ is selected}, \\
+0, & \text {otherwise}.
+\end{cases}
+\end{align}
+ Where index $i$ represents the row number of the selected comparator in the network.
+From the delta vector $(\Delta)$ is constructed diag$(\Delta)$, can be represented, based on \cite{1687757}, as
+\begin{align}
+\text{diag}(\Delta) = \begin{bmatrix}
+\Delta_1 & 0 & \cdots & 0 \\
+0 & \Delta_2 & \cdots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \cdots & \Delta_{\text{$2N_r+\alpha_\text{full}$}}
+\end{bmatrix} \text{.}
+\end{align}
+Thus, the channel matrix can be modified considering the diagonal matrix $\Delta$. The sum rate expression reads as
+\begin{align}
+  \tilde{I}(\Delta)  = \frac{1}{2} \log \left|\mathbf{I}_{2Nr+\alpha_\text{full}} + \frac{\sigma_x^2}{2\lambda} \text{diag}(\Delta)\mathbf{H'_\mathrm{R}}   \mathbf{H'}_\mathrm{R}^T \text{diag}(\Delta)^T  \right|. 
+\label{sum_rate_w_delta}
+\end{align}
+With the determinant property as used in %\cite{1687757} and 
+$\text{diag}(\Delta)^T \text{diag}(\Delta)=\text{diag}(\Delta)$,
+\eqref{sum_rate_w_delta} 
+becomes 
+\begin{align}
+    \tilde{I}(\Delta) &= 
+ \frac{1}{2} \log \left| \mathbf{I}_{2N_t} + \frac{\sigma_x^2}{2} \frac{1}{\lambda} \cdot\mathbf{H'_\mathrm{R}}^T  \cdot \text{diag}(\Delta)\cdot\mathbf{H'}_\mathrm{R}\right| .
+ \label{sumdelta}
+\end{align}
+The corresponding optimization problem for selecting $\alpha$ comparators can be expressed as 
+%\begin{center}
+\begin{align}
+    \quad & \max_{\Delta} \frac{1}{2} \log \left| \mathbf{I}_{2N_t} + \frac{\sigma_x^2}{2\lambda} \mathbf{H'}_\mathrm{R}^T \text{diag}(\Delta) \mathbf{H'}_\mathrm{R} \right|  \label{eq:optimization_1} \\
+    \text{s.t.} \quad & \Delta_{1:2N_r} = 1, \quad  \Delta_i \in \{0,1   \}, \quad \sum_{i=1}^{2N_r + \alpha_{\text{full}}} \Delta_i = 2N_r + \alpha,  \nonumber
+\end{align}
+%\end{center}
+which is non-convex, due to the binary constraint on $\Delta_i$.
+Relaxing \eqref{eq:optimization_1} by allowing for continuous values for $\Delta_i$ makes \eqref{sumdelta} a convex problem that can be solved by applying convex optimization. The relaxed problem reads as
+%\begin{center}
+\begin{align}
+    \quad & \max_{\Delta} \frac{1}{2} \log \left| \mathbf{I}_{2N_t} + \frac{\sigma_x^2}{2\lambda} \mathbf{H'}_\mathrm{R}^T \text{diag}(\Delta) \mathbf{H'}_\mathrm{R} \right|   \label{eq:optimization} \\
+    \text{s.t.} \quad & \Delta_{1:2N_r} = 1, \quad 0 \leq \Delta_i \leq 1, \quad \sum_{i=1}^{2N_r + \alpha_{\text{full}}} \Delta_i = 2N_r + \alpha.  \nonumber 
+\end{align}
+%\end{center}
+Note that, if only $ \alpha<\alpha_\text{full}$ are used, the sum rate becomes a function of the selected comparators.
+% \begin{figure}[t!]
+%     \centering
+%     %\scalebox{0.65}{\input{graph199}}  % 
+%     \caption{Comparison between the proposed optimized Comparator Network and the optimal sum rate for $N_t=2$, $N_r=3$ and $\alpha =2N_r$.}
+% \label{fig:optimal}
+% \end{figure}
+For selecting the comparator configuration, the indices of the $(2N_r + \alpha)$ largest entries in $\Delta$ are identified. These indices are used to select the rows in matrix $\mathbf{B}$ of the fully connected comparator network. The matrix of the corresponding partially connected network is termed $\mathbf{B}_\text{select}$, and the sum rate can be computed via \eqref{summ}. 
+
+
+\chapter{Numerical results}
+\label{NR}
+In this section, the simulation of the sum rate (b/s/Hz) for different connected configurations of the comparator network and the BER  of the detectors in terms of performance and computational complexity with the Quadrature Phase Shift Keying Modulation (QPSK) modulation scheme. The Signal Noise to Ratio (SNR) is a measure to compare how much the power signal behavior prevalence of under noise power ($\sigma_x^2/\sigma_n^2$). The power transmission has unitary energy.
+Then, the inverse of noise variance represents the radio Signal Noise to Radio represented by the following equation
+\begin{align}
+\text{SNR}_\textsubscript{dB} = 10 \log_{10} \left( \frac{1}{\sigma_n^2} \right), 
+\end{align}
+where \(\sigma_n^2\) is the noise covariance. \\
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The quantization process introduces additional noise independent of channel noise. The severity of this noise depends on the SNR and the structure of the channel matrix. 1-bit quantization reduces hardware complexity and power consumption. However, it introduces nonlinear effects and performance degradation.
+
+
+
+% \begin{figure}[t]
+% \centering
+% \scalebox{0.85}{\input{Detection with quantization}}
+% \caption{Performance of detectors with 1-bit quantization under varying SNR}
+% \label{fig:4}
+% \end{figure}
+
+% \begin{figure}[t]
+ % \centering
+  % \scalebox{0.85}{\input{figures/Creciente}}
+   % \caption{Growth in the number of comparators $\alpha_\textsubscript{full}$ as a function of the number of receive antennas $N_r$.}
+    %\label{fig6}
+    %\end{figure}
+
+\section{Sum rate}
+In the sum rate simulations was considered $ N_t=4$ transmitted users and $N_r=12$ receive antennas were considered, MU-MIMO uplink. In the Fig. \ref{fig:comparacion_sumrate2} we show the simulation for full, random, proposed-optimized, with the comparators network selection, and without the comparators network. The simulations were tested with 2000 channel realizations and different values, for $\alpha=2N_r,4N_r,8N_r$. We can observe the improvement of the sum rate by employing the comparators' network selection. The fully connected network shows the best performance among others. Due to the largest number of antennas, which increases the computational cost. In this case, for $N_r=12$ the $\alpha_{full}=276$. 
+On the other hand, the performance comparison for the optimized purposes comparator selected is improved compared to without a comparator network configuration and to the random connected comparator network. The performance of purpose comparators increases with the number of receive antennas and the $\alpha$ factor.
+With $\alpha=8N_r$, we can say that the results of the proposed optimized comparator network can nearly reach the full comparator one, but using a smaller number of received comparators in the selection with low computational cost.
+
+\begin{figure}[t!]
+    \centering
+    \scalebox{0.65}{\input{final2}}  % Reduce the size of the TikZ figure to 70%
+    \caption{Sum Rate of the proposed optimized connected comparator networks (C.N.) and benchmarks versus SNR for $N_t=4$, $N_r=12$, and different alpha values $\alpha  =2N_r,4N_r,8N_r$, considering 1-bit ADCs in MIMO-UL.}
+\label{fig:comparacion_sumrate1}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[t!]
+    \centering
+    \scalebox{0.65}{\input{SNR}}  % 
+    \caption{Sum Rate of the proposed optimized comparator networks (C.N.) and benchmarks versus number of receive antennas, SNR=15dB, $N_t=4$, $\alpha=4N_r$, considering 1-bit ADCs.}
+\label{fig:comparacion_nr}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[t!]
+    \centering
+    \scalebox{0.65}{\input{graph199}}  % 
+    \caption{Comparison between the proposed optimized Comparator Network and the optimal exhaustive search sum rate for $N_t=2$, $N_r=3$ and $\alpha =2N_r$.}
+\label{fig:optimal}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[t!]
+    \centering
+    \scalebox{0.65}{\input{figures/ComplexidadJ}}  % Reduce the size of the TikZ figure to 70%
+    \caption{Sum Rate of the proposed optimized connected comparator networks (C.N.) and benchmarks versus SNR for $N_t=4$, $N_r=12$, and different alpha values $\alpha  = 2N_r$, considering 1-bit ADCs in MIMO-UL.}
+\label{fig:comparacion_sumrate2}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[H]
+    \centering
+    \scalebox{0.65}{\input{figures/ComplexidadJa}}  % Reduce the size of the TikZ figure to 70%
+    \caption{Sum Rate of the proposed optimized connected comparator networks (C.N.) and benchmarks versus SNR for $N_t=4$, $N_r=4$, and different alpha values $\alpha  = 2N_r$, considering 1-bit ADCs in MIMO-UL.}
+\label{fig:comparacion_sumrate3}
+\end{figure}
+%%%%%%%%%%%%%%%%%%
+\section{CDF of Sum Rate} The Cumulative Distribution Function (CDF) evaluates a wide range of performance metrics in communication systems, such as signal-to-noise ratio (SNR), bit error rate (BER), and latency. In this study, we employed the CDF to provide insights into the behavior and performance of the system in terms of sum rate across different comparator network configurations, including fully connected, optimized proposed method, randomly connected, and without a comparator network. The simulation results, presented in Fig.~\ref{Optimized4}, were obtained using \( N_r = 16 \), \( N_t = 4 \), and \( \alpha = 4N_r \), with 2000 channel realizations. In this case, a CDF curve further to the right indicates that the system achieves higher transmission rates with greater probability. The results demonstrate that the fully connected comparator network yields the best performance, followed by the proposed optimized configuration, the randomly connected network, and the setup without a comparator network. As shown in Fig.~\ref{Optimized4}, the median sum-rate for the configuration without a comparator network is approximately 10.5 bits/s/Hz, for the randomly connected network is around 12.6 bits/s/Hz, for the optimized proposed configuration is about 13.5 bits/s/Hz, and for the fully connected comparator network is approximately 15.5 bits/s/Hz.
+
+\begin{figure}[h!]
+\centering
+\scalebox{0.65}{\input{CDF19}}
+\caption{Cumulative Distribution Function (CDF) of the sum rate for the proposed optimized Comparator Networks (CN) and benchmarks configurations, with $N_t=4$, $N_r=16$, and $\alpha  =4N_r$, $\mathrm{SNR}=20\mathrm{dB}$, The scenario considers 1-bit ADCs in MIMO-UL 2000 channel realizations.}
+\label{Optimized4}
+\end{figure}
+
+%%%&%%%%%%%%
+% \begin{figure}[t!]
+%     \centering
+%     \scalebox{0.65}{\input{sum203}}  % 
+%     \caption{Comparison between the proposed optimized Comparator Network and the optimal exhaustive search sum rate for $N_t=2$, $N_r=3$ and $\alpha =2N_r$.}
+% \label{fig:optimal}
+% \end{figure}
+
+%%%%%%%%%%%%%%%
+
+% \begin{figure}[t]
+% \centering
+% \scalebox{0.85}{\input{Performance Detector}}
+% \caption{Performance Detector}
+% \label{pd}
+% \end{figure}
+
+
+% \begin{figure}[t]
+% \centering
+% \scalebox{0.9}{\input{Greedy4}}
+% \caption{Performance LRA-MMSE with comparator network Nr=4}
+% \label{Greedy4}
+% \end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{BER} This section presents the Bit Error Rate
+100% de  ganancia joya si o no
+
+% \begin{figure}[t]
+% \centering
+% \scalebox{0.85}{\input{Performance Detector}}
+% \caption{Performance Detector}
+% \label{pd}
+% \end{figure}
+
+
+\begin{figure}[t]
+\centering
+\scalebox{0.65}{\input{graphdet}}
+\caption{Performance of BER with comparator network Nr=4 for $\alpha = 2N_r$}
+\label{Optimized4}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%
+%\begin{figure}[t]
+%\centering
+%\scalebox{0.9}{\input{sum_rate_comparison}}
+%\caption{Performance of sum rate with Nr=16}
+%\label{Optimized4}
+%\end{figure}
+
+% %%%%%%%%%%%%%
+
+% \begin{figure}[t!]
+%      \centering
+%      \scalebox{0.65}{\input{CDF19}}  % 
+%      \caption{Cumulative Distribution Function (CDF) of the sum rate for the proposed optimized Comparator Networks (CN) and benchmarks configurations, with $N_t=4$, $N_r=16$, and $\alpha  =4N_r$, $\mathrm{SNR}=20\mathrm{dB}$, The scenario considers 1-bit ADCs in MIMO-UL 2000 channel realizations.}
+%  \label{fig:comparacion_cdf}
+% \end{figure} 
+
+%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%In the MIMO system, the computational complexity increases proportionally with the number of transmit antennas and receive antennas, and is also proportional to the product of both. When the Rayleigh distribution channel is used, it is expensive to measure the computational complexity. In \cite{5700422} computes the computational complexity for Zero Forcing, Matched Filter, and MMSE but includes coefficients as a bug fix step, adding additional complexity.\\
+% First, for computing the Zero Forcing (ZF) computational complexity content the channel inversion matrix is required. It has the computational complexity of the third order.
+% $\mathcal{O}(N_t^3)$.
+% After inverting, the matrix requires an additional multiplication with complexity $\mathcal{O}(N_t^3+N_t^2\cdot N_r)$. The complexity for Zero Forcing with 1-bit quantization is the same, but includes a comparison with a threshold normally equal to zero. For this reason, the computational complexity for Zero forcing with 1-bit quantization is equivalent to $\mathcal{O}(N_t^3+N_t^2\cdot N_r)$.
+% Computing the computational cost for the Matched Filter implies a product of the order $\mathcal{O}(N_t\cdot N_r)$.
+% For computing the MMSE computational complexity also has an inversion of the matrix, implying the predominant term of $\mathcal{O}(N_t^3)$. In addition exist a one multiplication $\mathcal{O}(N_t^2\cdot N_r)$ and, one addition $\mathcal{O}(N_t^2\cdot N_r)$. 
+% Finally, the computational complexity of MMSE detector is \(\mathcal{O}(N_t^3)+\mathcal{O}(N_t^2\cdot N_r)+\mathcal{O}(N_t^2\cdot N_r)\). In the Zero Forcing and MMSE detectors, the predominant order is \(\mathcal{O}(N_t^3)\). A summary is presented in the following Table \ref{tab:computational_cost}.
+
+
+%%%%%%%%%%%%%%%%%%%%%
+%\section{Computational complexity}
+The table \ref{complexity} shows a comparison of the execution times of different algorithms used in an antenna or sub network selection problem in a MIMO system with quantum reception, with fixed SNR in 15dB. The characteristics of computer (PC) with a processor Intel(R) Core(TM) i-7 has a RAM of 16.0 GB for 1000 channel realization. 
+%%
+\begin{table}[h!]
+\centering
+\caption{Comparison of Algorithm Execution Times}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Algorithm} & \textbf{Time (seconds)} \\
+\hline
+Proposed (CVX) & 0.8295 \\
+\hline
+Greedy Search & 0.0299 \\
+\hline
+SINR Selection & 0.0132 \\
+\hline
+Exhaustive Search & 262.95\\
+\hline
+\end{tabular}
+\label{complexity}
+\end{table}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{table}[h!]
+\centering
+\caption{Comparison of Algorithm Execution Times}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Algorithm} & \textbf{Time (seconds)} \\
+\hline
+Proposed (CVX) & 0.4921 \\
+\hline
+Greedy Search & 0.0176 \\
+\hline
+SINR Selection & 0.0008 \\
+\hline
+Exhaustive Search & 507.3256\\
+\hline
+\end{tabular}
+\label{complexity}
+\end{table}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{table}[h!]
+% \begin{center}
+% \caption{Computational cost with LRA-MMSE hardware cost}
+% \begin{tabular}{c|c|c}
+% \textbf{Linear Detector} & \textbf{Computational Cost} & \textbf{Hardware Cost} \\
+
+% \hline
+% \textbf{Method}                & \textbf{Computational Cost}                              & \textbf{Description}                                                                                          \\ \hline
+% \textbf{Greedy Search & \( O(\alpha_p N_r^2) \)                                           \\ \hline
+% \textbf{Sequential SINR-Based Search}  \( O\left(\alpha_p N_r \sum_{j=1}^{N_t} M_j\right) \)  \\ \hline
+% \end{tabular}
+% \caption{Computational Cost of Network Design for Greedy Search and SINR-Based Search}
+% \label{table:network_design_cost}
+
+
+% \label{tab:Computational }
+% \end{tabular}
+% \end{center}
+% \end{table}
+
+% \begin{table}[h!]
+% \begin{center}
+% \caption{Computational cost with LRA-MMSE hardware cost}
+% \begin{tabular}{c|c|c}
+%  \textbf{Linear Detector} & \textbf{Computational Cost} & \textbf{Hardware Cost} \\
+% \hline
+% Without network  & $\mathcal{O}(9,68 \cdot 10^{3})$  & $-$   \\ 
+% \hline
+% Random selection & $\mathcal{O}(7,05\cdot10^4)$ & 20\\ 
+% \hline
+% Fully Selection & $\mathcal{O}(9,44 \cdot 10^6)$  &  190\\
+% \hline
+% Greedy Search & $\mathcal{O}(2,18 \cdot 10^8 )$  &  20\\
+% \hline
+%  SINR & $\mathcal{O}(7,06 \cdot 10^5)$  &  20\\
+% \hline
+% \end{tabular}
+% \label{tab:Computational }
+% \end{center}
+% \end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%
+%\section{BER}
+

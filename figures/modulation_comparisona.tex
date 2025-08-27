@@ -1,0 +1,473 @@
+% This file was created by matlab2tikz v0.4.7 running on MATLAB 8.3.
+% Copyright (c) 2008--2014, Nico Schlömer <nico.schloemer@gmail.com>
+% All rights reserved.
+% Minimal pgfplots version: 1.3
+% 
+% The latest updates can be retrieved from
+%   http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz
+% where you can also make suggestions and rate matlab2tikz.
+% 
+%
+% defining custom colors
+\definecolor{mycolor1}{rgb}{0.00000,1.00000,1.00000}%
+\definecolor{mycolor2}{rgb}{1.00000,0.00000,1.00000}%
+\definecolor{mycolor3}{rgb}{0.83,0.69,0.22}%
+%
+
+\pgfplotsset{every axis label/.append style={font=\scriptsize
+},
+every tick label/.append style={font=\scriptsize
+}
+}
+
+
+
+
+\begin{tikzpicture}[font=\scriptsize
+] 
+\begin{axis}[%
+name=IF1,
+%width=0.85\columnwidth,%5.63489583333333in,
+width=0.6\columnwidth,
+height=0.5\columnwidth,%4.16838541666667in,
+scale only axis,
+ymode=log,
+xmin=-10,
+xmax=20,
+xlabel={SNR  [dB]},
+xmajorgrids,
+ymin=0.00001,
+ymax=0.5,
+ylabel={BER},
+ymajorgrids,
+legend entries={QP modulation \cite{LarsonB_2017}$\textrm{,}$ $1.5$ bit/$T$/dim, TI ZX modulation$\textrm{,}$ $1.5$ bit/$T$/dim, RLL $d=1$$\textrm{,}$ $1.33$ bit/$T$/dim},
+legend style={at={(0,0)},anchor=south west,draw=black,fill=white,legend cell align=left,font=\tiny}
+]
+
+% Add a (b) below x-axis
+\pgfplotsset{
+    every axis/.append style={
+        extra description/.code={
+            \node at (0.5,-0.25) {(a)};
+        },
+    },
+}
+
+%thick
+\addlegendimage{smooth,color=green,densely dotted, line width=0.75pt, mark=none,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}}
+\addlegendimage{smooth,color=blue, solid, line width=0.75pt, mark=none,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}}
+\addlegendimage{smooth,color=red, dashed, line width=0.75pt, mark=none,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}}
+
+
+%\addlegendimage{no markers}
+%\addlegendimage{no markers,color=blue}
+%\addlegendimage{no markers,color=red}
+%\addlegendimage{no markers,color=black}
+
+
+
+
+%\node [draw,fill=white,font=\tiny,anchor= %north east] at (axis cs: 20, 0.5 ) { %$M_{\text{Tx}} = M_{\text{Rx}}= 2$ };
+%
+%MRx=2-MTx=2 
+%RLL d = 1
+\addplot+[smooth,color=red,dashed, every mark/.append style={solid, fill=red!50}, mark=*,line width=1pt]
+  table[row sep=crcr]{%
+-10	0.45035625\\
+-8	0.42533125\\
+-6	0.38846875\\
+-4	0.3395375\\
+-2	0.27401875\\
+0	0.19430625\\
+2	0.11763125\\
+4	0.05815625\\
+6	0.01965\\
+8	0.00431875\\
+10	0.00043125\\
+12	3.125e-05\\
+14	0\\
+16	0\\
+18	0\\
+20	0\\
+22	0\\
+24	0\\
+26	0\\
+28	0\\
+30	0\\
+};
+
+%MRx=2-MTx=2 
+%TI ZX
+\addplot+[smooth,color=blue,solid, every mark/.append style={solid, fill=blue!50}, mark=*,line width=1pt]
+  table[row sep=crcr]{%
+-10	0.458305555555556\\
+-8	0.427861111111111\\
+-6	0.403138888888889\\
+-4	0.353138888888889\\
+-2	0.300361111111111\\
+0	0.230083333333333\\
+2	0.157361111111111\\
+4	0.101194444444444\\
+6	0.0486944444444444\\
+8	0.0175277777777778\\
+10	0.00366666666666667\\
+12	0.000416666666666667\\
+14	0\\
+16	0\\
+18	0\\
+20	0\\
+22	0\\
+24	0\\
+26	0\\
+28	0\\
+30	0\\
+};
+
+
+
+
+%MRx=2-MTx=2
+%QP[]
+\addplot+[smooth,color=green,densely dotted, every mark/.append style={solid,fill=green!50}, mark=*,line width=1pt]
+  table[row sep=crcr]{%
+-10	0.426527777777778\\
+-8	0.412\\
+-6	0.395\\
+-4	0.376\\
+-2	0.348444444444444\\
+0	0.313083333333333\\
+2	0.282555555555556\\
+4	0.246944444444444\\
+6	0.211972222222222\\
+8	0.170416666666667\\
+10	0.132777777777778\\
+12	0.0954166666666667\\
+14	0.071\\
+16	0.0486666666666667\\
+18	0.032\\
+20	0.0213333333333333\\
+22	0.0134444444444444\\
+24	0.00861111111111111\\
+26	0.00391666666666667\\
+28	0.00255555555555556\\
+30	0.00138888888888889\\
+};
+
+%MRx=2-MTx=1
+%TI ZX
+\addplot+[smooth,color=blue,solid, every mark/.append style={solid, fill=blue!50}, mark=triangle*,line width=1pt]
+  table[row sep=crcr]{%
+-10	0.456972222222222\\
+-8	0.433944444444444\\
+-6	0.407944444444444\\
+-4	0.367166666666667\\
+-2	0.321138888888889\\
+0	0.265944444444444\\
+2	0.197861111111111\\
+4	0.134972222222222\\
+6	0.0812777777777778\\
+8	0.0363888888888889\\
+10	0.0136111111111111\\
+12	0.00319444444444444\\
+14	0.000555555555555556\\
+16	0\\
+18	0\\
+20	0\\
+22	0\\
+24	0\\
+26	0\\
+28	0\\
+30	0\\
+};
+
+
+
+
+%MRx=2-MTx=1
+%QP []
+\addplot+[smooth,color=green,densely dotted, every mark/.append style={solid,fill=green!50}, mark=triangle*,line width=1pt]
+  table[row sep=crcr]{%
+-10	0.427194444444444\\
+-8	0.414888888888889\\
+-6	0.397416666666667\\
+-4	0.382666666666667\\
+-2	0.364388888888889\\
+0	0.345361111111111\\
+2	0.323388888888889\\
+4	0.300416666666667\\
+6	0.276833333333333\\
+8	0.250638888888889\\
+10	0.22475\\
+12	0.201194444444444\\
+14	0.178083333333333\\
+16	0.151583333333333\\
+18	0.127055555555556\\
+20	0.113333333333333\\
+22	0.0963611111111111\\
+24	0.0805\\
+26	0.0695\\
+28	0.0589166666666667\\
+30	0.0514166666666667\\
+};
+
+
+
+
+
+\addplot[smooth,color=black,only marks, every mark/.append style={solid,fill=black!50}, mark=triangle*]
+  table[row sep=crcr]{%
+	50 2\\
+};\label{MC_MTX1}
+
+
+\addplot[smooth,color=black,only marks, every mark/.append style={solid,fill=black!50}, mark=*]
+  table[row sep=crcr]{%
+	50 2\\
+};\label{MC_MTX2}
+
+
+
+\node [draw,fill=white,font=\tiny,anchor= south west] at (axis cs: -10, 0.00012 ) {
+\setlength{\tabcolsep}{0.5mm}
+\renewcommand{\arraystretch}{.8}
+\begin{tabular}{l l}
+\ref{MC_MTX1}{$\; M_{\text{Tx}} =1$, $M_{\text{Rx}} =2$} \\
+\ref{MC_MTX2}{$\; M_{\text{Tx}} = M_{\text{Rx}} =2$} \\
+%\ref{P5_Zz}{ MMSE ACE iter $i_{\text{max}}=20$} \\
+%\ref{P0_Zz}{ Optimal MMSE ACE QP \cite{LarsonB_2017} } \\
+%\ref{P1_Zz}{ joint MMDDT } \\
+%\ref{P4_Zz}{ MMSE} \\
+\end{tabular}
+};
+
+
+\end{axis}
+
+
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{axis}[%
+name=IF2,
+    at={($(IF1.south)+(0,-22em)$)},
+		anchor= south,
+%width=0.85\columnwidth,%5.63489583333333in,
+width=0.6\columnwidth,
+height=0.5\columnwidth,%4.16838541666667in,
+scale only axis,
+ymode=log,
+xmin=-10,
+xmax=28,
+xlabel={SNR  [dB]},
+xmajorgrids,
+ymin=0.00003,
+ymax=0.5,
+ylabel={BER},
+ymajorgrids,
+legend entries={QP modulation \cite{LarsonB_2017}$\textrm{,}$ $2$ bit/$T$/dim, TI ZX modulation$\textrm{,}$ $2$ bit/$T$/dim, RLL $d =2$$\textrm{,}$ $1.5$ bit/$T$/dim},
+legend style={at={(0,0)},anchor=south west,draw=black,fill=white,legend cell align=left,font=\tiny}
+]
+
+% Add a (d) below x-axis
+\pgfplotsset{
+    every axis/.append style={
+        extra description/.code={
+            \node at (0.5,-0.25) {(b)};
+        },
+    },
+}
+
+\addlegendimage{smooth,color=green,densely dotted, line width=0.75pt, mark=none,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}}
+\addlegendimage{smooth,color=blue, solid, line width=0.75pt, mark=none,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}}
+\addlegendimage{smooth,color=red, dashed, line width=0.75pt, mark=none,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}}
+%\node at (axis cs:-5,1.3884) [anchor=south west] {$2 \cdot 0.6942$};
+
+%\node at (axis cs:-5,1.3884) [anchor=north west] {max entropy rate $d=1$};
+
+
+%\node [draw,fill=white,font=\tiny,anchor= %south west] at (axis cs: -10, 0.000075 ) { %$M_{\text{Tx}} =1$, $M_{\text{Rx}}= 3$  };
+
+%MRx=3-MTx=3
+%RLL
+\addplot+[smooth,color=red,dashed, every mark/.append style={solid, fill=red!50}, mark=*,line width=1pt]
+  table[row sep=crcr]{%
+-10	0.434766666666667\\
+-8	0.408088888888889\\
+-6	0.3752\\
+-4	0.334666666666667\\
+-2	0.279222222222222\\
+0	0.221433333333333\\
+2	0.155533333333333\\
+4	0.0972888888888889\\
+6	0.0478222222222222\\
+8	0.0182666666666667\\
+10	0.00453333333333333\\
+12	0.000677777777777778\\
+14	6.66666666666667e-05\\
+16	0\\
+18	0\\
+20	0\\
+22	0\\
+24	0\\
+26	0\\
+28	0\\
+30	0\\
+};
+
+%MRx=3-MTx=1
+%TI ZX
+\addplot+[smooth,color=blue,solid, every mark/.append style={solid, fill=blue!50}, mark=triangle*,line width=1pt]
+  table[row sep=crcr]{%
+-10	0.4525\\
+-8	0.436416666666667\\
+-6	0.4135\\
+-4	0.386666666666667\\
+-2	0.35925\\
+0	0.3125\\
+2	0.263833333333333\\
+4	0.222833333333333\\
+6	0.175\\
+8	0.136\\
+10	0.0971666666666667\\
+12	0.06\\
+14	0.03175\\
+16	0.0136666666666667\\
+18	0.00558333333333333\\
+20	0.00158333333333333\\
+22	0.000166666666666667\\
+24	0\\
+26	0\\
+28	0\\
+30	0\\
+};
+
+
+
+
+%MRx=3-MTx=1
+%QP [23]
+\addplot+[smooth,color=green,densely dotted, every mark/.append style={solid,fill=green!50}, mark=triangle*,line width=1pt]
+  table[row sep=crcr]{%
+-10	0.4115\\
+-8	0.396083333333333\\
+-6	0.386166666666667\\
+-4	0.361333333333333\\
+-2	0.34225\\
+0	0.333\\
+2	0.313\\
+4	0.288583333333333\\
+6	0.27225\\
+8	0.253916666666667\\
+10	0.234333333333333\\
+12	0.209666666666667\\
+14	0.188916666666667\\
+16	0.17075\\
+18	0.153333333333333\\
+20	0.1325\\
+22	0.12\\
+24	0.103083333333333\\
+26	0.08975\\
+28	0.0775\\
+30	0.0681666666666667\\
+};
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%MRx=3-MTx=3
+%TI ZX
+\addplot+[smooth,color=blue,solid, every mark/.append style={solid, fill=blue!50}, mark=*,line width=1pt]
+  table[row sep=crcr]{%
+-10	0.458316666666667\\
+-8	0.439108333333333\\
+-6	0.41495\\
+-4	0.380166666666667\\
+-2	0.341583333333333\\
+0		0.2949\\
+2		0.246433333333333\\
+4		0.1963\\
+6		0.147725\\
+8		0.0978916666666667\\
+10	0.0609666666666667\\
+12	0.0282916666666667\\
+14	0.011425\\
+16	0.0038\\
+18	0.00075\\
+20	0.000125\\
+22	0\\
+24	0\\
+26	0\\
+28	0\\
+30	0\\
+};
+
+
+
+%MRx=3-MTx=3
+%QP [23]
+\addplot+[smooth,color=green,densely dotted, every mark/.append style={solid,fill=green!50}, mark=*,line width=1pt]
+  table[row sep=crcr]{%
+-10	0.404375\\
+-8	0.387583333333333\\
+-6	0.37425\\
+-4	0.342791666666667\\
+-2	0.325958333333333\\
+0	0.300875\\
+2	0.275208333333333\\
+4	0.241666666666667\\
+6	0.2185\\
+8	0.187291666666667\\
+10	0.158791666666667\\
+12	0.126833333333333\\
+14	0.0975833333333333\\
+16	0.0723333333333333\\
+18	0.0478333333333333\\
+20	0.0319166666666667\\
+22	0.0220833333333333\\
+24	0.012125\\
+26	0.00929166666666667\\
+28	0.004625\\
+30	0.00258333333333333\\
+};
+
+\addplot[smooth,color=black,only marks, every mark/.append style={solid,fill=black!50}, mark=triangle*]
+  table[row sep=crcr]{%
+	50 2\\
+};\label{MC_MTX3}
+
+
+\addplot[smooth,color=black,only marks, every mark/.append style={solid,fill=black!50}, mark=*]
+  table[row sep=crcr]{%
+	50 2\\
+};\label{MC_MTX33}
+
+
+
+\node [draw,fill=white,font=\tiny,anchor= south west] at (axis cs: -10, 0.0003 ) {
+\setlength{\tabcolsep}{0.5mm}
+\renewcommand{\arraystretch}{.8}
+\begin{tabular}{l l}
+\ref{MC_MTX3}{$\; M_{\text{Tx}} =1$,$M_{\text{Rx}} =3$} \\
+\ref{MC_MTX33}{$\; M_{\text{Tx}} = M_{\text{Rx}} =3$} \\
+%\ref{P5_Zz}{ MMSE ACE iter $i_{\text{max}}=20$} \\
+%\ref{P0_Zz}{ Optimal MMSE ACE QP \cite{LarsonB_2017} } \\
+%\ref{P1_Zz}{ joint MMDDT } \\
+%\ref{P4_Zz}{ MMSE} \\
+\end{tabular}
+};
+
+
+\end{axis}
+
+
+
+
+\end{tikzpicture}%

@@ -1,0 +1,91 @@
+\definecolor{mycolor1}{rgb}{1.00000,0.00000,1.00000}%
+\definecolor{mycolor2}{rgb}{0.00000,1.00000,1.00000}%
+%
+\begin{tikzpicture}
+
+\begin{axis}[%
+width=4.521in,
+height=3.566in,
+at={(0.758in,0.481in)},
+scale only axis,
+xmin=-20,
+xmax=30,
+xlabel style={font=\color{white!15!black}},
+xlabel={SNR (dB)},
+ymin=0,
+ymax=4.5,
+ylabel style={font=\color{white!15!black}},
+ylabel={Sum Rate (bits/s/Hz)},
+axis background/.style={fill=white},
+title style={font=\bfseries},
+%title={Sum Rate vs. SNR},
+xmajorgrids,
+ymajorgrids,
+legend style={legend cell align=left, align=left,
+at={(1,0)}, % 
+anchor=south east, %
+draw=white!15!black}
+]
+\addplot [color=blue, line width=2.0pt, mark=o, mark options={solid, blue}]
+  table[row sep=crcr]{%
+-20 0.0462347317883069\\
+-10 0.397171036451707\\
+0 1.77942304294408\\
+10 3.63528227065582\\
+20 4.16297670694662\\
+30 4.22101192949099\\
+};
+\addlegendentry{Proposed Optimized Comparator Network}
+
+\addplot [color=cyan, line width=2.0pt, mark=asterisk, mark options={solid, cyan}]
+  table[row sep=crcr]{%
+-20 0.0462819020080326\\
+-10 0.397519497102923\\
+0 1.80665396323511\\
+10 3.69329168796898\\
+20 4.20676371770652\\
+30 4.27017019517586\\
+};
+\addlegendentry{Optimal Comparator Network via Exhaustive Search}
+
+% \addplot [color=green, line width=2.0pt, mark=square, mark options={solid, green}]
+%   table[row sep=crcr]{%
+% -30	0.0062923919496681\\
+% -20	0.0672932699944261\\
+% -10	0.42405766851965\\
+% 0	2.30239344184826\\
+% 10	3.8819132417874\\
+% 20	4.41116892787162\\
+% 30	4.27734200952185\\
+% 40	4.34176104917922\\
+% };
+% \addlegendentry{Random Comparator Network}
+
+% \addplot [color=red, line width=2.0pt, mark=x, mark options={solid, red}]
+%   table[row sep=crcr]{%
+% -30	0.00693371419286156\\
+% -20	0.0736557799425967\\
+% -10	0.466595468298947\\
+% 0	2.61076239606902\\
+% 10	4.53489124057829\\
+% 20	5.21847128439846\\
+% 30	5.14266128505861\\
+% 40	5.19727307056792\\
+% };
+% \addlegendentry{Full Comparator Network}
+
+% \addplot [color=mycolor2, line width=2.0pt, mark=diamond, mark options={solid, mycolor2}]
+%   table[row sep=crcr]{%
+% -30	0.00578677939915979\\
+% -20	0.0610823723270475\\
+% -10	0.38476156038301\\
+% 0	2.03912915258848\\
+% 10	3.2923580975619\\
+% 20	3.71323306986912\\
+% 30	3.59598046587959\\
+% 40	3.60484480009107\\
+% };
+% \addlegendentry{Without Comparator Network}
+
+\end{axis}
+\end{tikzpicture}

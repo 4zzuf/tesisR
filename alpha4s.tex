@@ -1,0 +1,77 @@
+\begin{tikzpicture}
+    \begin{semilogyaxis}[
+        width=\textwidth,
+        height=0.6\textwidth,
+        xlabel={SNR (dB)},
+        ylabel={BER},
+        grid=both,
+        minor grid style={dotted},
+        major grid style={solid, gray!50},
+        legend style={at={(0.5,-0.25)}, anchor=north, legend columns=2},  
+        legend cell align={left},
+        title={Performance LRA-MMSE detector with 1-bit quantization and comparator network Nr = 10},
+        title style={font=\bfseries},
+        ticklabel style={font=\small},
+        label style={font=\small},
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    ]
+\addplot[violet, thick, mark=*] table{
+
+-10	0.176235500000000
+-8	0.124665500000000
+-6	0.0772600000000000
+-4	0.0410095000000000
+-2	0.0175440000000000
+0	0.00598950000000000
+2	0.00160400000000000
+4	0.000362500000000000
+6	5.55000000000000e-05
+8	9.00000000000000e-06
+10	5.00000000000000e-07
+12	0
+14	0
+16	0
+18	0
+20	0
+};
+\addlegendentry{Full ($\alpha_\textsubscript{full}=190$) \eqref{short_full}}
+\addplot[blue, thick, mark=*] table{
+-10	0.215789500000000
+-8	0.167145000000000
+-6	0.119717000000000
+-4	0.0787370000000000
+-2	0.0474330000000000
+0	0.0263305000000000
+2	0.0140530000000000
+4	0.00752200000000000
+6	0.00414250000000000
+8	0.00244550000000000
+10	0.00151950000000000
+12	0.00102150000000000
+14	0.000742000000000000
+16	0.000562000000000000
+18	0.000508000000000000
+20	0.000592500000000000
+};
+\addlegendentry{random ($\alpha_\textsubscript{random}=4$) \eqref{short_random}}
+\addplot[cyan, thick, mark=*] table{
+-10	0.219738000000000
+-8	0.171795000000000
+-6	0.124210000000000
+-4	0.0831330000000000
+-2	0.0513145000000000
+0	0.0295995000000000
+2	0.0165235000000000
+4	0.00938100000000000
+6	0.00560700000000000
+8	0.00351500000000000
+10	0.00247650000000000
+12	0.00174950000000000
+14	0.00136250000000000
+16	0.00112200000000000
+18	0.000938000000000000
+20	0.000901500000000000
+};
+\addlegendentry{Without comparator network \eqref{without} }
+\end{semilogyaxis}
+\end{tikzpicture}

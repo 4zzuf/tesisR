@@ -1,0 +1,64 @@
+\begin{tikzpicture}
+		\draw[draw=black, dashed] (5.5,  0.5)  node[above right] {1-bit ADCs} rectangle ++(2, -8.5) ;
+		\draw[draw=black]         (5.5, -8.5)  rectangle ++(2, -1.5) node[pos=0.5, align=center] {$\alpha$\\Comparator\\Network};
+		\draw[draw=black]         ( 10, -2.5)  rectangle ++(3, -4) node[pos=0.5, align=center] {Receive Processing};
+		%\draw[-latex]             ( 13, -4.5) -- (14, -4.5) node[right] {$\hat{\mathbf{H}}_R$};
+		%\draw[-latex]             (11.5, -1.5) node[above] {$\mathbf{R}_{\mathbf{h}}$} -- (11.5, -2.5) ;
+		\draw[-latex, thick]      (7.5, -9.25) to[short] (9, -9.25) to[short] (9, -6.2) to[short] (10, -6.2);
+		\draw[thick]              (8.5, -9) -- (8, -9.5) node [below] {$\alpha$};
+		
+		\coordinate (antenna1) at (0,0);
+		\draw(antenna1) node[antenna] (antenna-rx-1) {} to[short,-*] ($(antenna1) + (1,0)$);
+		\draw[-latex] ($(antenna1)+(1,0)$) -- +(1,0);
+		\draw[draw=black] ($(antenna1) + (2,-0.5)$) rectangle ++(2, 1) node[pos=.5] {$\mathfrak{R}\{\cdot\}$};
+		\draw ($(antenna1)+(4,0)$) to[short,-*] ($(antenna1)+(4.3,0)$) to[short] ($(antenna1)+(6,0)$) node[op amp, yscale=-1, anchor=+, scale=0.5] (op amp rx 1) {};
+		\draw (op amp rx 1.-) to +(0, 0) node[ground]{};
+		\draw[-latex] ($(antenna1)+(1,0)$) -- +(0,-1.5) -- +(1,-1.5);
+		\draw[draw=black] ($(antenna1)+(2,-2)$) rectangle ++(2, 1) node[pos=.5] {$\mathfrak{I}\{\cdot\}$};
+		\draw ($(antenna1)+(4,-1.5)$) to[short,-*] ($(antenna1)+(4.6,-1.5)$) to[short] ($(antenna1)+(6,-1.5)$) node[op amp, yscale=-1, anchor=+, scale=0.5] (op amp rx 2) {};
+		\draw (op amp rx 2.-) to +(0, 0) node[ground]{};
+		
+		\draw[-latex] (op amp rx 1.out) to[short] (op amp rx 1.out -| 9,0) to[short] (9, -2.8) to[short] (10, -2.8);
+		\draw[-latex] (op amp rx 2.out) to[short] (op amp rx 2.out -| 8.5,0) to[short] (8.5, -3.1) to[short] (10, -3.1) node[below left] {$\vdots$};
+
+		\coordinate (antenna2) at (0,-5);
+		\draw(antenna2) node[antenna] (antenna-rx-1) {} to[short,-*] ($(antenna2) + (1,0)$);
+		\draw[-latex] ($(antenna2)+(1,0)$) -- +(1,0);
+		\draw[draw=black] ($(antenna2) + (2,-0.5)$) rectangle ++(2, 1) node[pos=.5] {$\mathfrak{R}\{\cdot\}$};
+		\draw ($(antenna2)+(4,0)$) to[short,-*] ($(antenna2)+(4.9,0)$) to[short] ($(antenna2)+(6,0)$) node[op amp, yscale=-1, anchor=+, scale=0.5] (op amp rx 3) {};
+		\draw (op amp rx 3.-) to +(0, 0) node[ground]{};
+		\draw[-latex] ($(antenna2)+(1,0)$) -- +(0,-1.5) -- +(1,-1.5);
+		\draw[draw=black] ($(antenna2)+(2,-2)$) rectangle ++(2, 1) node[pos=.5] {$\mathfrak{I}\{\cdot\}$};
+		\draw ($(antenna2)+(4,-1.5)$) to[short,-*] ($(antenna2)+(5.2,-1.5)$) to[short] ($(antenna2)+(6,-1.5)$) node[op amp, yscale=-1, anchor=+, scale=0.5] (op amp rx 4) {};
+		\draw (op amp rx 4.-) to +(0, 0) node[ground]{};
+
+		\draw[-latex] (op amp rx 3.out) to[short] (op amp rx 3.out -| 10, 0);
+		\coordinate (op amp rx 4 conn) at ($(op amp rx 3.out) + (0, -0.3)$);
+		\draw[-latex] (op amp rx 4.out) to[short] (op amp rx 4.out -| 8.5,0) to[short] (op amp rx 4 conn -| 8.5, 0) to[short] (op amp rx 4 conn -| 10, 0);
+		
+		\draw ($(antenna1)+(4.3,0)$) -- ++(0,-3) node[below] (vdots1) {$\vdots$};
+		\draw[-latex] (vdots1) -- (vdots1 |- 0,-8.8) -- (5.5, -8.8);
+		\draw ($(antenna1)+(4.6,-1.5)$) -- ++(0,-1.5) node[below] (vdots2) {$\vdots$};
+		\draw[-latex] (vdots2) -- (vdots2 |- 0,-9.1) -- (5.5, -9.1);
+
+		\node at (vdots1 -| 6.5, 0) {$\vdots$};
+		\node at ($(antenna1)!0.5!(antenna2)+( 0, 1)$) {$\vdots$};
+		\node at ($(antenna1)!0.5!(antenna2)+(-3, 1)$) {$\vdots$};
+		%\draw[dotted] ($(antenna1) + (-0.6,2.1)$) -- ($(antenna1) + (-2.4,2.1)$);
+		%\draw[dotted] ($(antenna2) + (-0.6,1.9)$) -- ($(antenna2) + (-2.4,1.9)$);
+		%\draw[dotted] ($(antenna1) + (-0.6,1.9)$) -- ($(antenna2) + (-2.4,2.1)$);
+		%\draw[dotted] ($(antenna2) + (-0.6,2.1)$) -- ($(antenna1) + (-2.4,1.9)$);
+
+		\coordinate (antenna2 corner 1) at ($(antenna2) + (4.9,0)$);
+		\draw[-latex] ($(antenna2)+(4.9, 0)$) -- (antenna2 corner 1 |- 0,-9.4) -- (5.5, -9.4);
+		\coordinate (antenna2 corner 2) at ($(antenna2) + (5.2, -1.5)$);
+		\draw[-latex] ($(antenna2)+(5.2, -1.5)$) -- (antenna2 corner 2 |- 0,-9.7) -- (5.5, -9.7);
+
+		\draw($(antenna1) + (-3, 0)$) node[antenna] (antenna-tx-1) {} to[short] ($(antenna1) + (-4,0)$) node [left] {Transmitter 1};
+		\draw($(antenna2) + (-3, 0)$) node[antenna] (antenna-tx-2) {} to[short] ($(antenna2) + (-4,0)$) node [left] {Transmitter $N_t$};
+	 % Etiquetas Y1 y Y_n
+    \node at ($(antenna1)+(0.60, -0.8)$) [font=\large] {$y_{1}$};  % Etiqueta Y1 antes de la parte real
+    \node at ($(antenna1)+(0.60, -5.5)$) [font=\large] {$y_{{N_r}}$};  % Etiqueta Y_n antes de la parte imaginaria
+
+
+\end{tikzpicture}

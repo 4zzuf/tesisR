@@ -1,0 +1,213 @@
+\begin{tikzpicture}
+
+\begin{axis}[%
+width=4.521in,
+height=3.566in,
+at={(0.758in,0.481in)},
+scale only axis,
+xmin=-30,
+xmax=30,
+xlabel style={font=\color{white!15!black}},
+xlabel={SNR (dB)},
+ymin=0,
+ymax=16,
+ylabel style={font=\color{white!15!black}},
+ylabel={Sum Rate (bits/s/Hz)},
+axis background/.style={fill=white},
+title style={font=\bfseries},
+% title={Sum Rate vs. SNR},
+xmajorgrids,
+ymajorgrids,
+legend style={
+    legend cell align=left,
+    align=left,
+    font=\normalsize, % 
+    draw=white!15!black,
+    at={(1,0)}, % 
+    anchor=south east,
+    column sep=1ex,
+    legend columns=1
+}
+]
+
+% Random Comparator Network - alpha = 2Nr (Sólida)
+\addplot [color=green, line width=2.0pt, mark=square, mark options={solid, green}, dashed]
+  table[row sep=crcr]{%
+-30	0.0351355856945584\\
+-25	0.110165283907227\\
+-20	0.335295682692251\\
+-15	0.970851213031903\\
+-10	2.43913396870876\\
+-5	4.91358113271647\\
+0	7.54867857110622\\
+5	9.35740630081071\\
+10	10.2621234230861\\
+15	10.6170331008038\\
+20	10.7579900318589\\
+25	10.7920294532547\\
+30	10.8184915952042\\
+35	10.8187329083734\\
+40	10.8084052663964\\
+};
+\addlegendentry{Random C.N., $\alpha=2N_r$}
+
+% Random Comparator Network - alpha = 4Nr (Punteada)
+\addplot [color=green, line width=2.0pt, mark=diamond, mark options={solid, green}, dotted]
+  table[row sep=crcr]{%
+-30	0.037021978699859\\
+-25	0.116424029302966\\
+-20	0.35578451503749\\
+-15	1.02474832165683\\
+-10	2.57364411733712\\
+-5	5.20447084987981\\
+0	8.09298017800215\\
+5	10.130518044457\\
+10	11.1676827883691\\
+15	11.5995181242593\\
+20	11.7502546181152\\
+25	11.8102676882142\\
+30	11.8229062387577\\
+35	11.8286416982797\\
+40	11.8277539269915\\
+};
+\addlegendentry{Random C.N., $\alpha=4N_r$}
+
+% Random Comparator Network - alpha = 8Nr (Combinación de sólida y discontinua)
+\addplot [color=green, line width=2.0pt, mark=o, mark options={solid, green}, dash pattern={4pt,1pt}]
+  table[row sep=crcr]{%
+-30	0.0392325952343123\\
+-25	0.122787927441319\\
+-20	0.37523314660784\\
+-15	1.07812363242112\\
+-10	2.71538786809161\\
+-5	5.51629512908665\\
+0	8.69486502633244\\
+5	11.0043038296575\\
+10	12.2010787774373\\
+15	12.7165315412936\\
+20	12.8989500432972\\
+25	12.9653107823658\\
+30	12.9751918221258\\
+35	12.973969683493\\
+40	12.9763701892204\\
+};
+\addlegendentry{Random C.N., $\alpha=8N_r$}
+
+% Proposed Optimized Comparator Network - alpha = 2Nr (Sólida)
+\addplot [color=blue, line width=2.0pt, mark=square, mark options={solid, blue},dashed]
+  table[row sep=crcr]{%
+-30	0.0363603275654715\\
+-25	0.114030880233805\\
+-20	0.347483025309864\\
+-15	1.00462556709956\\
+-10	2.5059706898943\\
+-5	5.0133630830798\\
+0	7.78848647227275\\
+5	9.87428534207792\\
+10	11.0150666391656\\
+15	11.5101414544976\\
+20	11.7032380174508\\
+25	11.7700966571778\\
+30	11.7937855449625\\
+35	11.7984879068916\\
+40	11.7987777083781\\
+};
+\addlegendentry{Optimized C.N., $\alpha=2N_r$}
+
+% Proposed Optimized Comparator Network - alpha = 4Nr (Punteada)
+\addplot [color=blue, line width=2.0pt, mark=diamond, mark options={solid, blue}, dotted]
+  table[row sep=crcr]{%
+-30	0.0380459652908225\\
+-25	0.119667450931742\\
+-20	0.365778489697959\\
+-15	1.0510537377752\\
+-10	2.62239388094442\\
+-5	5.2702357163476\\
+0	8.27428847471486\\
+5	10.6066219848872\\
+10	11.9106610277075\\
+15	12.4987313345738\\
+20	12.7198245880966\\
+25	12.7862439567008\\
+30	12.8221714364001\\
+35	12.8269676727215\\
+40	12.8268429465196\\
+};
+\addlegendentry{Optimized C.N., $\alpha=4N_r$}
+
+% Proposed Optimized Comparator Network - alpha = 8Nr (Combinación de sólida y discontinua)
+\addplot [color=blue, line width=2.0pt, mark=o, mark options={solid, blue}, dash pattern={4pt,1pt}]
+  table[row sep=crcr]{%
+-30	0.0399146111196916\\
+-25	0.124893328952733\\
+-20	0.381388072236349\\
+-15	1.093021168856\\
+-10	2.73760674228893\\
+-5	5.53187063996946\\
+0	8.78887873952589\\
+5	11.3483966154369\\
+10	12.7957173070681\\
+15	13.4348016092061\\
+20	13.6677134131423\\
+25	13.7498709489859\\
+30	13.7759431559482\\
+35	13.779336696782\\
+40	13.7845118959647\\
+};
+\addlegendentry{Optimized C.N., $\alpha=8N_r$}
+
+% Without Comparator Network (Punteada)
+\addplot [color=black, line width=2.0pt, mark=x, mark options={solid, black}]
+  table[row sep=crcr]{%
+-30	0.0320540184919346\\
+-25	0.100479007880433\\
+-20	0.306069568041163\\
+-15	0.885766214161816\\
+-10	2.21825119259476\\
+-5	4.42092881760284\\
+0	6.65898949157428\\
+5	8.08741272185904\\
+10	8.74957926883031\\
+15	8.98910075343411\\
+20	9.0905979064371\\
+25	9.10282069282983\\
+30	9.12763289481436\\
+35	9.12413152854593\\
+40	9.11386080307188\\
+};
+\addlegendentry{Without C.N.}
+
+% Full Comparator Network (Sólida)
+\addplot [color=red, line width=2.0pt, mark=triangle, mark options={solid, red}]
+  table[row sep=crcr]{%
+-30	0.0409409388673709\\
+-25	0.128308384005264\\
+-20	0.390662235605845\\
+-15	1.13064296462219\\
+-10	2.8563457015118\\
+-5	5.8925120337591\\
+0	9.44045100752382\\
+5	12.1282365131995\\
+10	13.551193232189\\
+15	14.1429640037069\\
+20	14.3861375181939\\
+25	14.4558852019192\\
+30	14.4940630674991\\
+35	14.4942637833409\\
+40	14.4946297293077\\
+};
+\addlegendentry{Full C.N.,  $\alpha_\text{full}=276$}
+% \addplot [color=cyan, line width=2.0pt, mark=square, mark options={solid, cyan}]
+%   table[row sep=crcr]{%
+% -30	0.00410453827648953\\
+% -20	0.02029397008815\\
+% -10	0.0838048950622741\\
+% 0	1.4100185404169\\
+% 10	2.81659085793025\\
+% 20	3.02047853946851\\
+% 30	3.09746410555358\\
+% 40	3.04979640236982\\
+% };
+% \addlegendentry{Optimized Exhaustive Search Nr=2}
+\end{axis}
+\end{tikzpicture}

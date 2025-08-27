@@ -1,0 +1,163 @@
+\definecolor{mycolor1}{rgb}{1.00000,0.00000,1.00000}%
+\definecolor{mycolor2}{rgb}{0.00000,1.00000,1.00000}%
+\definecolor{mycolor3}{rgb}{1.00000,1.00000,0.00000}%
+
+\begin{tikzpicture}
+\begin{semilogyaxis}[
+    width=\textwidth,
+    height=0.6\textwidth,
+    xmin=-10, xmax=20,
+    xlabel={SNR (dB)},
+    ylabel={BER},
+    xtick={-10,-8,-6,-4,-2,0,2,4,6,8,10,12,14,16,18,20},
+    grid=major,
+    major grid style={gray!30}, % <- gris claro sobre fondo blanco
+    axis background/.style={fill=white}, % <- fondo blanco
+    legend style={
+        at={(0.5,-0.25)},
+        anchor=north,
+        legend cell align=left,
+        draw=white!15!black,
+        fill=white
+    },
+    legend columns=3,
+    title style={font=\bfseries},
+    ticklabel style={font=\small},
+    label style={font=\small},
+    yticklabel style={/pgf/number format/fixed}
+]
+
+% Plot 1
+\addplot [color=green, line width=1.5pt, mark=o, mark options={solid, green}]
+  table[row sep=crcr]{%
+-10	0.305805\\
+-8	0.267244\\
+-6	0.2255845\\
+-4	0.183264\\
+-2	0.142625\\
+0	0.1070355\\
+2	0.0776875\\
+4	0.0553505\\
+6	0.0401445\\
+8	0.0296365\\
+10	0.0231815\\
+12	0.018629\\
+14	0.0159065\\
+16	0.014186\\
+18	0.01316\\
+20	0.01224\\
+};
+\addlegendentry{Random ($\alpha_{\text{partial}}=8$)}
+
+% Plot 2
+\addplot [red, thick, mark=square*]
+  table[row sep=crcr]{%
+-10	0.292875\\
+-8	0.252222\\
+-6	0.207442\\
+-4	0.162925\\
+-2	0.1200975\\
+0	0.082716\\
+2	0.0532575\\
+4	0.032435\\
+6	0.019206\\
+8	0.0114765\\
+10	0.006937\\
+12	0.004401\\
+14	0.0029515\\
+16	0.002086\\
+18	0.0016215\\
+20	0.001327\\
+};
+\addlegendentry{Full ($\alpha_{\text{full}}=28$)}
+
+% Plot 3
+\addplot [black, thick, mark=square*]
+  table[row sep=crcr]{%
+-10	0.3180285\\
+-8	0.281926\\
+-6	0.2426135\\
+-4	0.2036275\\
+-2	0.16581\\
+0	0.1326275\\
+2	0.104888\\
+4	0.0837445\\
+6	0.0681595\\
+8	0.057315\\
+10	0.050608\\
+12	0.0455635\\
+14	0.042655\\
+16	0.040293\\
+18	0.0389195\\
+20	0.0373425\\
+};
+\addlegendentry{Without}
+
+% Plot 4
+\addplot [brown, thick, mark=square*]
+  table[row sep=crcr]{%
+-10	0.300426\\
+-8	0.261415\\
+-6	0.2189105\\
+-4	0.175904\\
+-2	0.1337225\\
+0	0.09627\\
+2	0.065064\\
+4	0.0423855\\
+6	0.026944\\
+8	0.0170665\\
+10	0.0110385\\
+12	0.006786\\
+14	0.004857\\
+16	0.003703\\
+18	0.00288\\
+20	0.0024965\\
+};
+\addlegendentry{Greedy Algorithm ($\alpha_{\text{partial}}=8$)}
+
+% Plot 5
+\addplot [color=blue, line width=1.5pt, mark=o, mark options={solid, blue}]
+  table[row sep=crcr]{%
+-10	0.3000775\\
+-8	0.2612035\\
+-6	0.2192835\\
+-4	0.176306\\
+-2	0.1350825\\
+0	0.098971\\
+2	0.068489\\
+4	0.045178\\
+6	0.029264\\
+8	0.018651\\
+10	0.011805\\
+12	0.0081445\\
+14	0.0058125\\
+16	0.004562\\
+18	0.003789\\
+20	0.00362\\
+};
+\addlegendentry{Proposed Convex Optimization}
+
+% Plot 6
+\addplot [cyan, thick, mark=square*]
+  table[row sep=crcr]{%
+-10	0.30277\\
+-8	0.2641255\\
+-6	0.2221045\\
+-4	0.1798105\\
+-2	0.139442\\
+0	0.103154\\
+2	0.0727225\\
+4	0.0494825\\
+6	0.0325775\\
+8	0.02106\\
+10	0.0136095\\
+12	0.0094105\\
+14	0.0070795\\
+16	0.005378\\
+18	0.0044885\\
+20	0.0041895\\
+};
+\addlegendentry{SINR}
+
+\end{semilogyaxis}
+\end{tikzpicture}

@@ -1,0 +1,79 @@
+\begin{tikzpicture}
+    \begin{semilogyaxis}[
+        width=\textwidth,
+        height=0.6\textwidth,
+        xlabel={SNR (dB)},
+        ylabel={BER},
+        grid=both,
+        minor grid style={dotted},
+        major grid style={solid, gray!50},
+        legend style={at={(0.5,-0.25)}, anchor=north, legend columns=2},  
+        legend cell align={left},
+        title={LRA-MMSE  $Nr=10$},
+        title style={font=\bfseries},
+        ticklabel style={font=\small},
+        label style={font=\small},
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    ]
+\addplot[red, thick, mark=*] table{
+    %%%%%%%%%Full%%%%
+-10	0.230197000000000
+-8	0.181033500000000
+-6	0.131498500000000
+-4	0.0857160000000000
+-2	0.0494195000000000
+0	0.0243040000000000
+2	0.0102960000000000
+4	0.00388900000000000
+6	0.00141750000000000
+8	0.000485500000000000
+10	0.000197000000000000
+12	7.25000000000000e-05
+14	3.85000000000000e-05
+16	2.35000000000000e-05
+18	2.15000000000000e-05
+20	1.45000000000000e-05
+};
+\addlegendentry{Full $\alpha_f=190$}
+%%%%%Random%%%
+\addplot[blue, thick, mark=*] table{
+-10	0.222161500000000
+-8	0.173530000000000
+-6	0.125819000000000
+-4	0.0837800000000000
+-2	0.0507945000000000
+0	0.0281705000000000
+2	0.0146405000000000
+4	0.00729500000000000
+6	0.00368600000000000
+8	0.00188850000000000
+10	0.00102750000000000
+12	0.000639500000000000
+14	0.000386000000000000
+16	0.000286500000000000
+18	0.000191000000000000
+20	0.000138500000000000
+};
+\addlegendentry{Random $\alpha=4$}
+%%%Without
+\addplot[cyan, thick] table{
+-10	0.225835500000000
+-8	0.177849500000000
+-6	0.130119500000000
+-4	0.0880645000000000
+-2	0.0547710000000000
+0	0.0313855000000000
+2	0.0171685000000000
+4	0.00907300000000000
+6	0.00484400000000000
+8	0.00265600000000000
+10	0.00151900000000000
+12	0.00104750000000000
+14	0.000703500000000000
+16	0.000521000000000000
+18	0.000384500000000000
+20	0.000276000000000000
+};
+\addlegendentry{Without comparator network \eqref{without}}
+\end{semilogyaxis}
+\end{tikzpicture}

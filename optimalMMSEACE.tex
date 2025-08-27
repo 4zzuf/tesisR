@@ -1,0 +1,87 @@
+\subsubsection{Optimal MMSE ACE}
+	The proposed optimal MMSE ACE formulates the problem in \eqref{eq:MMSE_AC} as a convex optimization problem for jointly solving the problem with respect to $f$, $\boldsymbol{s}$, and ${\boldsymbol{p}}_{\text{x}}$. Rewriting  \eqref{eq:MMSE_AC}  with  real-valued notation yields
+\begin{align}
+\label{eq:MMSE_AC_R} 
+ \mathrm{minimize}_{\boldsymbol{s}_{R},f>0,{\boldsymbol{p}}_{\text{x}_{R}}}
+ \ \ \ \ & \mathrm{E}  \{  \|  f (    {\boldsymbol{H}}_{\text{eff}_{R}} {\boldsymbol{p}}_{\text{x}_{R}}) - \boldsymbol{s}_{R}      \|_2^2 \} +  f^{2}\text{trace}\{ \boldsymbol{G}_{\text{Rx,eff}_{R}} {\boldsymbol{C}_{\text{n}_{R}}  }\boldsymbol{G}_{\text{Rx,eff}_{R}}^{T}\}
+\\
+  \text{subject to:}  \ \ \ \ & {\boldsymbol{p}}_{\text{x}_{R}}^{T}   \boldsymbol{A}^{T}_{R}
+\boldsymbol{A}_{R}    {\boldsymbol{p}}_{\text{x}_{R}}
+\leq  E_{\text{0}} \notag \\
+& \boldsymbol{C}\boldsymbol{s}_{R} \succeq   \boldsymbol{1} \notag 
+\end{align}
+where $\boldsymbol{C} = \text{diag}({\boldsymbol{c}}_{\text{out}_{R}})$. By introducing  ${\boldsymbol{p}}_{\text{fx}_{R}} = {\boldsymbol{p}}_{\text{x}_{R}}f$, \eqref{eq:MMSE_AC_R} can be rewritten as 
+\begin{align}
+\label{eq:MMSE_AC_fR} 
+ \mathrm{minimize}_{\boldsymbol{s}_{R},f>0,{\boldsymbol{p}}_{\text{fx}_{R}}}
+ \ \ \ \ & \mathrm{E}  \{  \|       {\boldsymbol{H}}_{\text{eff}_{R}} {\boldsymbol{p}}_{\text{fx}_{R}} - \boldsymbol{s}_{R}      \|_2^2 \} +  f^{2}\text{trace}\{ \boldsymbol{G}_{\text{Rx,eff}_{R}} {\boldsymbol{C}_{\text{n}_{R}}  }\boldsymbol{G}_{\text{Rx,eff}_{R}}^{T}\}
+\\
+  \text{subject to:}  \ \ \ \ & {\boldsymbol{p}}_{\text{fx}_{R}}^{T}   \boldsymbol{A}_{R}^{T}
+\boldsymbol{A}_{R}    {\boldsymbol{p}}_{\text{fx}_{R}}
+\leq f^{2} E_{\text{0}} \notag \\
+& \boldsymbol{C}\boldsymbol{s}_{R} \succeq   \boldsymbol{1} % \mathcal{S}({\boldsymbol{c}}_{\text{out}})
+\text{.} \notag
+\end{align}
+%\left (  \right )
+Considering the stacked vector $\boldsymbol{\nu} = \left [ {\boldsymbol{p}}_{\text{fx}_{R}}^{T}, \boldsymbol{s}_{R}^{T},f \right ]^{T}$ the problem  in \eqref{eq:MMSE_AC_fR} can be expressed as
+\begin{align}
+\label{eq:MMSE_AC_nu} 
+ \mathrm{minimize}_{\boldsymbol{\nu}}%\boldsymbol{s}^{R},f,{\boldsymbol{p}}_{\text{fx}}^{R}}
+ \ \ \ \ &      \boldsymbol{\nu}^{T} \boldsymbol{\Omega} \boldsymbol{\nu} 
+\\
+  \text{subject to:}  \ \ \ \ & \| \boldsymbol{R} \boldsymbol{\nu}\|_2   \leq \sqrt{E_{\text{0}}}\boldsymbol{\delta}^{T}\boldsymbol{\nu} \notag \\ 
+& \boldsymbol{\delta}^{T}\boldsymbol{\nu}>0 \notag \\
+& \boldsymbol{\Lambda}\boldsymbol{\nu} \succeq   \boldsymbol{1} % \mathcal{S}({\boldsymbol{c}}_{\text{out}})
+\text{,} \notag
+\end{align}
+where 
+\begin{align*}
+\boldsymbol{\Omega}   &=  \boldsymbol{\Theta}^{{T}}\boldsymbol{\Theta}+ \boldsymbol{\Xi}\\
+\boldsymbol{\Theta}   &= \left [ \boldsymbol{H}_{\text{eff}_{R}},\boldsymbol{0}_{2N_{\text{u}}N_{\text{tot}}\times{2N_{\text{u}}N_{\text{tot}}+1}} \right]-\left [\boldsymbol{0}_{2N_{\text{u}}N_{\text{tot}}\times{2N_{\text{q}}N_{\text{t}}}},\boldsymbol{I}_{2N_{\text{u}}N_{\text{tot}}}, \boldsymbol{0}_{2N_{\text{u}}N_{\text{tot}}\times 1}\right]\\
+\boldsymbol{\Xi} &= \text{diag} \left ( \left [\boldsymbol{0}_{1 \times 2N_{\text{q}}N_{\text{t}}+2N_{\text{tot}}N_{\text{u}}\time 1},\text{trace}\{ \boldsymbol{G}_{\text{Rx,eff}_{R}} \boldsymbol{C}_{\text{n}_{R}} \boldsymbol{G}_{\text{Rx,eff}_{R}}^{T}\}\right]\right )\\
+\boldsymbol{R} &= \left [\boldsymbol{A}_{R},\boldsymbol{0}_{6N_{\text{t}}N_{\text{tot}}\times{2N_{\text{u}}}N_{\text{tot}}+1}\right]\\
+\boldsymbol{\delta}   &= \left [\boldsymbol{0}_{1 \times 2N_{\text{q}}N_{\text{t}}+2N_{\text{tot}}N_{\text{u}}},1 \right]^{T} \\
+\boldsymbol{\Lambda} &= \left [\boldsymbol{0}_{2N_{\text{tot}}N_{\text{u}}\times{2N_{\text{q}}N_{\text{t}}}},\boldsymbol{C},\boldsymbol{0}_{2N_{\text{tot}}N_{\text{u}}\times{1}}\right] \text{.} \notag\\
+\end{align*}
+Considering $\boldsymbol{L} = \sqrt{\boldsymbol{\Omega}}$ the objective function in \eqref{eq:MMSE_AC_nu} becomes $ \boldsymbol{\nu}^{T} \boldsymbol{L}\boldsymbol{L}^{T} \boldsymbol{\nu} = \left \| \boldsymbol{L}^{T}\boldsymbol{\nu} \right \|_{2}^{2}$. Then, by considering the 2-norm, an equivalent optimization problem as in \eqref{eq:MMSE_AC_nu} is given by 
+\begin{align}
+\label{eq:MMSE_AC_nu_socp} 
+ \mathrm{minimize}_{\boldsymbol{\nu}}%\boldsymbol{s}^{R},f,{\boldsymbol{p}}_{\text{fx}}^{R}}
+ \ \ \ \ &      \left \| \boldsymbol{L}^{T}\boldsymbol{\nu} \right \|_{2}
+\\
+  \text{subject to:}  \ \ \ \ & \| \boldsymbol{R} \boldsymbol{\nu}\|_2   \leq \sqrt{E_{\text{0}}}\boldsymbol{\delta}^{T}\boldsymbol{\nu} \notag \\ 
+& \boldsymbol{\delta}^{T}\boldsymbol{\nu}>0 \notag \\
+& \boldsymbol{\Lambda}\boldsymbol{\nu} \succeq   \boldsymbol{1} % \mathcal{S}({\boldsymbol{c}}_{\text{out}})
+\text{.} \notag
+\end{align}
+By considering the epigraph form, the problem  in \eqref{eq:MMSE_AC_nu_socp} can be expressed as a SOCP in standard form. By introducing   $\eta \geq  \left \| \boldsymbol{L}^{T}\boldsymbol{\nu} \right \|_{2} $, the objective function in \eqref{eq:MMSE_AC_nu_socp} can be replaced by $\eta$. Using stacked vector notation with $\boldsymbol{\xi} = [ \eta ,\boldsymbol{\nu}]$, an equivalent problem to \eqref{eq:MMSE_AC_nu_socp} is given by 
+\begin{align}
+\label{eq:MMSE_AC_nu_socp2} 
+ \mathrm{minimize}_{\boldsymbol{\xi}}%\boldsymbol{s}^{R},f,{\boldsymbol{p}}_{\text{fx}}^{R}}
+ \ \ \ \ &      \boldsymbol{\theta}^{T}\boldsymbol{\xi}
+\\
+  \text{subject to:}  \ \ \ \ &   \| \boldsymbol{\Gamma}^{T} \boldsymbol{\xi}\|_2   \leq \boldsymbol{\theta}^{T}\boldsymbol{\xi} \notag \\  
+& \| \boldsymbol{D} \boldsymbol{\xi}\|_2   \leq \sqrt{E_{\text{0}}}\boldsymbol{\psi}^{T}\boldsymbol{\xi} \notag \\ 
+& \boldsymbol{\psi}^{T}\boldsymbol{\xi}>0 \notag \\
+& \boldsymbol{\Phi}\boldsymbol{\xi} \succeq   \boldsymbol{1} % \mathcal{S}({\boldsymbol{c}}_{\text{out}})
+\text{,} \notag
+\end{align}
+%\begin{align}
+%\label{eq:MMSE_AC_nu_socp2} 
+ %\mathrm{min}_{\boldsymbol{\xi}}%\boldsymbol{s}^{R},f,{\boldsymbol{p}}_{\text{fx}}^{R}}
+ %\ \ \ \ &      \boldsymbol{\theta}^{T}\boldsymbol{\xi}
+%\\
+  %\text{subject to:}  \ \ \ \ &   \boldsymbol{\xi}^{T}\boldsymbol{\Gamma}\boldsymbol{\xi}    \leq  \boldsymbol{\theta}^{T}\boldsymbol{\xi} \notag \\ 
+%& \| \boldsymbol{D} \boldsymbol{\xi}\|_2   \leq \sqrt{E_{\text{0}}}\boldsymbol{\psi}^{T}\boldsymbol{\xi} \notag \\ 
+%& \boldsymbol{\psi}^{T}\boldsymbol{\xi}>0 \notag \\
+%& \boldsymbol{\Phi}\boldsymbol{\xi} \succeq   \boldsymbol{1} % \mathcal{S}({\boldsymbol{c}}_{\text{out}})
+%\text{.} \notag
+%\end{align}
+where 
+\begin{align*}
+& \boldsymbol{D}   &=& \left [\boldsymbol{0}_{ 6N_{\text{t}}N_{\text{tot}} \times 1}, \boldsymbol{R} \right] \notag\\
+& \boldsymbol{\Gamma}   &=&  \left [\boldsymbol{0}_{1 \times 2N_{\text{q}}N_{\text{t}}+2N_{\text{tot}}N_{\text{u}}+1}; \left [\boldsymbol{0}_{1 \times 2N_{\text{q}}N_{\text{t}}+2N_{\text{tot}}N_{\text{u}}+1},\boldsymbol{L}\right] \right] \notag\\
+& \boldsymbol{\psi}   &=& \left [\boldsymbol{0}_{1 \times 2N_{\text{q}}N_{\text{t}}+2N_{\text{tot}}N_{\text{u}}+1},1 \right]^{T} \notag\\
+& \boldsymbol{\theta}   &=& \left [1, \boldsymbol{0}_{1 \times 2N_{\text{q}}N_{\text{t}}+2N_{\text{tot}}N_{\text{u}}+1} \right]^{T} \notag\\
+& \boldsymbol{\Phi}   &=& \left [\boldsymbol{0}_{ 2N_{\text{tot}}N_{\text{u}} \times 1}, \boldsymbol{\Lambda} \right]\text{.}\\
+\end{align*}

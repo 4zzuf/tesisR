@@ -1,0 +1,60 @@
+\def\antenna{
+    -- +(0mm,2.0mm) -- +(1.625mm,4.5mm) -- +(-1.625mm,4.5mm) -- +(0mm,2.0mm)
+}
+
+\begin{tikzpicture}[font=\footnotesize, node distance=1cm and 1cm]
+
+    % Transmitters
+    \node (tx1) at (0,0) {Transmitter 1};
+    \node (txN) at (0,-3) {Transmitter $N_t$};
+
+    % Vertical dots between transmitters
+    \node at ($(tx1)!.5!(txN)$) {\tiny $\vdots$};
+
+    % Transmitter antennas
+    \coordinate (ant1) at ($(tx1.east)+(1,0)$);
+    \coordinate (antN) at ($(txN.east)+(1,0)$);
+    \draw[thick] (tx1.east) -- (ant1) \antenna;
+    \draw[thick] (txN.east) -- (antN) \antenna;
+
+
+
+    % Left-side Antennas for MIMO channels
+    % \begin{scope}[rotate=90]
+     \coordinate (leftAnt1) at ($(real1.west)+(-1.5,0)$);
+    % \coordinate (leftAnt2) at ($(imag1.west)+(-1.5,0)$);
+    % \coordinate (leftAntN1) at ($(realN.west)+(-1.5,0)$);
+    % \coordinate (leftAntN2) at ($(imagN.west)+(-1.5,0)$);
+
+    % \draw[thick] (leftAnt1) -- (real1.west) \antenna;
+    % \draw[thick] (leftAnt2) -- (imag1.west) \antenna;
+    % \draw[thick] (leftAntN1) -- (realN.west) \antenna;
+    % \draw[thick] (leftAntN2) -- (imagN.west) \antenna;
+
+    % Vertical dots between left antennas
+ %    \node at ($(leftAnt1)!.5!(leftAntN1)$) {\tiny $\vdots$};
+ % \end{scope}
+    % Rotating the receiver antennas by 180 degrees
+    \begin{scope}[rotate=360]
+        % Left-side Antennas for MIMO channels (receptor)
+        \coordinate (rightAnt1) at ($(real1.east)+(1.5 ,0)$);
+        \coordinate (rightAnt2) at ($(imag1.east)+(1.5,0)$);
+        \coordinate (rightAntN1) at ($(realN.east)+(1.5,0)$);
+        \coordinate (rightAntN2) at ($(imagN.east)+(1.5,0)$);
+
+        \draw[thick] (rightAnt1) -- (real1.east) \antenna;
+        \draw[thick] (rightAnt2) -- (imag1.east) \antenna;
+        \draw[thick] (rightAntN1) -- (realN.east) \antenna;
+        \draw[thick] (rightAntN2) -- (imagN.east) \antenna;
+
+        % Vertical dots between right antennas
+        \node at ($(rightAnt1)!.5!(rightAntN1)$) {\tiny $\vdots$};
+
+            % Real and Imaginary Blocks
+    \node[draw, rectangle, right=2cm of ant1, minimum width=1cm, minimum height=0.7cm] (real1) {$\mathfrak{R}\{\cdot\}$};
+    \node[draw, rectangle, below=0.5cm of real1, minimum width=1cm, minimum height=0.7cm] (imag1) {$\mathfrak{I}\{\cdot\}$};
+    \node[draw, rectangle, right=2cm of antN, minimum width=1cm, minimum height=0.7cm] (realN) {$\mathfrak{R}\{\cdot\}$};
+    \node[draw, rectangle, below=0.5cm of realN, minimum width=1cm, minimum height=0.7cm] (imagN) {$\mathfrak{I}\{\cdot\}$};
+    \end{scope}
+
+\end{tikzpicture}

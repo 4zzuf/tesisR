@@ -1,0 +1,322 @@
+\def\antenna{
+	-- +(0mm,2.0mm) -- +(1.625mm,4.5mm) -- +(-1.625mm,4.5mm) -- +(0mm,2.0mm)
+}
+
+\tikzset{%
+	harddecision/.style={draw, 
+		path picture={
+			% Get the width and height of the path picture node
+			\pgfpointdiff{\pgfpointanchor{path picture bounding box}{north east}}%
+			{\pgfpointanchor{path picture bounding box}{south west}}
+			\pgfgetlastxy\x\y
+			% Scale the x and y vectors so that the range
+			% -1 to 1 is slightly shorter than the size of the node
+			\tikzset{x=\x*.4, y=\y*.4}
+			%
+			% Draw annotation
+			\draw (-0.5,-0.5)--(0,-0.5)--(0,0.5)--(0.5,0.5);  
+			\draw (-0.25,0)--(0.25,0);
+	}}
+}
+
+\begin{tikzpicture}
+	\node (c0) {\footnotesize Terminal 1};
+	\node[coordinate,right= 0.5cm of c0] (c2) {};
+	
+	\node[below= 0.6cm of c0] (c222) {\tiny \textbullet};
+	\node[below= 0.04cm of c222] (c2222) {\tiny \textbullet};
+	\node[below= 0.04cm of c2222] (c22222) {\tiny \textbullet};
+	
+	\node[below= 2.4cm of c0] (c00) {\footnotesize Terminal $N_t$};
+	\node[coordinate,right= 0.4cm of c00] (c22) {};
+	
+	\node[coordinate,right= 2cm of c2] (c3) {};
+	\node[coordinate,right= 2cm of c22] (c32) {};
+
+%%Real and Imaginary blocks	
+	\node[coordinate,right= 0.5cm of c3] (c4) {};
+	\node[coordinate,below= 0.9cm of c4] (c42) {};
+	\node[dspsquare, right= 1cm of c3,minimum width=1.4cm]       (c5) {\footnotesize $\mathfrak{R}\{\cdot\}$};
+	\node[dspsquare, below= 0.1cm of c5,minimum width=1.4cm]       (c52) {\footnotesize $\mathfrak{I}\{\cdot\}$};
+	
+	\node[coordinate,right= 0.5cm of c32] (c43) {};
+	\node[coordinate,below= 0.9cm of c43] (c44) {};
+	\node[dspsquare, right= 1cm of c32,minimum width=1.4cm]       (c53) {\footnotesize $\mathfrak{R}\{\cdot\}$};
+	\node[dspsquare, below= 0.1cm of c53,minimum width=1.4cm]       (c54) {\footnotesize $\mathfrak{I}\{\cdot\}$};
+
+%%Comparator blocks
+    %Comp1
+	\node[coordinate,right= 2.4cm of c5] (c9) {};
+	\node[coordinate,above= 0.4cm of c9] (c92) {};
+	\node[coordinate,below= 0.4cm of c9] (c922) {};
+	\node[coordinate,right= 0.8cm of c9] (c15) {};
+	
+	\node[coordinate,right= 0.2cm of c5] (c180) {};
+	\node[coordinate,below= 0.8cm of c180] (c182) {};
+	\node[coordinate,below= 0.3cm of c182] (c183) {};
+	\node[coordinate,below= 0.55cm of c183] (c184) {};
+	\node[coordinate,below= 0.5cm of c184] (c185) {};
+	\node[coordinate,below= 0.55cm of c185] (c186) {};
+	\node[coordinate,below= 0.3cm of c186] (c187) {};
+	\node[coordinate,below= 0.6cm of c187] (c188) {};
+	\node[coordinate,below= 0.3cm of c188] (c189) {};
+	\node[coordinate,below= 1.9cm of c189] (c19) {};
+	\node[coordinate,right= 1.45cm of c19] (c192) {};
+	
+	%signs1
+	\node[coordinate,right= 0.1cm of c9] (c14) {};
+	\node[coordinate,right= 0.1cm of c14] (c142) {};
+	\node[coordinate,above= 0.1cm of c142] (c143) {};
+	\node[coordinate,above= 0.1cm of c143] (c144) {};
+	\node[coordinate,right= 0.1cm of c143] (c16) {};
+	\node[coordinate,left= 0.1cm of c143] (c162) {};
+	\node[coordinate,below= 0.1cm of c14] (c17) {};	
+	\node[coordinate,below= 0.2cm of c16] (c172) {};	
+	
+	%Ground 1
+	\node[coordinate,below= 0.4cm of c9, xshift=-0.6cm, yshift=0.1cm] (c6) {};
+	\node[coordinate,below= 0.1cm of c9] (c7) {};
+	\node[coordinate,left= 0.4cm of c7] (c72) {};
+	\node[coordinate,below= 0.2cm of c72] (c722) {};
+	\node[coordinate,below= 0.4cm of c7, xshift=-0.2cm, yshift=0.2cm] (c8) {};	
+	
+	%Comp2
+	\node[coordinate,right= 2.4cm of c52] (c93) {};
+	\node[coordinate,above= 0.4cm of c93] (c932) {};
+	\node[coordinate,below= 0.4cm of c93] (c9322) {};
+	\node[coordinate,right= 0.8cm of c93] (c152) {};
+	
+	\node[coordinate,right= 0.5cm of c52] (c1802) {};
+	\node[coordinate,below= 0.65cm of c1802] (c1822) {};
+    \node[coordinate,below= 0.5cm of c1822] (c1832) {};
+    \node[coordinate,below= 0.65cm of c1832] (c1842) {};
+    \node[coordinate,below= 0.3cm of c1842] (c1852) {};
+    \node[coordinate,below= 0.6cm of c1852] (c1862) {};
+    \node[coordinate,below= 0.3cm of c1862] (c1872) {};
+    \node[coordinate,below= 1.6cm of c1872] (c1882) {};
+    \node[coordinate,right= 1.15cm of c1882] (c1892) {};
+	
+	%signs2	
+	\node[coordinate,right= 0.1cm of c93] (c145) {};
+	\node[coordinate,right= 0.1cm of c145] (c146) {};
+	\node[coordinate,above= 0.1cm of c146] (c147) {};
+	\node[coordinate,above= 0.1cm of c147] (c148) {};
+	\node[coordinate,right= 0.1cm of c147] (c163) {};
+	\node[coordinate,left= 0.1cm of c147] (c164) {};
+	\node[coordinate,below= 0.1cm of c145] (c173) {};	
+	\node[coordinate,below= 0.2cm of c163] (c174) {};
+	
+    %Ground2
+	\node[coordinate,below= 0.4cm of c93, xshift=-0.6cm, yshift=0.1cm] (c62) {};
+	\node[coordinate,below= 0.1cm of c93] (c73) {};
+	\node[coordinate,left= 0.4cm of c73] (c74) {};
+	\node[coordinate,below= 0.2cm of c74] (c742) {};
+	\node[coordinate,below= 0.4cm of c73, xshift=-0.2cm, yshift=0.2cm] (c82) {};
+
+	\node[coordinate,right= 0.4cm of c93] (c90) {};
+	\node[below= 0.5cm of c90] (c222) {\tiny \textbullet};
+	\node[below= 0.04cm of c222] (c2222) {\tiny \textbullet};
+	\node[below= 0.04cm of c2222] (c22222) {\tiny \textbullet};	
+	
+    %Comp3
+	\node[coordinate,right= 2.4cm of c53] (c95) {};
+	\node[coordinate,above= 0.4cm of c95] (c952) {};
+	\node[coordinate,below= 0.4cm of c95] (c9522) {};
+	\node[coordinate,right= 0.8cm of c95] (c153) {};
+	
+	\node[coordinate,right= 0.8cm of c53] (c1803) {};
+	\node[coordinate,below= 0.65cm of c1803] (c1823) {};
+	\node[coordinate,below= 0.4cm of c1823] (c1833) {};
+    \node[coordinate,below= 1.4cm of c1833] (c1843) {};
+    \node[coordinate,right= 0.85cm of c1843] (c1853) {};
+	
+	%signs3	
+	\node[coordinate,right= 0.1cm of c95] (c149) {};
+	\node[coordinate,right= 0.1cm of c149] (c1492) {};
+	\node[coordinate,above= 0.1cm of c1492] (c1493) {};
+	\node[coordinate,above= 0.1cm of c1493] (c1494) {};
+	\node[coordinate,right= 0.1cm of c1493] (c165) {};
+	\node[coordinate,left= 0.1cm of c1493] (c166) {};
+	\node[coordinate,below= 0.1cm of c149] (c175) {};	
+	\node[coordinate,below= 0.2cm of c165] (c176) {};
+	
+	%Ground3
+	\node[coordinate,below= 0.4cm of c95, xshift=-0.6cm, yshift=0.1cm] (c63) {};
+	\node[coordinate,below= 0.1cm of c95] (c75) {};
+	\node[coordinate,left= 0.4cm of c75] (c76) {};
+	\node[coordinate,below= 0.2cm of c76] (c762) {};
+	\node[coordinate,below= 0.4cm of c75, xshift=-0.2cm, yshift=0.2cm] (c83) {};
+	
+    %Comp4
+	\node[coordinate,right= 2.4cm of c54] (c97) {};
+	\node[coordinate,above= 0.4cm of c97] (c972) {};
+	\node[coordinate,below= 0.4cm of c97] (c9722) {};
+	\node[coordinate,right= 0.8cm of c97] (c154) {};
+	
+	\node[coordinate,right= 1.1cm of c54] (c1804) {};
+	\node[coordinate,below= 1.3cm of c1804] (c1824) {};
+	\node[coordinate,right= 0.55cm of c1824] (c1834) {};
+	
+	%signs4	
+	\node[coordinate,right= 0.1cm of c97] (c1495) {};
+	\node[coordinate,right= 0.1cm of c1495] (c1496) {};
+	\node[coordinate,above= 0.1cm of c1496] (c1497) {};
+	\node[coordinate,above= 0.1cm of c1497] (c1498) {};
+	\node[coordinate,right= 0.1cm of c1497] (c167) {};
+	\node[coordinate,left= 0.1cm of c1497] (c168) {};
+	\node[coordinate,below= 0.1cm of c1495] (c177) {};	
+	\node[coordinate,below= 0.2cm of c167] (c178) {};
+	
+	%Ground4	
+	\node[coordinate,below= 0.4cm of c97, xshift=-0.6cm, yshift=0.1cm] (c64) {};
+	\node[coordinate,below= 0.1cm of c97] (c77) {};
+	\node[coordinate,left= 0.4cm of c77] (c78) {};
+	\node[coordinate,below= 0.2cm of c78] (c782) {};
+	\node[coordinate,below= 0.4cm of c77, xshift=-0.2cm, yshift=0.2cm] (c84) {};	
+
+    \node[coordinate,below= 1.8cm of c15] (cfix) {};
+    
+    \node[dspsquare, below= 0.5cm of c9722,xshift=0.15cm,minimum height=1.5cm,,text height=2.5em,minimum width=1.8cm]       (c20) {\footnotesize $\alpha$ \\\footnotesize Comparator \\\footnotesize Network};
+    
+    \node[coordinate,right= 1.45cm of c20] (c21) {};
+    \node[coordinate,right= 0.8cm of c20, yshift=0.1cm] (c212) {};
+    \node[coordinate,right= 0.55cm of c20, yshift=-0.1cm] (c213) {};
+    \node[coordinate,above= 1.2cm of c21] (c23) {};
+
+    %dashed box
+	\node[coordinate,right= 1.6cm of c5,yshift=0.6cm] (c30) {};
+	\node[coordinate,right= 1.9cm of c30] (c302) {};
+	\node[coordinate,below= 5.1cm of c30] (c303) {};
+	\node[coordinate,below= 5.1cm of c302] (c304) {};
+	\node[coordinate,right= 1.9cm of c303] (c305) {};    
+
+
+%%MMSE block
+	\node[dspsquare,right= 0.8cm of cfix,minimum height=4.8cm,text height=2em,minimum width=1.8cm] (c10) {\footnotesize LRA-MMSE \\\footnotesize Detector};
+	
+	\node[coordinate,right= 0.8cm of c15] (c11) {};
+	\node[coordinate,right= 0.8cm of c152] (c112) {};
+    \node[coordinate,right= 0.8cm of c153] (c113) {};
+    \node[coordinate,right= 0.8cm of c154] (c114) {};
+    
+    \node[coordinate,right= 2.6cm of c15] (c12) {};
+    \node[coordinate,below= 2cm of c12] (c122) {};
+	\node[coordinate,right= 1cm of c122] (c13) {};
+
+	
+%Connections	
+	\draw[thick] (c0) -- node[] {} (c2);
+	\draw[thick] (c00) -- node[] {} (c22);
+	\draw [thick] (c2) \antenna;
+	\draw [thick] (c22) \antenna;
+	\draw [thick] (c3) \antenna;
+	\draw [thick] (c32) \antenna;
+
+	\draw[dspconn] (c3) -- node[] {} (c5);
+	\draw node at (3.7,0) {\tiny \textbullet};
+	\draw node at (3.7,-2.83) {\tiny \textbullet};
+	\draw[thick] (c4) -- node[] {} (c42);
+	\draw[dspconn] (c42) -- node[] {} (c52);
+	\draw[dspconn] (c32) -- node[] {} (c53);
+	\draw[thick] (c43) -- node[] {} (c44);
+	\draw[dspconn] (c44) -- node[] {} (c54);
+	
+	%Comp1
+	\draw[dspconn] (c5) -- node[midway,above] {} (c9);
+	\draw[thick] (c9) -- node[] {} (c92);
+	\draw[thick] (c92) -- node[] {} (c922);
+	\draw[thick] (c92) -- node[] {} (c15);
+	\draw[thick] (c922) -- node[] {} (c15);
+	\draw[thick] (c162) -- node[] {} (c16);
+	\draw[thick] (c142) -- node[] {} (c144);
+	\draw[thick] (c17) -- node[] {} (c172);
+	\draw[thick] (c6) -- node[midway,below] {} (c8);
+	\draw[dspconn] (c72) -- node[midway,below] {} (c7);
+	\draw[thick] (c72) -- node[midway,above] {} (c722);
+	\draw[thick] (c180) -- node[] {} (c182);
+	\draw[thick] (c182) -- (5.85,-0.8) arc (90:-90:0.15) {} (c183);
+	\draw[thick] (c183) -- node[] {} (c184);
+	\draw[dashed] (c184) -- node[] {} (c185);
+	\draw[thick] (c185) -- node[] {} (c186);
+	\draw[thick] (c186) -- (5.85,-2.7) arc (90:-90:0.15) {} (c187);
+	\draw[thick] (c187) -- node[] {} (c188);
+	\draw[thick] (c188) -- (5.85,-3.6) arc (90:-90:0.15) {} (c189);
+	\draw[thick] (c189) -- node[] {} (c19);
+	\draw[dspconn] (c19) -- node[] {} (c192);
+	\draw node at (5.85,0) {\tiny \textbullet};
+	%Comp2
+	\draw[dspconn] (c52) -- node[] {} (c93);
+	\draw[thick] (c93) -- node[] {} (c932);
+	\draw[thick] (c932) -- node[] {} (c9322);
+	\draw[thick] (c932) -- node[] {} (c152);
+	\draw[thick] (c9322) -- node[] {} (c152);
+	\draw[thick] (c164) -- node[] {} (c163);
+	\draw[thick] (c146) -- node[] {} (c148);
+	\draw[thick] (c174) -- node[] {} (c173);
+	\draw[thick] (c62) -- node[midway,below] {} (c82);
+	\draw[dspconn] (c74) -- node[midway,below] {} (c73);
+	\draw[thick] (c74) -- node[midway,above] {} (c742);
+    \draw[thick] (c1802) -- node[] {} (c1822);
+    \draw[dashed] (c1822) -- node[] {} (c1832);
+    \draw[thick] (c1832) -- node[] {} (c1842);
+    \draw[thick] (c1842) -- (6.15,-2.7) arc (90:-90:0.15) {} (c1852);
+    \draw[thick] (c1852) -- node[] {} (c1862);
+    \draw[thick] (c1862) -- (6.15,-3.6) arc (90:-90:0.15) {} (c1872);
+    \draw[thick] (c1872) -- node[] {} (c1882);
+    \draw[dspconn] (c1882) -- node[] {} (c1892);
+    \draw node at (6.15,-0.93) {\tiny \textbullet};
+	%Comp3
+	\draw[dspconn] (c53) -- node[] {} (c95);
+	\draw[thick] (c95) -- node[] {} (c952);
+	\draw[thick] (c952) -- node[] {} (c9522);
+	\draw[thick] (c952) -- node[] {} (c153);
+	\draw[thick] (c9522) -- node[] {} (c153);
+	\draw[thick] (c166) -- node[] {} (c165);
+	\draw[thick] (c1492) -- node[] {} (c1494);
+	\draw[thick] (c176) -- node[] {} (c175);
+	\draw[thick] (c63) -- node[midway,below] {} (c83);
+	\draw[dspconn] (c76) -- node[midway,below] {} (c75);
+	\draw[thick] (c76) -- node[midway,above] {} (c762);
+    \draw[thick] (c1803) -- node[] {} (c1823);
+    \draw[thick] (c1823) -- (6.45,-3.6) arc (90:-90:0.15) {} (c1833);
+    \draw[thick] (c1833) -- node[] {} (c1843);
+    \draw[dspconn] (c1843) -- node[] {} (c1853);
+    \draw node at (6.45,-2.83) {\tiny \textbullet};
+	%Comp4
+	\draw[dspconn] (c54) -- node[] {} (c97);
+	\draw[thick] (c97) -- node[] {} (c972);
+	\draw[thick] (c972) -- node[] {} (c9722);
+	\draw[thick] (c972) -- node[] {} (c154);
+	\draw[thick] (c9722) -- node[] {} (c154);
+	\draw[thick] (c168) -- node[] {} (c167);
+	\draw[thick] (c1496) -- node[] {} (c1498);
+	\draw[thick] (c178) -- node[] {} (c177);
+	\draw[thick] (c64) -- node[midway,below] {} (c84);
+	\draw[dspconn] (c78) -- node[midway,below] {} (c77);
+	\draw[thick] (c78) -- node[midway,above] {} (c782);
+	\draw[thick] (c1804) -- node[] {} (c1824);
+	\draw[dspconn] (c1824) -- node[] {} (c1834);
+	\draw node at (6.75,-3.75) {\tiny \textbullet};
+	
+	%Comparator Network
+	\draw[thick] (c20) -- node[midway,below] {\footnotesize $\alpha$} (c21);
+	\draw[dspconn] (c21) -- node[] {} (c23);
+	\draw[thick] (c212) -- node[] {} (c213);
+	
+	\draw[dspconn] (c15) -- node[midway,above] {} (c11);
+	\draw[dspconn] (c152) -- node[midway,above] {} (c112);
+	\draw[dspconn] (c153) -- node[midway,above] {} (c113);
+	\draw[dspconn] (c154) -- node[midway,above] {} (c114);
+
+	\draw[dspconn] (c122) -- node[midway,above] {\footnotesize $\hat{x}$}  (c13);
+	
+	%dashed box
+	\draw[dashed] (c30) -- node[midway,above] {\footnotesize 1-bit ADC's} (c302);
+	\draw[dashed] (c30) -- node[] {} (c303);
+	\draw[dashed] (c302) -- node[] {} (c304);
+	\draw[dashed] (c303) -- node[] {} (c305);
+
+	\end{tikzpicture}
+	
+	
+	

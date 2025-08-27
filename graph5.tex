@@ -1,0 +1,60 @@
+% This file was created by matlab2tikz.
+%
+%The latest updates can be retrieved from
+%  http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz-matlab2tikz
+%where you can also make suggestions and rate matlab2tikz.
+%
+\begin{tikzpicture}
+
+\begin{axis}[%
+width=1.4in,
+height=3.566in,
+at={(0.758in,0.481in)},
+scale only axis,
+point meta min=1.84415285369569e-07,
+point meta max=0.364916830119167,
+axis on top,
+xmin=0.5,
+xmax=10.5,
+xlabel style={font=\color{white!15!black}},
+xlabel={Índice of Antenna},
+y dir=reverse,
+ymin=0.5,
+ymax=10.5,
+ylabel style={font=\color{white!15!black}},
+ylabel={Índice of Antenna},
+axis background/.style={fill=white},
+title style={font=\bfseries},
+title={Matrix \( C_{\eta_{\text{eff}}_R} \)},
+colormap/jet,
+colorbar
+]
+\addplot [forget plot] graphics [xmin=0.5, xmax=10.5, ymin=0.5, ymax=10.5] {graph5-1.png};
+\end{axis}
+
+\begin{axis}[%
+width=1.4in,
+height=3.566in,
+at={(3.327in,0.481in)},
+scale only axis,
+point meta min=0,
+point meta max=0.363698378443197,
+axis on top,
+xmin=0.5,
+xmax=10.5,
+xlabel style={font=\color{white!15!black}},
+xlabel={Índice of Antenna},
+y dir=reverse,
+ymin=0.5,
+ymax=10.5,
+ylabel style={font=\color{white!15!black}},
+ylabel={Índice of Antenna},
+axis background/.style={fill=white},
+title style={font=\bfseries},
+title={Approach \( C_{\eta_{\text{eff}}_R} \) as identity escaled},
+colormap/jet,
+colorbar
+]
+\addplot [forget plot] graphics [xmin=0.5, xmax=10.5, ymin=0.5, ymax=10.5] {graph5-2.png};
+\end{axis}
+\end{tikzpicture}%

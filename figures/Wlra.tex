@@ -1,0 +1,49 @@
+\begin{tikzpicture}
+    \begin{semilogyaxis}[
+        width=\textwidth,
+        height=0.6\textwidth,
+        xlabel={SNR (dB)},
+        ylabel={BER},
+        grid=both,
+        minor grid style={dotted},
+        major grid style={solid, gray!50},
+        legend style={at={(0.5,-0.25)}, anchor=north, legend columns=2},  
+        legend cell align={left},
+        title={Performance of Detectors with 1-bit quantization},
+        title style={font=\bfseries},
+        ticklabel style={font=\small},
+        label style={font=\small},
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    ]
+
+    % LRA MMSE Detector with 1-bit quantization ADCs and comparator networks
+    \addplot[blue, thick, mark=*] coordinates {
+ (-10,	0.216990500000000)
+ (-8,	0.167988000000000)
+ (-6,	0.120192583333333)
+ (-4	0.0781673333333333)
+ (-2	0.0458708333333333)
+ (0	0.0245639166666667)
+ (2	0.0122371666666667)
+ (4	0.00599791666666667)
+ (6	0.00305100000000000)
+ (8	0.00166675000000000)
+ (10,	0.000991750000000000)
+ (12,	0.000689916666666667)
+ (14,	0.000534916666666667)
+ (16,	0.000462583333333333)
+ (18,	0.000425416666666667)
+ (20,	0.000398500000000000)
+ (22,	0.000392333333333333)
+ (24,	0.000385750000000000
+ (26,	0.000374750000000000
+ (28,	0.000360416666666667
+ (30,	0.000355333333333333
+    };
+    \addlegendentry{MMSE Detector with 1-bit quantization  \eqref{eqn:W_MMSE_1bit}}
+
+
+    \addlegendentry{Zero Forcing 1-bit}
+
+    \end{semilogyaxis}
+\end{tikzpicture}

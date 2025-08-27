@@ -1,0 +1,318 @@
+\usetikzlibrary{positioning,calc}
+
+% defining custom colors
+\definecolor{mycolor1}{rgb}{0.00000,1.00000,1.00000}%
+\definecolor{mycolor2}{rgb}{1.00000,0.00000,1.00000}%
+\definecolor{mycolor3}{rgb}{0.83,0.69,0.22}%
+
+\pgfplotsset{every axis label/.append style={font=\footnotesize},
+every tick label/.append style={font=\footnotesize}
+}
+
+% Add a (a) below x-axis
+%\pgfplotsset{
+    %every axis/.append style={
+        %extra description/.code={
+            %\node at (0.5,-0.3) {(a)};
+        %},
+    %},
+%}
+
+\begin{tikzpicture}[font=\footnotesize] 
+
+\begin{axis}[%
+%width=3.45in,
+%height=2.25in,
+width=0.6\columnwidth,%5.63489583333333in,
+height=0.5\columnwidth,%4.16838541666667in,
+scale only axis,
+ymode=log,
+xmin  = -10, 
+xmax  = 30,
+xlabel= {SNR [dB]},
+xmajorgrids,
+ymin=0,
+ymax=4,
+ylabel={MSE},
+ymajorgrids,
+%legend entries={QPSK, $M_{\text{Rx}}=M_{\text{Tx}} = 3$,                $M_{\text{Rx}}=M_{\text{Tx}} = 2$},
+legend entries={Proposed optimal MMSE ACE, Proposed MMSE, Proposed MMSE ACE iter},
+legend style={at={(0,0)},anchor=south  west,draw=black,fill=white,legend cell align=left,font=\tiny}
+]
+%thick
+\addlegendimage{smooth,color=black,densely dotted, line width=0.75pt, mark=none,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}}
+\addlegendimage{smooth,color=black, densely dashed, line width=0.75pt, mark=none,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}}
+\addlegendimage{smooth,color=black, line width=0.75pt, mark=none, 
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}}
+
+
+% MMSE WSA
+\addplot+[color=black, densely dashed, every mark/.append style={solid, fill=gray!20}, mark=none, mark repeat=1, line width=1.2pt]
+  table[row sep=crcr]{%
+-10	3.07886765860167\\
+-8	2.74870625327903\\
+-6	2.3875276432273\\
+-4	2.02410970298157\\
+-2	1.68677780504581\\
+0	1.39571490380437\\
+2	1.15960653601435\\
+4	0.977061318014024\\
+6	0.840595901065506\\
+8	0.740592529287092\\
+10	0.667883797854935\\
+12	0.61490135871385\\
+14	0.575885392656525\\
+16	0.54665558257604\\
+18	0.524258663822735\\
+20	0.506639068034827\\
+22	0.492380288502948\\
+24	0.480513843677611\\
+26	0.470374987171334\\
+28	0.461495989844151\\
+30	0.453541351259283\\
+};
+
+
+% optimal MMSE ACE
+\addplot+[densely dotted, color=black, every mark/.append style={solid, fill=gray!20}, mark=none, mark repeat=1, line width=1.2pt]
+  table[row sep=crcr]{%
+-10	3.07886774899732\\
+-8	2.74870643961997\\
+-6	2.38751535807813\\
+-4	2.02353929743657\\
+-2	1.68078340872671\\
+0		1.3692880613607\\
+2		1.09010294496548\\
+4		0.844963068014536\\
+6		0.63699186382443\\
+8		0.467401287265811\\
+10	0.334178766937517\\
+12	0.232961442590247\\
+14	0.15855351773062\\
+16	0.105681731184271\\
+18	0.0692803286455039\\
+20	0.0448588445722445\\
+22	0.0287927724039814\\
+24	0.018370698294079\\
+26	0.0116746751240535\\
+28	0.00740013095808659\\
+30	0.0046828345528629\\
+};
+
+
+% iter =1
+\addplot+[solid, color=mycolor1, every mark/.append style={solid, fill=gray!20}, mark=+, mark repeat=1, line width=1.2pt]
+  table[row sep=crcr]{%
+-10	3.07899221864226\\
+-8	2.74886380109699\\
+-6	2.38770310007477\\
+-4	2.02382470381733\\
+-2	1.68238855047986\\
+0	1.37781660566879\\
+2	1.11717915971781\\
+4	0.904049800444725\\
+6	0.737524282498896\\
+8	0.612229564792859\\
+10	0.520291158441608\\
+12	0.453653183951138\\
+14	0.405410414206038\\
+16	0.370199755202797\\
+18	0.34411964413139\\
+20	0.324418112472847\\
+22	0.309176376602929\\
+24	0.297064795478188\\
+26	0.287170102412774\\
+28	0.278872295851695\\
+30	0.271745830375741\\
+};
+
+
+% iter =5
+\addplot+[solid, color=mycolor2, every mark/.append style={solid, fill=gray!20}, mark=o, mark repeat=1, line width=1.2pt]
+  table[row sep=crcr]{%
+-10	3.08158256450448\\
+-8	2.75139090085769\\
+-6	2.38981145358409\\
+-4	2.02522331145133\\
+-2	1.68202954185267\\
+0	1.37057620347986\\
+2	1.09288970906614\\
+4	0.852611706756857\\
+6	0.654235685413295\\
+8	0.498524614198053\\
+10	0.381462850391455\\
+12	0.296123323870101\\
+14	0.234986175102461\\
+16	0.191431783931453\\
+18	0.160287249139915\\
+20	0.137810814696198\\
+22	0.121371776014128\\
+24	0.109144592064684\\
+26	0.0998676834516512\\
+28	0.0926406880602928\\
+30	0.0868628085396464\\
+};
+
+
+% iter =10
+\addplot+[solid, color=mycolor3, every mark/.append style={solid, fill=gray!20}, mark=square, mark repeat=1, line width=1.2pt]
+  table[row sep=crcr]{%
+-10	3.07396726733119\\
+-8	2.74271760747485\\
+-6	2.38083648721445\\
+-4	2.01680363856226\\
+-2	1.6745759073307\\
+0	1.36378114411913\\
+2	1.08542825471252\\
+4	0.841983241002655\\
+6	0.637528473298897\\
+8	0.473812963514114\\
+10	0.348588191928755\\
+12	0.256317953843306\\
+14	0.190120480761432\\
+16	0.143339536209935\\
+18	0.110458634204006\\
+20	0.0873015965106381\\
+22	0.0708597472294657\\
+24	0.0590537264111142\\
+26	0.0504618690819982\\
+28	0.0440999077645733\\
+30	0.0392731498537697\\
+};
+
+
+% iter =20
+\addplot+[solid, color=green, every mark/.append style={solid, fill=gray!20}, mark=triangle, mark repeat=1, line width=1.2pt]
+  table[row sep=crcr]{%
+-10	3.07840889576308\\
+-8	2.74781981728417\\
+-6	2.38618272373578\\
+-4	2.02191675155495\\
+-2	1.67920509385751\\
+0	1.36801653099621\\
+2	1.08914840224364\\
+4	0.844394919240172\\
+6	0.637047382762364\\
+8	0.468705199998782\\
+10	0.33780275169408\\
+12	0.23995859027839\\
+14	0.169199734265523\\
+16	0.119334976291466\\
+18	0.0848093878985274\\
+20	0.0611051164455909\\
+22	0.0448527653369321\\
+24	0.0336664435914029\\
+26	0.025902503202047\\
+28	0.0204647814642319\\
+30	0.0166242218213996\\
+};
+
+% iter =30
+\addplot+[solid, color=blue, every mark/.append style={solid, fill=gray!20}, mark=diamond, mark repeat=1, line width=1.2pt]
+  table[row sep=crcr]{%
+-10	3.08055716685884\\
+-8	2.75061560773709\\
+-6	2.38947363900008\\
+-4	2.02533850438636\\
+-2	1.68232794783138\\
+0	1.37055040031124\\
+2	1.0911065224917\\
+4	0.845779432543297\\
+6	0.637746664909313\\
+8	0.468341817943835\\
+10	0.335839352399296\\
+12	0.23608806102406\\
+14	0.163642950550138\\
+16	0.11263025779635\\
+18	0.0775576958456123\\
+20	0.0537919899427013\\
+22	0.0377789147307339\\
+24	0.0269897208519491\\
+26	0.0196924665290327\\
+28	0.0147089221556763\\
+30	0.0112847444757342\\
+};
+
+
+% iter =50
+\addplot+[solid, color=red, every mark/.append style={solid, fill=gray!20}, mark=pentagon, mark repeat=1, line width=1.2pt]
+  table[row sep=crcr]{%
+-10		3.07721389048292\\
+-8		2.74616516524297\\
+-6		2.38427434617207\\
+-4		2.02027198470594\\
+-2		1.67857042686089\\
+0			1.36873712338525\\
+2			1.09081590393976\\
+4			0.846434999823125\\
+6			0.6388466890294\\
+8			0.469251524076948\\
+10		0.335909343505416\\
+12		0.234927833572035\\
+14		0.161170958115946\\
+16		0.109119771529828\\
+18		0.0734789649070516\\
+20		0.0495931952037132\\
+22		0.0337789338982738\\
+24		0.0233188799503337\\
+26		0.0163796387538364\\
+28		0.0117278327061914\\
+30		0.00857159301680194\\
+};
+%
+
+
+\addplot[color=mycolor1,solid, mark=+,line width=0.75pt,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}]
+  table[row sep=crcr]{%
+	1 50\\
+};\label{iterC1}
+
+\addplot[color=mycolor2,solid,mark=o,line width=0.75pt,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}]
+  table[row sep=crcr]{%
+	1 50\\
+};\label{iterC2}
+
+\addplot[color=mycolor3,solid,mark=square,line width=0.75pt,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}]
+  table[row sep=crcr]{%
+	1 50\\
+};\label{iterC3}
+
+\addplot[color=green,solid,mark=triangle,line width=0.75pt,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}]
+  table[row sep=crcr]{%
+	1 50\\
+};\label{iterC4}
+
+\addplot[color=blue,solid,mark=diamond,line width=0.75pt,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}]
+  table[row sep=crcr]{%
+	1 50\\
+};\label{iterC5}
+
+\addplot[color=red,solid,mark=pentagon,line width=0.75pt,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}]
+  table[row sep=crcr]{%
+	1 50\\
+};\label{iterC6}
+
+\node [draw,fill=white,font=\tiny,anchor=south west] at (axis cs: -10,0.015) {
+\setlength{\tabcolsep}{0.4mm}
+\renewcommand{\arraystretch}{.8}
+\begin{tabular}{l l}
+\ref{iterC1} & { $i_{\text{max}}=1$}\\
+\ref{iterC2} & { $i_{\text{max}}=5$}\\
+\ref{iterC3} & { $i_{\text{max}}=10$}\\
+\ref{iterC4} & { $i_{\text{max}}=20$}\\
+\ref{iterC5} & { $i_{\text{max}}=30$}\\
+\ref{iterC6} & { $i_{\text{max}}=50$}\\
+\end{tabular}
+};
+
+\end{axis}
+
+\end{tikzpicture}%

@@ -1,0 +1,105 @@
+\begin{tikzpicture}
+    \begin{semilogyaxis}[
+        width=\textwidth,
+        height=0.6\textwidth,
+        xlabel={SNR (dB)},
+        ylabel={BER},
+        grid=both,
+        minor grid style={dotted},
+        major grid style={solid, gray!50},
+        legend style={at={(0.5,-0.25)}, anchor=north, legend columns=2},  
+        legend cell align={left},
+        title={Performance LRA-MMSE with comparator network, $N_r = 4$},
+        title style={font=\bfseries},
+        ticklabel style={font=\small},
+        label style={font=\small},
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    ]
+    %%%%%%%%%%%%%%Full
+    \addplot[blue, thick, mark=*] table {
+        -10 0.287464
+        -8  0.245254
+        -6  0.2000635
+        -4  0.155216
+        -2  0.1124725
+         0  0.0747775
+         2  0.046783
+         4  0.027021
+         6  0.01514
+         8  0.008339
+        10  0.004893
+        12  0.003202
+        14  0.0023525
+        16  0.0018145
+        18  0.001318
+        20  0.0010965
+    };
+    \addlegendentry{Full ($\alpha_\textsubscript{full}=28$) \eqref{short_full}};
+
+    %%%%%%%%%%%%%% Random
+    \addplot[violet, thick, mark=*] table {
+        -10 0.28826
+        -8  0.246382
+        -6  0.2020135
+        -4  0.1570575
+        -2  0.1154235
+         0  0.0791215
+         2  0.051444
+         4  0.031782
+         6  0.0191645
+         8  0.011549
+        10  0.007168
+        12  0.004576
+        14  0.0031535
+        16  0.002371
+        18  0.0018475
+        20  0.001535
+    };
+    \addlegendentry{Random ($\alpha_\textsubscript{partial}=8$) \eqref{short_random}};
+
+    %%%%%%%%%%%%%% Without comparator network
+    \addplot[cyan, thick, mark=*] table {
+        -10 0.3133305
+        -8  0.2759285
+        -6  0.2362275
+        -4  0.1968195
+        -2  0.159078
+         0  0.125793
+         2  0.099012
+         4  0.078537
+         6  0.063415
+         8  0.051967
+        10  0.0450855
+        12  0.0405675
+        14  0.036887
+        16  0.0339805
+        18  0.0325315
+        20  0.0318385
+    };
+    \addlegendentry{Without comparator \ref{without}};
+
+    %%%%%%%%%%%%%% SINR
+    \addplot[purple, thick, mark=*] table {
+        -10 0.2985125
+        -8  0.2590565
+        -6  0.21702
+        -4  0.174451
+        -2  0.1341415
+         0  0.0982405
+         2  0.0695415
+         4  0.0476005
+         6  0.031098
+         8  0.0201895
+        10  0.0133005
+        12  0.009339
+        14  0.006803
+        16  0.0050705
+        18  0.0039745
+        20  0.00361
+    };
+    \addlegendentry{SINR Algorithm \ref{alg:SINR} ($\alpha_\textsubscript{partial}= 8$)};
+
+    \end{semilogyaxis}
+\end{tikzpicture}
+
+    

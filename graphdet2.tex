@@ -1,0 +1,183 @@
+% This file was created by matlab2tikz.
+%
+%The latest updates can be retrieved from
+%  http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz-matlab2tikz
+%where you can also make suggestions and rate matlab2tikz.
+%
+\definecolor{mycolor1}{rgb}{1.00000,0.00000,1.00000}%
+\definecolor{mycolor2}{rgb}{0.00000,1.00000,1.00000}%
+%
+\begin{tikzpicture}
+
+\begin{axis}[%
+width=4.521in,
+height=3.566in,
+at={(0.758in,0.481in)},
+scale only axis,
+xmin=-10,
+xmax=20,
+xlabel style={font=\color{white!15!black}},
+xlabel={SNR (dB)},
+ymode=log,
+ymin=1e-05,
+ymax=0.01,
+yminorticks=true,
+ylabel style={font=\color{white!15!black}},
+ylabel={BER},
+axis background/.style={fill=white},
+title style={font=\bfseries},
+title={BER vs. SNR for Different Detectors},
+xmajorgrids,
+ymajorgrids,
+yminorgrids,
+legend style={legend cell align=left, align=left, draw=white!15!black}
+]
+\addplot [color=red, line width=1.5pt, mark=o, mark options={solid, red}]
+  table[row sep=crcr]{%
+-10	0\\
+-8	0\\
+-6	0\\
+-4	0\\
+-2	0\\
+0	0\\
+2	0\\
+4	0\\
+6	0\\
+8	0\\
+10	0\\
+12	0\\
+14	0\\
+16	0\\
+18	0\\
+20	0\\
+};
+\addlegendentry{LRA-MMSE 1-bit (Random)}
+
+\addplot [color=blue, line width=1.5pt]
+  table[row sep=crcr]{%
+-10	0.00308\\
+-8	0.00283\\
+-6	0.00221\\
+-4	0.00165\\
+-2	0.00131\\
+0	0.00086\\
+2	0.00054\\
+4	0.00025\\
+6	0.00012\\
+8	5e-05\\
+10	3e-05\\
+12	1e-05\\
+14	0\\
+16	0\\
+18	0\\
+20	0\\
+};
+\addlegendentry{LRA-MMSE 1-bit (Fully Connected)}
+
+\addplot [color=mycolor1, line width=1.5pt]
+  table[row sep=crcr]{%
+-10	0\\
+-8	0\\
+-6	0\\
+-4	0\\
+-2	0\\
+0	0\\
+2	0\\
+4	0\\
+6	0\\
+8	0\\
+10	0\\
+12	0\\
+14	0\\
+16	0\\
+18	0\\
+20	0\\
+};
+\addlegendentry{MMSE without comparator network}
+
+\addplot [color=green, line width=1.5pt]
+  table[row sep=crcr]{%
+-10	0\\
+-8	0\\
+-6	0\\
+-4	0\\
+-2	0\\
+0	0\\
+2	0\\
+4	0\\
+6	0\\
+8	0\\
+10	0\\
+12	0\\
+14	0\\
+16	0\\
+18	0\\
+20	0\\
+};
+\addlegendentry{LMMSE Detector}
+
+\addplot [color=black, line width=1.5pt]
+  table[row sep=crcr]{%
+-10	0.00316\\
+-8	0.0028\\
+-6	0.00227\\
+-4	0.00187\\
+-2	0.00139\\
+0	0.00096\\
+2	0.00069\\
+4	0.00032\\
+6	0.00015\\
+8	7e-05\\
+10	5e-05\\
+12	1e-05\\
+14	0\\
+16	3e-05\\
+18	1e-05\\
+20	0\\
+};
+\addlegendentry{Greedy}
+
+\addplot [color=blue, line width=1.5pt, mark=o, mark options={solid, blue}]
+  table[row sep=crcr]{%
+-10	0\\
+-8	0\\
+-6	0\\
+-4	0\\
+-2	0\\
+0	0\\
+2	0\\
+4	0\\
+6	0\\
+8	0\\
+10	0\\
+12	0\\
+14	0\\
+16	0\\
+18	0\\
+20	0\\
+};
+\addlegendentry{Optimized}
+
+\addplot [color=mycolor2, line width=1.5pt, mark=o, mark options={solid, mycolor2}]
+  table[row sep=crcr]{%
+-10	0.00315\\
+-8	0.00273\\
+-6	0.00248\\
+-4	0.00189\\
+-2	0.00155\\
+0	0.00109\\
+2	0.00071\\
+4	0.00036\\
+6	0.00017\\
+8	6e-05\\
+10	3e-05\\
+12	3e-05\\
+14	1e-05\\
+16	0\\
+18	0\\
+20	0\\
+};
+\addlegendentry{SINR}
+
+\end{axis}
+\end{tikzpicture}%

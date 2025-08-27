@@ -1,0 +1,73 @@
+\subsubsection{Joint MMDDT ZF}
+\label{jointMMDDTZF}
+An approximate solution for the problem in \eqref{eq:convex2}  can be obtained with a lower computational complexity considering that spatial ZF precoding is employed and that the convex optimization problem is solved separately per user and dimension for a given positive scalar value of $\gamma$ and scaling due to the total power constraint as the final step. The conventional spatial ZF  precoding matrix \cite{SpencerHaardt_2004} is defined as  ${\boldsymbol{P}}_{\text{sp}}=
+     c_{\text{zf}}{\boldsymbol{P}}_{\text{zf}}
+     \quad \textrm{with} \quad
+     {\boldsymbol{P}}_{\text{zf}} = {\boldsymbol{H}}^{{H}}\left ( {\boldsymbol{H}}{\boldsymbol{H}}^{{H}} \right )^{-1}$, 
+where the ZF scaling factor is expressed  as $c_{\text{zf}}^{2} =  \left (  N_{\text{u}}/ \mathrm{trace} \left (  \left ( {\boldsymbol{H}}{\boldsymbol{H}}^{{H}} \right )^{-1} \right )  \right )$. The optimization problem per user and dimension for a given minimum distance $\gamma$, like considered as a  quality of service constraint in \cite{Viveros_ssp},  can be expressed as a convex quadratic program  given by
+%\begin{align}
+%c_{\text{zf}} =  \left (  N_{\text{u}}/ \mathrm{trace} \left (  \left ( {\boldsymbol{H}}{\boldsymbol{H}}^{\text{H}} \right )^{-1} \right )  \right )^{\frac{1}{2}} \text{,}
+%\end{align}
+\begin{equation}
+\label{eq:convex3}
+\begin{aligned}
+& \mathrm{minimize}_{\boldsymbol{r}_{\textrm{zf}_{{k\mathcal{R}/\mathcal{J}}}}}
+& &  (\boldsymbol{W}{\boldsymbol{r}}_{\text{zf}_{k\mathcal{R}/\mathcal{J}}})^{{T}}(\boldsymbol{W}{\boldsymbol{r}}_{\text{zf}_{k\mathcal{R}/\mathcal{J}}})\\
+& \text{subject to:}
+& & \boldsymbol{B}_{k}\boldsymbol{r}_{\text{zf}_{k\mathcal{R}/\mathcal{J}}} \preceq  -\gamma \boldsymbol{a} \text{,}
+%&&&  \boldsymbol{a}^{\text{T}}  %\boldsymbol{r}_{k}  \leq 
+% -\gamma
+%\frac{E_{0}}{2N_{\text{u}}}
+%&&& \left ( \boldsymbol{D}\boldsymbol{r}_{\text{k}} \right )^{\text{T}}\left ( \boldsymbol{D}\boldsymbol{r}_{\text{k}} \right ) \leq \delta {E_{0}}'  
+\end{aligned}
+\end{equation}
+%where 
+%\begin{align*}
+%\label{eq:convexPar}
+%\boldsymbol{B}_{{k}} &= -\beta \left ( %\boldsymbol{C}_{{k}}\boldsymbol{V}\boldsymb%ol{U} \right)\\
+%\boldsymbol{C}_{{k}} &=\textrm{diag}\left ( % \boldsymbol{c}_{\text{out}_{{k\mathcal{R}/%\mathcal{J}}}}  \right )\\ 
+%\boldsymbol{a}  &= \left [ %\boldsymbol{1}_{M_\mathrm{Rx}N+1 \times 1} %\right] \text{,}
+%& \beta \boldsymbol{I} &=& \boldsymbol{H}{\boldsymbol{P}}_{\text{sp}}\text{.}
+%\end{align*}
+where $\boldsymbol{B}_{{k}} = -\beta \left ( \boldsymbol{C}_{{k}}\boldsymbol{V}\boldsymbol{U} \right)$, $\boldsymbol{C}_{{k}} =\textrm{diag}\left (  \boldsymbol{c}_{\text{out}_{{k\mathcal{R}/\mathcal{J}}}}  \right )$ and $\boldsymbol{a}  = \left [ \boldsymbol{1}_{M_\mathrm{Rx}N+1 \times 1} \right]$.  In \eqref{eq:convex3} $\beta$ acts as an effective channel gain that results from the channel and the ZF precoding $\beta \boldsymbol{I} = \boldsymbol{H}{\boldsymbol{P}}_{\text{sp}}$. The subscript $\mathcal{R}/\mathcal{J}$ denotes that the problem is solved separately for the in-phase and quadrature component of the signal and the corresponding complex representation is denoted by $\boldsymbol{r}_{\textrm{zf}_{k}} = \boldsymbol{r}_{\text{zf}_{\text{k}{\mathcal{R}}}} + j \boldsymbol{r}_{\text{zf}_{\text{k}{\mathcal{J}}}}$. The total transmit energy considering the temporal and spatial precoding can be computed as ${E_{\textrm{Tx}}} = \textrm{trace}\left (   \boldsymbol{P}_{\text{sp}}\boldsymbol{R}_{\textrm{x}_{\textrm{Tx}}}\boldsymbol{R}_{\textrm{x}_{\textrm{Tx}}}^{\textrm{H}}\boldsymbol{P}_{\text{sp}}^{\textrm{H}}  \right )$, where  the matrix $\boldsymbol{R}_{\textrm{x}_{\textrm{Tx}}}$ is given by $\boldsymbol{R}_{\textrm{x}_{\textrm{Tx}}} = \left [ (\boldsymbol{G}^{\text{T}}_{{\text{Tx}}}\boldsymbol{U}\boldsymbol{r}_{\textrm{zf}_1})^{\text{T}};(\boldsymbol{G}^{\text{T}}_{{\text{Tx}}}\boldsymbol{U}\boldsymbol{r}_{\textrm{zf}_2})^{\text{T}}; \cdots ; (\boldsymbol{G}^{\text{T}}_{{\text{Tx}}}\boldsymbol{U}\boldsymbol{r}_{\textrm{zf}_{N_{\text{u}}}})^{\text{T}} \right ]$.
+%\begin{equation}
+%%\begin{aling}
+%{E_{\textrm{Tx}}} = \textrm{trace}\left (   \boldsymbol{P}_{\text{sp}}\boldsymbol{R}_{\textrm{x}_{\textrm{Tx}}}\boldsymbol{R}_{\textrm{x}_{\textrm{Tx}}}^{\textrm{H}}\boldsymbol{P}_{\text{sp}}^{\textrm{H}}  \right ) \text{.}
+%%\end{aling}
+%\label{eq_Etx}
+%\end{equation}
+%where  the matrix $\boldsymbol{R}_{\textrm{x}_{\textrm{Tx}}}$ is given by
+%\begin{equation}
+%\begin{aligned}
+%\boldsymbol{R}_{\textrm{x}_{\textrm{Tx}}} = \left [ (\boldsymbol{G}^{\text{T}}_{{\text{Tx}}}\boldsymbol{U}\boldsymbol{r}_{\textrm{zf}_1})^{\text{T}};(\boldsymbol{G}^{\text{T}}_{{\text{Tx}}}\boldsymbol{U}\boldsymbol{r}_{\textrm{zf}_2})^{\text{T}}; \cdots ; (\boldsymbol{G}^{\text{T}}_{{\text{Tx}}}\boldsymbol{U}\boldsymbol{r}_{\textrm{zf}_{N_{\text{u}}}})^{\text{T}} \right ]\text{.}
+%\end{aligned}
+%\end{equation}
+%Stacking the optimal  vector $\boldsymbol{r}_{\textrm{zf}}$ for all the users and applying  a real-valued notation the vector $\boldsymbol{r}_{\textrm{zf}_{R}}$ can be defined as
+%\begin{equation}
+%\begin{aligned}
+%\boldsymbol{r}_{\textrm{zf}_{{R}}} = \left [ %\mathcal{R}\left \{ %\boldsymbol{r}_{\text{zf}_{\text{1}}}^T\right \},\mathcal{R}\left \{ \boldsymbol{r}_{\text{zf}_{\text{1}}}^T\right \}, \cdots, \mathcal{R}\left \{ \boldsymbol{r}_{\text{zf}_{N_{\text{u}}}}^T\right \},\mathcal{J}\left \{ \boldsymbol{r}_{\text{zf}_{\text{1}}}^T\right \},\mathcal{J}\left \{ \boldsymbol{r}_{\text{zf}_{\text{2}}}^T\right \},\cdots,\mathcal{J}\left \{ \boldsymbol{r}_{\text{zf}_{N_{\text{u}}}}^T\right \} \right ]^{\text{T}}\text{.}
+%\end{aligned}
+%\end{equation}
+%The desired precoding vector that fulfills the total power constraint with equality can be found via scaling the vector $\boldsymbol{r}_{\textrm{zf}_{R}}$. With this, the scaling factor is given by  $\alpha_{zf} = \sqrt{{E_{\textrm{Tx}}}/{E_{0}}}$ and the temporal precoding vector is given by $\boldsymbol{p}_{\textrm{x}_{\textrm{temp}_{R}}} = {\boldsymbol{r}_{\textrm{zf}_{R}}}/{\alpha_{\textrm{zf}}}$.
+%%\begin{aligned}
+%\begin{equation}
+%\boldsymbol{p}_{\textrm{x}_{\textrm{temp}_{R}}} = \frac{\boldsymbol{r}_{\textrm{zf}_{R}}}{\alpha_{\textrm{zf}}} \text{.}
+%\end{equation}
+%%\end{aligned}
+An appropriate temporal precoding matrix that fulfills the total energy constraint with equality can be found via scaling the  complex matrix  defined as $\boldsymbol{P}_{\textrm{x}_{\textrm{temp}}} = \frac{1}{\alpha_{zf}} \left [ \boldsymbol{r}_{\text{zf}_{\text{1}}}^T;\boldsymbol{r}_{\text{zf}_{\text{2}}}^T; \cdots ; \boldsymbol{r}_{\text{zf}_{N_{\text{u}}}}^T \right ]$\text{.}
+%\begin{equation}
+%\begin{aligned}
+%\boldsymbol{P}_{\textrm{x}_{\textrm{temp}}} = %\frac{1}{\alpha_{zf}} \left [ %\boldsymbol{r}_{\text{zf}_{\text{1}}}^T;\boldsymb%ol{r}_{\text{zf}_{\text{2}}}^T; \cdots ; %\boldsymbol{r}_{\text{zf}_{N_{\text{u}}}}^T %\right ]\text{.}
+%\end{aligned}
+%\end{equation} 
+Taking into account ${E_{\textrm{Tx}}}$ and the desired transmit energy ${E_{0}}$, the scaling factor is given by  $\alpha_{zf} = \sqrt{{E_{\textrm{Tx}}}/{E_{0}}}$.
+After defining the matrix $\boldsymbol{P}_{\textrm{x}_{\textrm{st}}} = \boldsymbol{P}_{\text{sp}}\boldsymbol{P}_{\textrm{x}_{\textrm{temp}}}$ it is   vectorized as $ \boldsymbol{p}_{\textrm{x}_{\textrm{stk}}} = \textrm{vec}(\boldsymbol{P}_{\textrm{x}_{\textrm{st}}}^{T})$.
+ %which serves as an approximation for the solution of \eqref{eq:convex2}  $\boldsymbol{p}_{\textrm{x}_{R_\text{joint}}}$,
+Finally, the corresponding real-valued notation  $\boldsymbol{p}_{\textrm{x}_{\textrm{stk}_R}}$  serves as an approximate solution for the problem in \eqref{eq:convex2}  such that $\boldsymbol{p}_{\textrm{x}_{\textrm{stk}_R}} \approx \boldsymbol{p}_{\textrm{x}_{R_\text{joint}}}$.
+
+%\begin{equation}
+%\begin{aligned}
+%\boldsymbol{p}_{\textrm{x}_{\textrm{stk}_R}} \approx \boldsymbol{p}_{\textrm{x}_{R}}
+%\end{aligned}
+%\end{equation} 
+

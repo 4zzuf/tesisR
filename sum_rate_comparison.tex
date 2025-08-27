@@ -1,0 +1,117 @@
+% This file was created by matlab2tikz.
+%
+%The latest updates can be retrieved from
+%  http://www.mathworks.com/matlabcentral/fileexchange/22022-matlab2tikz-matlab2tikz
+%where you can also make suggestions and rate matlab2tikz.
+%
+\definecolor{mycolor1}{rgb}{0.00000,1.00000,1.00000}%
+\definecolor{mycolor2}{rgb}{1.00000,0.00000,1.00000}%
+%
+\begin{tikzpicture}
+
+\begin{axis}[%
+width=4.521in,
+height=3.566in,
+at={(0.758in,0.481in)},
+scale only axis,
+xmin=-30,
+xmax=40,
+xlabel style={font=\color{white!15!black}},
+xlabel={SNR (dB)},
+ymin=0,
+ymax=16,
+ylabel style={font=\color{white!15!black}},
+ylabel={Sum Rate (bits/s/Hz)},
+axis background/.style={fill=white},
+title style={font=\bfseries},
+%title={Sum Rate Comparison vs. SNR},
+xmajorgrids,
+ymajorgrids,
+legend style={legend style={
+    at={(0.5,-0.2)},
+    anchor=north,
+    legend cell align=left,
+    align=left,
+    draw=white!15!black
+}}
+]
+\addplot [color=green, dashed, line width=2.0pt, mark=square, mark options={solid, green}]
+  table[row sep=crcr]{%
+-30	0.0432662647839999\\
+-20	0.412651524183822\\
+-10	2.84096035235017\\
+0	7.93544205676825\\
+10	10.0771888051386\\
+20	10.4654821115605\\
+30	10.4651301280721\\
+40	10.4869949472124\\
+};
+\addlegendentry{Greedy Search Sum Rate}
+
+\addplot [color=blue, line width=2.0pt, mark=o, mark options={solid, blue}]
+  table[row sep=crcr]{%
+-30	0.0472912786615848\\
+-20	0.447821919772242\\
+-10	3.08019269893457\\
+0	8.70975132567853\\
+10	11.4578380087861\\
+20	11.9579860090063\\
+30	12.0275563696267\\
+40	12.0404758012651\\
+};
+\addlegendentry{SINR Optimization Sum Rate}
+
+\addplot [color=red, line width=2.0pt, mark=x, mark options={solid, red}]
+  table[row sep=crcr]{%
+-30	0.04693063735216\\
+-20	0.444949049667989\\
+-10	3.07895782085528\\
+0	8.72952975474464\\
+10	11.3347382131522\\
+20	11.7836144147323\\
+30	11.8271542147757\\
+40	11.8378569439939\\
+};
+\addlegendentry{Random Comparator Network}
+
+\addplot [color=mycolor1, line width=2.0pt, mark=triangle, mark options={solid, mycolor1}]
+  table[row sep=crcr]{%
+-30	0.0485956650250227\\
+-20	0.461567926887557\\
+-10	3.16152971360003\\
+0	8.93937317136299\\
+10	11.9642517157522\\
+20	12.5584021412509\\
+30	12.6402290259866\\
+40	12.6260605574718\\
+};
+\addlegendentry{Optimized Comparator Network}
+
+\addplot [color=red, line width=2.0pt, mark=square, mark options={solid, red}]
+  table[row sep=crcr]{%
+-30	0.0552761110122251\\
+-20	0.523151181761691\\
+-10	3.6201008920542\\
+0	10.8740035723623\\
+10	14.5532450185059\\
+20	15.1541529463022\\
+30	15.2273120141064\\
+40	15.20966194707\\
+};
+\addlegendentry{Full Comparator Network}
+
+\addplot [color=black, line width=2.0pt, mark=triangle, mark options={solid, black}]
+  table[row sep=crcr]{%
+-30	0.042881689017145\\
+-20	0.406954428588698\\
+-10	2.81648969128391\\
+0	7.79892312249547\\
+10	9.87425219373623\\
+20	10.1907427337275\\
+30	10.2243515404729\\
+40	10.229942525131\\
+};
+\addlegendentry{Without Comparator Network}
+
+\end{axis}
+\end{tikzpicture}%

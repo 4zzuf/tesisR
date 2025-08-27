@@ -1,0 +1,109 @@
+\begin{tikzpicture}
+    \begin{semilogyaxis}[
+        width=\textwidth,
+        height=0.6\textwidth,
+        xlabel={SNR (dB)},
+        ylabel={BER},
+        grid=both,
+        minor grid style={dotted},
+        major grid style={solid, gray!50},
+        legend style={at={(0.5,-0.25)}, anchor=north, legend columns=2},  
+        legend cell align={left},
+        title={LRAMMSE with 1-bit quantization and comparator network},
+        title style={font=\bfseries},
+        ticklabel style={font=\small},
+        label style={font=\small},
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    ]
+
+
+% Plot 1: LMMSE
+% \addplot[blue, thick, mark=*] table{
+% -10	0.170770500000000
+% -8	0.118013000000000
+% -6	0.0715010000000000
+% -4	0.0353995000000000
+% -2	0.0135750000000000
+% 0	0.00359350000000000
+% 2	0.000625000000000000
+% 4	5.95000000000000e-05
+% 6	5.00000000000000e-07
+% 8	0
+% 10	0
+% 12	0
+% 14	0
+% 16	0
+% 18	0
+% 20	0
+% };
+% \addlegendentry{LMMSE}
+
+% Plot 2: FULL
+\addplot[red, thick, mark=square*] table {
+ -10	0.183113500000000
+-8	0.131647500000000
+-6	0.0833115000000000
+-4	0.0451630000000000
+-2	0.0201740000000000
+0	0.00724150000000000
+2	0.00197400000000000
+4	0.000419500000000000
+6	8.30000000000000e-05
+8	1.50000000000000e-05
+10	2.00000000000000e-06
+12	0
+14	5.00000000000000e-07
+16	0
+18	0
+20	0
+};
+\addlegendentry{FULL \eqref{short_full}}
+
+% Plot 3: RANDOM
+\addplot[blue, thick, mark=triangle*] table {
+-10	0.226127500000000
+-8	0.177915000000000
+-6	0.130354500000000
+-4	0.0885585000000000
+-2	0.0553145000000000
+0	0.0323665000000000
+2	0.0180710000000000
+4	0.00993100000000000
+6	0.00567200000000000
+8	0.00340700000000000
+10	0.00209050000000000
+12	0.00145100000000000
+14	0.00114450000000000
+16	0.000996000000000000
+18	0.000936000000000000
+20	0.000713500000000000
+};
+\addlegendentry{RANDOM \eqref{shortrandom}}
+
+% Plot 4: WITHOUT
+\addplot[magenta, thick, mark=diamond*] table {
+ -10	0.226127500000000
+-8	0.177915000000000
+-6	0.130354500000000
+-4	0.0885585000000000
+-2	0.0553145000000000
+0	0.0323665000000000
+2	0.0180710000000000
+4	0.00993100000000000
+6	0.00567200000000000
+8	0.00340700000000000
+10	0.00209050000000000
+12	0.00145100000000000
+14	0.00114450000000000
+16	0.000996000000000000
+18	0.000936000000000000
+20	0.000713500000000000
+};
+\addlegendentry{Without comparator network }
+
+    
+\end{semilogyaxis}
+\end{tikzpicture}
+  
+
+

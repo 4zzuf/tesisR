@@ -1,0 +1,184 @@
+\usetikzlibrary{positioning,calc}
+
+% defining custom colors
+\definecolor{mycolor1}{rgb}{0.00000,1.00000,1.00000}%
+\definecolor{mycolor2}{rgb}{1.00000,0.00000,1.00000}%
+\definecolor{mycolor3}{rgb}{0.83,0.69,0.22}%
+
+\pgfplotsset{every axis label/.append style={font=\footnotesize},
+every tick label/.append style={font=\footnotesize}
+}
+
+% Add a (a) below x-axis
+%\pgfplotsset{
+    %every axis/.append style={
+        %extra description/.code={
+            %\node at (0.5,-0.3) {(a)};
+        %},
+    %},
+%}
+
+\begin{tikzpicture}[font=\footnotesize] 
+
+\begin{axis}[%
+%width=3.45in,
+%height=2.25in,
+%width=0.95\columnwidth,%5.63489583333333in,
+%height=0.8\columnwidth,%4.16838541666667in,
+width=0.6\columnwidth,%5.63489583333333in,
+height=0.4\columnwidth,%4.16838541666667in,
+ymode=log,
+scale only axis,
+xmin  = -10, 
+xmax  = 30,
+xlabel= {SNR [dB]},
+xmajorgrids,
+ymin=0.0001,
+ymax=1,
+ylabel={BER},
+ymajorgrids,
+%legend entries={QPSK, $M_{\text{Rx}}=M_{\text{Tx}} = 3$,                $M_{\text{Rx}}=M_{\text{Tx}} = 2$},
+legend entries={$M_{\text{Rx}}= 2$, $M_{\text{Rx}} = 3$},
+legend style={at={(0,0)},anchor=south  west,draw=black,fill=white,legend cell align=left,font=\tiny}
+]
+%thick
+\addlegendimage{smooth,color=red,  densely dashed , line width=1.1pt, every mark/.append style={solid, fill=gray!50}, mark=none,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}}
+\addlegendimage{smooth,color=blue,  solid line , line width=1.1pt, every mark/.append style={solid, fill=gray!50}, mark=none,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}}
+
+%% MMDDT design MRX= 2
+%\addplot+[densely dotted, color=green, every %mark/.append style={solid, fill=red!50}, mark=none, %mark repeat=1, line width=1.3pt]
+%  table[row sep=crcr]{%
+%-10	0.453694444444444\\
+%-8	0.431888888888889\\
+%-6	0.397888888888889\\
+%-4	0.355444444444444\\
+%-2	0.298833333333333\\
+%0	0.236944444444444\\
+%2	0.163361111111111\\
+%4	0.0988333333333333\\
+%6	0.0470555555555556\\
+%8	0.01725\\
+%10	0.00366666666666667\\
+%12	0.000611111111111111\\
+%14	5.55555555555556e-05\\
+%16	0\\
+%18	0\\
+%20	0\\
+%22	0\\
+%24	0\\
+%26	0\\
+%28	0\\
+%30	0\\
+%  };
+  
+%  % MMDDT design MRX= 3
+%\addplot+[densely dotted, color=black, every %mark/.append style={solid, fill=red!50}, mark=none, %mark repeat=1, line width=1.3pt]
+%  table[row sep=crcr]{%
+%-10	0.459263888888889\\
+%-8	0.440305555555556\\
+%-6	0.411416666666667\\
+%-4	0.381763888888889\\
+%-2	0.341277777777778\\
+%0	0.299152777777778\\
+%2	0.246069444444444\\
+%4	0.197222222222222\\
+%6	0.146472222222222\\
+%8	0.101680555555556\\
+%10	0.0615555555555556\\
+%12	0.0307916666666667\\
+%14	0.01225\\
+%16	0.00355555555555556\\
+%18	0.000791666666666667\\
+%20	8.33333333333333e-05\\
+%22	1.38888888888889e-05\\
+%24	0\\
+%26	0\\
+%28	0\\
+%30	0\\
+%  };
+%
+
+
+%% waveform design MRX= 2
+
+\addplot+[densely dashed, color=red, every mark/.append style={solid, fill=red!50}, mark=none, mark repeat=1, line width=1.3pt]
+  table[row sep=crcr]{%
+-10	0.458272222222222\\
+-8	0.434516666666667\\
+-6	0.40625\\
+-4	0.371527777777778\\
+-2	0.320388888888889\\
+0	0.259522222222222\\
+2	0.191277777777778\\
+4	0.124283333333333\\
+6	0.0655277777777778\\
+8	0.0274888888888889\\
+10	0.00698888888888889\\
+12	0.0014\\
+14	0.0001\\
+16	0\\
+18	0\\
+20	0\\
+22	0\\
+24	0\\
+26	0\\
+28	0\\
+30	0\\
+};
+
+%% waveform design MRX= 3
+\addplot+[solid, color=blue, every mark/.append style={solid, fill=blue!50}, mark=none, mark repeat=1, line width=1.3pt]
+  table[row sep=crcr]{%
+-10	0.463776666666667\\
+-8	0.444889166666667\\
+-6	0.419326666666667\\
+-4	0.384619166666667\\
+-2	0.342468333333333\\
+0	0.292285833333333\\
+2	0.23956\\
+4	0.189190833333333\\
+6	0.1420225\\
+8	0.0996891666666667\\
+10	0.0627008333333333\\
+12	0.0326841666666667\\
+14	0.0129175\\
+16	0.00342583333333333\\
+18	0.000538333333333333\\
+20	4.08333333333333e-05\\
+22	2.5e-06\\
+24	0\\
+26	0\\
+28	0\\
+30	0\\
+};
+
+\addplot[color=black,dashed, mark=none, line width=0.75pt,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}]
+  table[row sep=crcr]{%
+	1 50\\
+};\label{iterC55}
+
+\addplot[color=black, solid, mark=none, line width=0.75pt,
+y filter/.code={\pgfmathparse{\pgfmathresult-0}\pgfmathresult}]
+  table[row sep=crcr]{%
+	1 50\\
+};\label{iterC66}
+
+%\node [draw,fill=white,font=\tiny,anchor=north east] t %(axis cs: 20,1) {
+%\setlength{\tabcolsep}{0.4mm}
+%\renewcommand{\arraystretch}{.8}
+%\begin{tabular}{l l}
+%\ref{iterC55} & { $M_{\text{Rx}}=2$}\\
+%\ref{iterC66} & { $M_{\text{Rx}}=3$}\\
+%%\ref{iterC3} & { $i_{\text{max}}=10$}\\
+%%\ref{iterC4} & { $i_{\text{max}}=20$}\\
+%%\ref{iterC5} & { $i_{\text{max}}=30$}\\
+%%\ref{iterC6} & { $i_{\text{max}}=50$}\\
+%\end{tabular}
+%};
+%
+\end{axis}
+
+\end{tikzpicture}%

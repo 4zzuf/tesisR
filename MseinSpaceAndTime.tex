@@ -1,0 +1,54 @@
+\section{MMSE Criterion in Space and Time}
+\label{sec:MMSE_WSA}
+The general  MMSE precoding problem with TI ZX modulation is formulated as
+\begin{align}
+\label{eq:MMSE_SPT1} 
+ \mathrm{minimize}_{f>0, {\boldsymbol{p}}_{\text{x}}}
+ \ \ \ \ & \mathrm{E}  \{  \|  f (    {\boldsymbol{H}}_{\text{eff}} {\boldsymbol{p}}_{{\text{x}}}  +   \boldsymbol{G_{\text{Rx,eff}}} {\boldsymbol{n}}   )       -    {\boldsymbol{c}}_{\text{out}}      \|_2^2 \}
+\\
+  \text{subject to:}  \ \ \ \ & {\boldsymbol{p}}_{\text{x}}^H   \boldsymbol{A}^H
+\boldsymbol{A}    {\boldsymbol{p}}_{\text{x}}
+\leq  E_{\text{0}} \notag 
+\end{align}
+with $\boldsymbol{A}=
+ \boldsymbol{I}_{N_{\text{t}}} \otimes \boldsymbol{G}^T_{\textrm{Tx}}\boldsymbol{U}$. Note that the scaling factor $f$ is essential for the MMSE problem formulation, however $f$ does not need to be included in the system model because scaling at the receiver does not change the output of the 1-bit quantization. The  sequence ${\boldsymbol{c}}_{\text{out}}$ is obtained by stacking in a column vector the ${\boldsymbol{c}}_{\text{out}_{k}}$ patterns expressed as ${\boldsymbol{c}}_{\text{out}}=[{\boldsymbol{c}}_{\text{out}_{1}}^{T},{\boldsymbol{c}}_{\text{out}_{2}}^{T},\cdots,{\boldsymbol{c}}_{\text{out}_{k}}^{T},\cdots,{\boldsymbol{c}}_{\text{out}_{N_\text{u}}}^{T}]^{T} $. 
+ %\begin{align}
+%\boldsymbol{A}=
+%\left ( \boldsymbol{I}_{N_{\text{t}}} \otimes \boldsymbol{G}^T_{\textrm{Tx}}\boldsymbol{U} \right ) 
+%\end{align}
+%\begin{equation}
+%{\boldsymbol{c}}_{\text{out}}=[{\boldsymbol{c}}_{\text{out}_{1}}^{T},{\boldsymbol{c}}_{\text{out}_{2}}^{T},\cdots,{\boldsymbol{c}}_{\text{out}_{k}}^{T},\cdots,{\boldsymbol{c}}_{\text{out}_{N_\text{u}}}^{T}]^{T} 
+%\end{equation}
+It can be shown that the MSE optimal solution of ${\boldsymbol{p}}_{\text{x}}$ corresponds to a  maximum total transmit energy $E_{\text{0}}$. The linear MMSE precoder minimizes the mean square error between the received signal ${\boldsymbol{z}}$ and the desired output pattern  ${\boldsymbol{c}}_{\text{out}}$ 
+ with transmit energy $E_{\text{0}}$. By exploiting the knowledge that the optimal precoding vector must fulfill the total energy constraint with equality, the optimization problem in \eqref{eq:MMSE_SPT1} can be solved in closed form, e.g., by a strategy similar to what is presented in \cite{johan_2005}. With this, the optimal solution of \eqref{eq:MMSE_SPT1} is given by 
+\begin{align}
+\label{eq:px_opt}
+ {{\boldsymbol{p}}_{\text{x}_{\text{MSE}}}} & =  {f}^{-1}   \left(  {\boldsymbol{H}}_{\text{eff}}^H  {\boldsymbol{H}}_{\text{eff}}
+    +  { { E_{\text{0}} }^{-1} \mathrm{trace}\{  \boldsymbol{G_{\text{Rx,eff}}}^H \boldsymbol{C}_n  \boldsymbol{G_{\text{Rx,eff}}}     \}} \boldsymbol{A}^H \boldsymbol{A}   
+    \right)    ^{-1}    {\boldsymbol{H}}_{\text{eff}}^H {\boldsymbol{c}}_{\textrm{out}}\text{,}
+\end{align}
+where the scaling factor is defined by $f = \left \| {\boldsymbol{c}}_{\text{out}}^H     \boldsymbol{\Delta}  \right \|_{2}/{\sqrt{E_{\text{0}}}}$ and $\boldsymbol{C}_{n} = \mathbb{E} \left [{\boldsymbol{n}}{\boldsymbol{n}}^{H} \right ] $ corresponds to the noise  covariance  matrix.
+%
+%\begin{align}
+    %f= \sqrt{ \frac{   {\boldsymbol{c}}_{\text{out}}^H     {\boldsymbol{\Delta}} {\boldsymbol{c}}_{\text{out}}}{E_{\text{0}}
+%} }   \text{.}
+%\end{align}
+The derivation of \eqref{eq:px_opt}  and  the description of the matrix ${\boldsymbol{\Delta}}$ are provided in Appendix~\ref{sec:apendix}.
+Using \eqref{eq:px_opt}, the MSE of the received signal samples can be expressed as 
+ \begin{align}
+ \label{eq:mseDerivation}
+    MSE= & \mathrm{trace}\{ {\boldsymbol{H}}_{\textrm{eff}} \boldsymbol{X}{\boldsymbol{H}}_{\textrm{eff}}^H \mathrm{E}  \{ {\boldsymbol{c}}_{\text{out}}{\boldsymbol{c}}_{\text{out}}^H \} {\boldsymbol{H}}_{\textrm{eff}} \boldsymbol{X}^H {\boldsymbol{H}}_{\textrm{eff}}^H\}   \notag  \\ & -2  \mathrm{Re} \{ \mathrm{trace}\{ {\boldsymbol{H}}_{\textrm{eff}} \boldsymbol{X} {\boldsymbol{H}}_{\textrm{eff}}^H \mathrm{E}  \{{\boldsymbol{c}}_{\text{out}}{\boldsymbol{c}}_{\text{out}}^H \} 
+     \}\} + 2 N_{\text{tot}} \notag \\ &   + (1/{E_{\text{0}}} )\mathrm{trace} \{   \boldsymbol{\Delta}^H\mathrm{E}  \{ {\boldsymbol{c}}_{\text{out}}{\boldsymbol{c}}_{\text{out}}^H \}     \boldsymbol{\Delta} \}   \mathrm{trace} \{  \boldsymbol{G_{\text{Rx,eff}}} \boldsymbol{C}_{n}
+\boldsymbol{G_{\text{Rx,eff}}}^H   \}   \text{,}
+\end{align}
+\textcolor{r1}{where $\boldsymbol{X} =  \left ( {\boldsymbol{H}}_{\textrm{eff}}^H  {\boldsymbol{H}}_{\textrm{eff}} +   E_{\text{0}}^{-1} \mathrm{trace} \{
+    \boldsymbol{G_{\text{Rx,eff}}} \boldsymbol{C}_{n}
+\boldsymbol{G_{\text{Rx,eff}}}^H   \}      
+           \boldsymbol{A}^H  \boldsymbol{A} \right )^{-1}$.}
+%Based on \cite{johan_2005} we follow a similar approach considering a scaling factor in the MMSE problem formulation. The design of the space-time MMSE precoder can be formulated as \eqref{eq:MMSE_SPT1} taking into account the desired output pattern $\tilde{\boldsymbol{c}}_{\text{out}}$ at the receiver,
+%\subsection{MMSE Adaptive constellation extension (ACE)}
+
+\input{MSEConstellation}
+\input{numericalResultsMSE}
+\input{analyticalMSE}
+
